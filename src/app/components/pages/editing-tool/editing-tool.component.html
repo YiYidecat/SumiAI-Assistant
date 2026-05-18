@@ -1,0 +1,119 @@
+<section class="editing-tool">
+  <button
+    type="button"
+    class="editing-tool__accent"
+    aria-label="Collapse editing tool"
+    (click)="collapseEditingTool()"
+  ></button>
+
+  <div class="editing-tool__workspace">
+    <h2 class="editing-tool__title">
+      {{ content.titlePrefix }}
+      <span>{{ content.titleHighlight }}</span>
+      {{ content.titleSuffix }}
+    </h2>
+
+    <form class="editing-tool__search" (ngSubmit)="onSend()">
+      <textarea
+        class="editing-tool__input"
+        [placeholder]="content.inputPlaceholder"
+        maxlength="20000"
+      ></textarea>
+      <div class="editing-tool__search-footer">
+        <span class="editing-tool__counter">0/20,000 characters</span>
+        <button
+          type="submit"
+          class="editing-tool__send"
+          aria-label="Send content"
+        >
+          <app-carbon-icon name="send-alt-filled" [size]="18" />
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<aside class="right-side" aria-label="Editing tool side panel">
+  <div class="right-side__tabs" role="tablist" aria-label="Editing tool panel">
+    <button
+      type="button"
+      class="right-side__tab"
+      role="tab"
+      [class.right-side__tab--active]="activeTab === 'settings'"
+      [attr.aria-selected]="activeTab === 'settings'"
+      (click)="selectTab('settings')"
+    >
+      Settings
+    </button>
+    <button
+      type="button"
+      class="right-side__tab"
+      role="tab"
+      [class.right-side__tab--active]="activeTab === 'history'"
+      [attr.aria-selected]="activeTab === 'history'"
+      (click)="selectTab('history')"
+    >
+      History
+    </button>
+  </div>
+
+  @if (activeTab === 'settings') {
+    <form class="right-side__panel" role="tabpanel" aria-label="Settings">
+      <label class="field">
+        <span class="field__Output-language">Output language</span>
+        <span class="field__select">
+          <select class="field__control" aria-label="Output language">
+            <option>English</option>
+          </select>
+          <app-carbon-icon name="chevron-down" [size]="14" />
+        </span>
+      </label>
+
+      <div class="field field--range">
+        <span class="field__label">Analysis depth</span>
+        <span class="field__range-labels">
+          <span>Standard</span>
+          <span>Deep</span>
+        </span>
+        <input
+          class="field__range"
+          type="range"
+          min="0"
+          max="100"
+          [value]="analysisDepth"
+          [style.--slider-progress]="analysisDepth + '%'"
+          (input)="onAnalysisDepthChange($event)"
+          aria-label="Analysis depth"
+        />
+      </div>
+
+      <label class="switch-row">
+        <input
+          type="checkbox"
+          class="switch-row__input"
+          [checked]="makeShorter"
+          (change)="toggleMakeShorter()"
+          aria-label="Make it shorter"
+        />
+        <span class="switch" aria-hidden="true">
+          <span class="switch__thumb"></span>
+        </span>
+        <span class="field__label">Make it shorter</span>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Custom Instructions</span>
+        <textarea
+          class="field__textarea"
+          placeholder="Type any requirements for the editing..."
+        ></textarea>
+      </label>
+
+      <button type="button" class="right-side__apply">Apply</button>
+    </form>
+  } @else {
+    <div class="right-side__panel right-side__history" role="tabpanel" aria-label="History">
+      <p class="right-side__history-empty">No history yet.</p>
+    </div>
+  }
+</aside>

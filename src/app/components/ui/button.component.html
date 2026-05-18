@@ -1,0 +1,15 @@
+<button
+  [attr.type]="type"
+  [attr.aria-label]="ariaLabel || null"
+  [disabled]="disabled"
+  class="ui-button"
+  [class.ui-button-primary]="variant === 'primary'"
+  [class.ui-button-secondary]="variant === 'secondary'"
+  [class.ui-button-ghost]="variant === 'ghost'"
+  [class.ui-button-icon]="size === 'icon'"
+  [class.button--sm]="size === 'sm'"
+  [class.button--md]="size === 'md'"
+  [class.button--lg]="size === 'lg'"
+>
+  <ng-content />
+</button>

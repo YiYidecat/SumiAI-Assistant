@@ -1,0 +1,42 @@
+<!-- Mobile backdrop — click to close the drawer -->
+<div class="sidebar__overlay" (click)="closeDrawer()" aria-hidden="true"></div>
+
+<aside class="sidebar" aria-label="Primary navigation">
+  <div class="sidebar__brand">
+    <h1 class="sidebar__logo">ITU AI</h1>
+    <p class="sidebar__powered">Powered by ITU</p>
+  </div>
+
+  <nav class="sidebar__nav">
+    @for (item of navItems(); track item.id) {
+    <a class="sidebar__nav-item" [class.sidebar__nav-item--disabled]="item.disabled"
+      [attr.aria-disabled]="item.disabled || null" [routerLink]="item.route"
+      routerLinkActive="sidebar__nav-item--active" [routerLinkActiveOptions]="{ exact: true }"
+      (click)="closeDrawer()">
+      <svg [ibmIcon]="item.icon" size="16" style="display: block; width: 18px; height: 18px;"></svg>
+      <span>{{ item.label }}</span>
+    </a>
+    }
+  </nav>
+
+  <footer class="sidebar__footer">
+    <div class="sidebar__footer-links">
+      <a class="sidebar__footer-link" routerLink="/disclaimer" aria-label="Open disclaimer" (click)="closeDrawer()">
+        <span>Disclaimer</span>
+        <svg ibmIcon="launch" size="16" style="display: block; width: 14px; height: 14px;"></svg>
+      </a>
+      <button type="button" class="sidebar__footer-link" aria-label="Open feedback">
+        <span>Feedback</span>
+        <svg ibmIcon="launch" size="16" style="display: block; width: 14px; height: 14px;"></svg>
+      </button>
+    </div>
+
+    <div class="sidebar__accessibility" aria-label="Accessibility controls">
+      @for (action of accessibilityActions(); track action.id) {
+      <button type="button" class="sidebar__round-button" [attr.aria-label]="action.label" [title]="action.label">
+        <svg [ibmIcon]="action.icon" size="16" style="display: block; width: 18px; height: 18px;"></svg>
+      </button>
+      }
+    </div>
+  </footer>
+</aside>

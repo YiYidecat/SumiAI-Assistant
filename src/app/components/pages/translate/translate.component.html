@@ -1,0 +1,142 @@
+<section class="translate">
+  <button
+    type="button"
+    class="translate__accent"
+    aria-label="Collapse translate"
+    (click)="collapseTranslate()"
+  ></button>
+
+  <div class="translate__workspace">
+    <h2 class="translate__title">
+      {{ content.titlePrefix }}
+      <span>{{ content.titleHighlight }}</span>
+      {{ content.titleSuffix }}
+    </h2>
+
+    <form class="translate__card" (submit)="onSubmit($event)">
+      <textarea
+        class="translate__input"
+        [placeholder]="content.inputPlaceholder"
+        maxlength="20000"
+        (input)="onInput($event)"
+        aria-label="Content to translate"
+      ></textarea>
+
+      <div class="translate__card-footer">
+        <button
+          type="button"
+          class="translate__add"
+          aria-label="Upload content"
+        >
+          <svg ibmIcon="add" size="16" style="display: block; width: 18px; height: 18px;"></svg>
+        </button>
+
+        <span class="translate__counter">
+          {{ inputCount() }}/20,000 characters
+        </span>
+
+        <button
+          type="submit"
+          class="translate__send"
+          aria-label="Send content for translation"
+        >
+          <app-carbon-icon name="send-alt-filled" [size]="18" />
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<aside class="right-side" aria-label="Translate side panel">
+  <div class="right-side__tabs" role="tablist" aria-label="Translate panel tabs">
+    <button
+      type="button"
+      class="right-side__tab"
+      role="tab"
+      [class.right-side__tab--active]="activeTab() === 'settings'"
+      [attr.aria-selected]="activeTab() === 'settings'"
+      (click)="selectTab('settings')"
+    >
+      Settings
+    </button>
+    <button
+      type="button"
+      class="right-side__tab"
+      role="tab"
+      [class.right-side__tab--active]="activeTab() === 'history'"
+      [attr.aria-selected]="activeTab() === 'history'"
+      (click)="selectTab('history')"
+    >
+      History
+    </button>
+  </div>
+
+  @if (activeTab() === 'settings') {
+    <div class="right-side__panel" role="tabpanel" aria-label="Settings">
+      <div class="field field--language">
+        <span class="field__label">Input - Output language</span>
+
+        <div class="language-pair">
+          <span class="field__select">
+            <select
+              class="field__control"
+              aria-label="Input language"
+              [value]="inputLanguageId()"
+              (change)="onInputLanguageChange($event)"
+            >
+              @for (lang of content.languages; track lang.id) {
+                <option [value]="lang.id">{{ lang.label }}</option>
+              }
+            </select>
+            <app-carbon-icon name="chevron-down" [size]="14" />
+          </span>
+
+          <button
+            type="button"
+            class="language-pair__swap"
+            (click)="swapLanguages()"
+            aria-label="Swap input and output languages"
+            title="Swap languages"
+          >
+            <svg ibmIcon="arrows--horizontal" size="16" style="display: block; width: 24px; height: 24px;"></svg>
+          </button>
+
+          <span class="field__select">
+            <select
+              class="field__control"
+              aria-label="Output language"
+              [value]="outputLanguageId()"
+              (change)="onOutputLanguageChange($event)"
+            >
+              @for (lang of content.languages; track lang.id) {
+                <option [value]="lang.id">{{ lang.label }}</option>
+              }
+            </select>
+            <app-carbon-icon name="chevron-down" [size]="14" />
+          </span>
+        </div>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Translation Engine</span>
+        <span class="field__select">
+          <select
+            class="field__control"
+            aria-label="Translation engine"
+            [value]="engineId()"
+            (change)="onEngineChange($event)"
+          >
+            @for (engine of content.engines; track engine.id) {
+              <option [value]="engine.id">{{ engine.label }}</option>
+            }
+          </select>
+          <app-carbon-icon name="chevron-down" [size]="14" />
+        </span>
+      </label>
+    </div>
+  } @else {
+    <div class="right-side__panel right-side__history" role="tabpanel" aria-label="History">
+      <p class="right-side__history-empty">No translations yet.</p>
+    </div>
+  }
+</aside>

@@ -1,0 +1,14 @@
+:host {
+  display: inline-flex;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.carbon-icon {
+  display: inline-flex;
+  color: currentColor;
+}
+
+.carbon-icon svg {
+  display: block;
+}

@@ -1,0 +1,10 @@
+<input
+  class="ui-input"
+  [type]="type"
+  [placeholder]="placeholder"
+  [disabled]="disabled"
+  [attr.aria-label]="ariaLabel || placeholder"
+  [ngModel]="value"
+  (ngModelChange)="handleInput($event)"
+  (blur)="handleBlur()"
+/>

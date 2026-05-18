@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 195 68% 93%;
+    --foreground: 205 57% 8%;
+    --primary: 195 83% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 190 62% 88%;
+    --secondary-foreground: 205 57% 8%;
+    --muted: 194 48% 89%;
+    --muted-foreground: 200 18% 45%;
+    --accent: 187 58% 84%;
+    --accent-foreground: 205 57% 8%;
+    --border: 190 41% 80%;
+    --input: 190 36% 86%;
+    --ring: 194 83% 38%;
+    --brand-teal: 190 75% 28%;
+    --page-background: 195 68% 93%;
+    --sidebar: 190 55% 88%;
+    --sidebar-foreground: 206 41% 14%;
+    --sidebar-active: 185 51% 78%;
+    --sidebar-border: 190 48% 84%;
+    --shadow-color: 194 48% 35%;
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    @apply min-h-full bg-light-bg text-foreground antialiased;
+    width: 100%;
+    overflow: auto;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+  }
+}
+
+@layer components {
+  .ui-button {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+    cursor: pointer;
+    transform: translateY(0);
+  }
+
+  .ui-button-primary {
+    @apply bg-primary text-primary-foreground shadow-soft hover:bg-primary/90;
+  }
+
+  .ui-button-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80;
+  }
+
+  .ui-button-ghost {
+    @apply bg-transparent text-foreground hover:bg-accent/70;
+  }
+
+  .ui-button-icon {
+    @apply h-9 w-9 rounded-full p-0;
+  }
+
+  .ui-button:hover:not(:disabled) {
+    transform: translateY(-0.125rem);
+    box-shadow: 0 0.625rem 1.5rem hsl(var(--shadow-color) / 0.22);
+  }
+
+  .ui-button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 0.25rem 0.75rem hsl(var(--shadow-color) / 0.18);
+  }
+
+  .ui-input {
+    @apply w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-border bg-white/80 shadow-soft backdrop-blur;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-button {
+      transition-duration: 0.01ms;
+      transform: none;
+    }
+
+
+    .ui-button:hover:not(:disabled),
+    .ui-button:active:not(:disabled) {
+      transform: none;
+    }
+  }
+}
