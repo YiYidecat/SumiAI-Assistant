@@ -1,6 +1,5 @@
-import { Component, inject, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ChatWindowStateService } from '../../services/chat-window-state.service';
 import { SidebarComponent } from '../sidebar/sidebar.component';
 
 @Component({
@@ -11,11 +10,16 @@ import { SidebarComponent } from '../sidebar/sidebar.component';
   styleUrl: './app-shell.component.css',
 })
 export class AppShellComponent {
-  readonly chatWindowState = inject(ChatWindowStateService);
-
   @ViewChild(SidebarComponent) sidebar?: SidebarComponent;
 
   openSidebar() {
     this.sidebar?.openDrawer();
+  }
+
+  /** Close the mobile sidebar when the user taps on the main content area */
+  closeSidebarOnMainClick() {
+    if (this.sidebar?.isMobileOpen()) {
+      this.sidebar.closeDrawer();
+    }
   }
 }

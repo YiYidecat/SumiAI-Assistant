@@ -1,40 +1,24 @@
 <div class="app-shell">
-  <img class="app-shell__browser" src="assets/browser-page-placeholder.svg" alt="" aria-hidden="true" />
+  <section class="app-shell__ai-window" aria-label="ITU AI assistant">
+    <app-sidebar #sidebar />
 
-  @if (!chatWindowState.isCollapsed()) {
-    <div class="app-shell__scrim" aria-hidden="true"></div>
+    <!-- Mobile top bar: only visible on small screens -->
+    <header class="app-shell__mobile-header" aria-label="Mobile navigation">
+      <button
+        type="button"
+        class="app-shell__hamburger"
+        aria-label="Open navigation menu"
+        (click)="openSidebar()"
+      >
+        <span class="app-shell__hamburger-bar"></span>
+        <span class="app-shell__hamburger-bar"></span>
+        <span class="app-shell__hamburger-bar"></span>
+      </button>
+      <span class="app-shell__mobile-logo">ITU AI</span>
+    </header>
 
-    <section class="app-shell__ai-window" aria-label="ITU AI assistant">
-      <app-sidebar #sidebar />
-
-      <!-- Mobile top bar: only visible on small screens -->
-      <header class="app-shell__mobile-header" aria-label="Mobile navigation">
-        <button
-          type="button"
-          class="app-shell__hamburger"
-          aria-label="Open navigation menu"
-          (click)="openSidebar()"
-        >
-          <span class="app-shell__hamburger-bar"></span>
-          <span class="app-shell__hamburger-bar"></span>
-          <span class="app-shell__hamburger-bar"></span>
-        </button>
-        <span class="app-shell__mobile-logo">ITU AI</span>
-      </header>
-
-      <main class="app-shell__main">
-        <router-outlet />
-      </main>
-    </section>
-  } @else {
-    <button
-      type="button"
-      class="app-shell__portal"
-      aria-label="Open ITU AI assistant"
-      (click)="chatWindowState.expand()"
-    >
-      <span class="app-shell__portal-mark">ITU AI</span>
-      <span class="app-shell__portal-text">Open assistant</span>
-    </button>
-  }
+    <main class="app-shell__main" (click)="closeSidebarOnMainClick()">
+      <router-outlet />
+    </main>
+  </section>
 </div>
