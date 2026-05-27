@@ -26,50 +26,25 @@
 } */
 
 /* ============================================================
- * Accent pill (top)
- * ============================================================ */
-.landing__accent {
-  position: absolute;
-  top: 0.75rem;
-  left: clamp(12rem, 21vw, 20.0625rem);
-  width: clamp(7rem, 10.5vw, 10rem);
-  height: 0.5rem;
-  padding: 0;
-  background: #CCEBF7;
-  border: 0;
-  border-radius: 1.125rem;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
-  transform: translateY(0);
-  z-index: 10;
-}
-
-.landing__accent:hover {
-  background: #b9e4f3;
-  box-shadow: 0 0.5rem 1.25rem hsl(var(--shadow-color) / 0.14);
-  transform: translateY(-0.125rem);
-}
-
-.landing__accent:active {
-  transform: translateY(0);
-}
-
-.landing__accent:focus-visible {
-  outline: 0.1875rem solid hsl(var(--ring));
-  outline-offset: 0.1875rem;
-}
-
-/* ============================================================
  * Main content area  (grid col 1, row 1)
  * ============================================================ */
 .landing__content {
   width: min(100%, 34.5rem);
-  margin: clamp(8.5rem, 15vh, 14.125rem) auto 0;
+  /* Initial state: centered vertically and horizontally */
+  margin: auto;
+  margin-top: clamp(8.5rem, 30vh, 30.125rem);
   text-align: center;
   overflow: hidden;
+  height: auto;
+  max-height: 100%;
+  transition: 
+    margin 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focused state: move to top with specific margin */
+.landing--focused .landing__content {
+  margin: clamp(8.5rem, 15vh, 14.125rem) auto 0;
   height: 100%;
 }
 
@@ -494,7 +469,6 @@
 
   .landing,
   .landing__search,
-  .landing__accent,
   .landing__tool-button,
   .landing__mic-button,
   .landing__editing-tool-link,
@@ -545,12 +519,6 @@
   .landing__search,
   .landing__search-bottom {
     max-width: 100%;
-  }
-
-  /* Accent pill: reposition for single-column */
-  .landing__accent {
-    left: clamp(1rem, 8vw, 3rem);
-    width: clamp(4rem, 16vw, 7rem);
   }
 
   /* Examples stacked below search */

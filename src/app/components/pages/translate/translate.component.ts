@@ -1,5 +1,4 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ChatWindowStateService } from '../../../services/chat-window-state.service';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { IconModule, IconService } from 'carbon-components-angular';
@@ -16,7 +15,6 @@ type TranslateTab = 'settings' | 'history';
   imports: [CarbonIconComponent, IconModule],
 })
 export class TranslateComponent {
-  private readonly chatWindowState = inject(ChatWindowStateService);
   private readonly landingContent = inject(LandingContentService);
   private readonly iconService = inject(IconService);
 
@@ -33,10 +31,6 @@ export class TranslateComponent {
   protected readonly inputText = signal<string>('');
 
   protected readonly inputCount = computed(() => this.inputText().length);
-
-  collapseTranslate(): void {
-    this.chatWindowState.collapse();
-  }
 
   selectTab(tab: TranslateTab): void {
     this.activeTab.set(tab);

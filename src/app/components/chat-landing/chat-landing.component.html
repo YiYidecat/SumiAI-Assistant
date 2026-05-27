@@ -1,6 +1,4 @@
-<section class="landing" [class.landing--focused]="isFocused" aria-labelledby="landing-title">
-  <button type="button" class="landing__accent" aria-label="Collapse chat window"
-    (click)="collapseChatWindow()"></button>
+<section class="landing" [class.landing--focused]="isFocused" aria-labelledby="landing-title"> 
 
   <!-- ── 主内容区 ── -->
   <div class="landing__content">
@@ -12,7 +10,12 @@
 
     <!-- Editing Tool 链接：仅 focused 时可见 -->
     <div class="landing__editing-tool-link">
-      <a routerLink="/editing-tool" class="editing-tool-link" aria-label="Open Editing Tool">
+      <a href="/editing-tool"
+         class="editing-tool-link" 
+         aria-label="Open Editing Tool" 
+         (pointerdown)="onEditingToolPointerDown($event)"
+         (click)="onEditingToolClick($event)"
+         [class.debug-visible]="true">
         <svg [ibmIcon]="'request-quote'" size="16" style="display: block; width: 18px; height: 18px;"></svg>
         Editing Tool
       </a>

@@ -31,3 +31,7 @@ yarn-error.log*
 # Dependencies
 package-lock.json
 yarn.lock
+
+# agents
+.agents/
+skills-lock.json

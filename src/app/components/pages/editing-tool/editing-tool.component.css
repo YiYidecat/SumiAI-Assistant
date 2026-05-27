@@ -16,42 +16,9 @@
   min-height: 0;
 }
 
-.editing-tool__accent {
-  position: absolute;
-  top: 0.75rem;
-  left: clamp(12rem, 21vw, 20.0625rem);
-  width: clamp(7rem, 10.5vw, 10rem);
-  height: 0.5rem;
-  padding: 0;
-  background: #CCEBF7;
-  border: 0;
-  border-radius: 1.125rem;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
-  transform: translateY(0);
-}
-
-.editing-tool__accent:hover {
-  background: #b9e4f3;
-  box-shadow: 0 0.5rem 1.25rem hsl(var(--shadow-color) / 0.14);
-  transform: translateY(-0.125rem);
-}
-
-.editing-tool__accent:active {
-  transform: translateY(0);
-}
-
-.editing-tool__accent:focus-visible {
-  outline: 0.1875rem solid hsl(var(--ring));
-  outline-offset: 0.1875rem;
-}
-
 .editing-tool__workspace {
   width: min(100%, 34.5rem);
-  margin-top: clamp(8.5rem, 15vh, 14.125rem);
+  margin-top: clamp(8.5rem, 30vh, 30.125rem);
   text-align: center;
 }
 
@@ -540,7 +507,6 @@
  * ============================================================ */
 @media (prefers-reduced-motion: reduce) {
 
-  .editing-tool__accent,
   .editing-tool__send,
   .right-side__apply,
   .right-side__tab,
@@ -550,7 +516,6 @@
     transition: none;
   }
 
-  .editing-tool__accent:hover,
   .editing-tool__send:hover,
   .right-side__apply:hover {
     transform: none;
@@ -590,12 +555,6 @@
     height: clamp(4.5rem, 14vw, 6rem);
   }
 
-  /* Accent pill: repositioned for single-column */
-  .editing-tool__accent {
-    left: clamp(1rem, 8vw, 3rem);
-    width: clamp(4rem, 16vw, 7rem);
-  }
-
   /* Right-side panel: appears below main content, loses border-left */
   .right-side {
     border-left: 0;
@@ -604,4 +563,4 @@
     height: auto;
     min-height: 0;
   }
-}
+}
