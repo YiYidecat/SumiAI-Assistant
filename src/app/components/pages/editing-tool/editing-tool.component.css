@@ -63,7 +63,6 @@
 .editing-tool__search:focus-within {
   box-shadow: 0 0.5rem 1.25rem hsl(var(--shadow-color) / 0.14);
   border-color: hsl(var(--border));
-  transform: translateY(-0.125rem);
 }
 
 .editing-tool__input {
@@ -126,11 +125,6 @@
 .editing-tool__send:hover {
   background: #007a99;
   box-shadow: 0 0.3rem 0.7rem rgb(0 145 182 / 0.42);
-  transform: translateY(-0.0625rem);
-}
-
-.editing-tool__send:active {
-  transform: translateY(0);
 }
 
 .editing-tool__send:focus-visible {
@@ -481,11 +475,6 @@
 .right-side__apply:hover {
   background: #007a99;
   box-shadow: 0 0.3rem 0.7rem rgb(0 145 182 / 0.36);
-  transform: translateY(-0.0625rem);
-}
-
-.right-side__apply:active {
-  transform: translateY(0);
 }
 
 .right-side__apply:focus-visible {
@@ -514,11 +503,6 @@
   .field__control,
   .field__textarea {
     transition: none;
-  }
-
-  .editing-tool__send:hover,
-  .right-side__apply:hover {
-    transform: none;
   }
 }
 
