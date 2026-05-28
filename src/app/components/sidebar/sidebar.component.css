@@ -79,12 +79,25 @@
 }
 
 .sidebar__logo {
-  color: #07596f; 
   font-size: clamp(2.05rem, 3.25vw, 3.25rem);
   font-weight: 770;
   line-height: 1;
   letter-spacing: -0.025em;
   margin-left: clamp(0.75rem, 1.6vw, 1.5rem);
+}
+
+/* ITU - 深蓝色 */
+.sidebar__logo-itu {
+  color: #004d6b;
+}
+
+/* AI - 从深蓝到浅蓝的渐变 */
+.sidebar__logo-ai {
+  background: linear-gradient(90deg, #004d6b 0%, #009cd5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
 }
 
 .sidebar__powered {

@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, NavigationStart } from '@angular/router';
 import { LandingContentService } from '../../services/landing-content.service';
-import { ExampleQuery } from '../../types/chat.types';
+import { ExampleQuery } from '../../models';
 import { ButtonComponent } from '../ui/button.component';
 import { CarbonIconComponent } from '../ui/carbon-icon/carbon-icon.component';
 import { IconModule, IconService } from 'carbon-components-angular';

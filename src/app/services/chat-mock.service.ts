@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, of, Subject } from 'rxjs';
 import { delay, switchMap } from 'rxjs/operators';
-import { ChatSession, StreamMessage, StreamResponse } from '../types/stream.types';
+import { ChatSession, StreamMessage, StreamResponse } from '../models';
 
 @Injectable({
   providedIn: 'root'

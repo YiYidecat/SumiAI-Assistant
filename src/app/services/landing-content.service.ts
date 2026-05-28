@@ -3,7 +3,7 @@ import {
   ChatLandingContent,
   EditingToolContent,
   TranslateContent,
-} from '../types/chat.types';
+} from '../models';
 
 const CHAT_LANDING_CONTENT: ChatLandingContent = {
   titlePrefix: 'Ask',

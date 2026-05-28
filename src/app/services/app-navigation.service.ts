@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { NavItem, SidebarAction } from '../types/navigation.types';
+import { NavItem, SidebarAction } from '../models';
 
 const PRIMARY_NAV_ITEMS: NavItem[] = [
   { id: 'ai-agent', label: 'PP Info Desk Agent', icon: 'chat-bot', route: '/ai-agent' },
