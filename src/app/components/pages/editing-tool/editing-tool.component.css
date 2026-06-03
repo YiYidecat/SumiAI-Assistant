@@ -36,8 +36,15 @@
   margin-bottom: 1.25rem;
 }
 
-.editing-tool__title span {
-  color: #07596f;
+.logo-itu {
+  color: #004d6b;
+}
+.logo-ai { 
+  background: linear-gradient(90deg, #004d6b 0%, #009cd5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Content card (textarea container) */

@@ -21,9 +21,6 @@
   box-sizing: border-box;
 }
 
-/* Grid columns are statically defined to perfectly align the main column with editing-tool */
-/* .landing--focused {
-} */
 
 /* ============================================================
  * Main content area  (grid col 1, row 1)
@@ -68,8 +65,16 @@
   margin-bottom: 1.25rem;
 }
 
-.landing__title span {
-  color: #07596f;
+.landing_logo-itu {
+  color: #004d6b;
+}
+
+.landing_logo-ai {
+  background: linear-gradient(90deg, #004d6b 0%, #009cd5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
 }
 
 /* ── Editing Tool link (hidden initially, appears when focused) ── */

@@ -1,3 +1,91 @@
-<section class="page-placeholder">
-  <h2>PP Documents Agent</h2>
+<section class="pp-docs" aria-labelledby="pp-docs-title">
+
+  <!-- ── Main content ── -->
+  <div class="pp-docs__content">
+
+    <!-- Title -->
+    <h2 id="pp-docs-title" class="pp-docs__title">
+      {{ content.titlePrefix }}
+      <span class="pp-docs__logo-itu">ITU </span>
+      <span class="pp-docs__logo-ai">AI</span>
+      {{ content.titleSuffix }}
+    </h2>
+
+    <!-- Subtitle -->
+    <p class="pp-docs__subtitle">{{ content.subtitle }}</p>
+
+    <!-- Filter tabs -->
+    <nav class="pp-docs__tabs" role="tablist" aria-label="Document category filter">
+      @for (tab of content.filterTabs; track tab.id) {
+        <button
+          type="button"
+          class="pp-docs__tab"
+          role="tab"
+          [id]="'pp-docs-tab-' + tab.id"
+          [class.pp-docs__tab--active]="selectedTabId() === tab.id"
+          [attr.aria-selected]="selectedTabId() === tab.id"
+          [attr.aria-controls]="'pp-docs-cards'"
+          (click)="selectTab(tab.id)"
+        >
+          {{ tab.label }}
+        </button>
+      }
+    </nav>
+
+    <!-- Example cards grid -->
+    <div
+      id="pp-docs-cards"
+      class="pp-docs__cards"
+      role="tabpanel"
+      [attr.aria-labelledby]="'pp-docs-tab-' + selectedTabId()"
+      aria-label="Example queries"
+    >
+      @for (card of filteredCards(); track card.id) {
+        <button
+          type="button"
+          class="pp-docs__card"
+          [attr.aria-label]="'Ask: ' + card.text"
+          (click)="selectExample(card.text)"
+        >
+          {{ card.text }}
+        </button>
+      }
+
+      @if (filteredCards().length === 0) {
+        <p class="pp-docs__cards-empty">No example queries for this category yet.</p>
+      }
+    </div>
+
+  </div>
+
 </section>
+
+<!-- ── Bottom search bar — direct :host child so grid-template-rows applies ── -->
+<div class="pp-docs__bottom-bar">
+  <form class="pp-docs__search" (ngSubmit)="onSend()">
+
+    <button type="button" class="pp-docs__tool-button" aria-label="Add content">
+      <svg ibmIcon="add" size="16" style="display: block; width: 18px; height: 18px; color: #000000;"></svg>
+    </button>
+
+    <input
+      id="pp-docs-search-input"
+      class="pp-docs__input"
+      type="text"
+      [placeholder]="content.inputPlaceholder"
+      [ngModel]="searchQuery()"
+      (ngModelChange)="searchQuery.set($event)"
+      name="pp-docs-search"
+      aria-label="Ask ITU AI"
+    />
+
+    <button type="button" class="pp-docs__mic-button" aria-label="Use microphone">
+      <svg ibmIcon="microphone" size="16" style="display: block; width: 20px; height: 20px;"></svg>
+    </button>
+
+    <button type="submit" class="pp-docs__send" aria-label="Send question">
+      <app-carbon-icon name="send-alt-filled" [size]="18" />
+    </button>
+
+  </form>
+</div>

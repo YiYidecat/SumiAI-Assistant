@@ -4,7 +4,8 @@
   <div class="landing__content">
     <h2 id="landing-title" class="landing__title">
       {{ content.titlePrefix }}
-      <span>{{ content.titleHighlight }}</span>
+      <span class="landing_logo-itu">ITU </span>
+      <span class="landing_logo-ai">AI</span>
       {{ content.titleSuffix }}
     </h2>
 
@@ -24,7 +25,7 @@
     <!-- 初始态：居中 pill 搜索框（focused 时淡出） -->
     <form class="landing__search surface-card" (ngSubmit)="onSend()">
       <button type="button" class="landing__tool-button" aria-label="Add content">
-        <svg ibmIcon="add" size="16" style="display: block; width: 18px; height: 18px;"></svg>
+        <svg ibmIcon="add" size="16" style="display: block; width: 18px; height: 18px; color: #000000;"></svg>
       </button>
 
       <input id="landing-input" class="landing__input" type="text" [placeholder]="content.inputPlaceholder"
@@ -73,7 +74,7 @@
   <div class="landing__bottom-bar">
     <form class="landing__search-bottom surface-card" (ngSubmit)="onSend()">
       <button type="button" class="landing__tool-button" aria-label="Add content">
-        <svg ibmIcon="add" size="16" style="display: block; width: 18px; height: 18px;"></svg>
+        <svg ibmIcon="add" size="16" style="display: block; width: 18px; height: 18px; color: #000000;"></svg>
       </button>
 
       <input #bottomInput id="landing-input-bottom" class="landing__input" type="text"

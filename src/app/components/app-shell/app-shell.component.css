@@ -92,11 +92,23 @@
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.app-shell__mobile-logo {
+.app-shell__mobile-ITU {
   font-size: 1.125rem;
   font-weight: 800;
-  color: #07596f;
+  color: #004d6b;
   letter-spacing: -0.025em;
+}
+
+.app-shell__mobile-AI {
+  font-size: 1.125rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #004d6b 0%, #009cd5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.025em;
+  margin-left: -8px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -45,3 +45,25 @@ export interface TranslateContent {
   defaultOutputLanguageId: string;
   defaultEngineId: string;
 }
+
+export interface FilterTab {
+  id: string;
+  label: string;
+}
+
+export interface ExampleCard {
+  id: string;
+  text: string;
+  /** Tab ID this card belongs to; 'all' shows in every tab */
+  tabId: string;
+}
+
+export interface PpDocumentsAgentContent {
+  titlePrefix: string;
+  titleHighlight: string;
+  titleSuffix: string;
+  subtitle: string;
+  inputPlaceholder: string;
+  filterTabs: FilterTab[];
+  exampleCards: ExampleCard[];
+}
