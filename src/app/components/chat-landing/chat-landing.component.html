@@ -1,4 +1,4 @@
-<section class="landing" [class.landing--focused]="isFocused" aria-labelledby="landing-title"> 
+<section class="landing" aria-labelledby="landing-title">
 
   <!-- ── 主内容区 ── -->
   <div class="landing__content">
@@ -9,28 +9,14 @@
       {{ content.titleSuffix }}
     </h2>
 
-    <!-- Editing Tool 链接：仅 focused 时可见 -->
-    <div class="landing__editing-tool-link">
-      <a href="/editing-tool"
-         class="editing-tool-link" 
-         aria-label="Open Editing Tool" 
-         (pointerdown)="onEditingToolPointerDown($event)"
-         (click)="onEditingToolClick($event)"
-         [class.debug-visible]="true">
-        <svg [ibmIcon]="'request-quote'" size="16" style="display: block; width: 18px; height: 18px;"></svg>
-        Editing Tool
-      </a>
-    </div>
-
-    <!-- 初始态：居中 pill 搜索框（focused 时淡出） -->
+    <!-- 搜索框 -->
     <form class="landing__search surface-card" (ngSubmit)="onSend()">
       <button type="button" class="landing__tool-button" aria-label="Add content">
         <svg ibmIcon="add" size="16" style="display: block; width: 18px; height: 18px; color: #000000;"></svg>
       </button>
 
       <input id="landing-input" class="landing__input" type="text" [placeholder]="content.inputPlaceholder"
-        [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" name="search" aria-label="Ask ITU AI"
-        (focus)="onInputFocus()" />
+        [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" name="search" aria-label="Ask ITU AI" />
 
       <button type="button" class="landing__mic-button" aria-label="Use microphone">
         <svg ibmIcon="microphone" size="16" style="display: block; width: 20px; height: 20px;"></svg>
@@ -41,7 +27,7 @@
       </button>
     </form>
 
-    <!-- 初始态：示例问题（focused 时淡出） -->
+    <!-- 示例问题列表 -->
     <div class="landing__examples">
       <p>{{ content.examplesLabel }}</p>
       <div class="landing__example-list">
@@ -56,38 +42,4 @@
     </div>
   </div>
 
-  <!-- ── Focused 右侧 Examples 面板 ── -->
-  <aside class="landing__examples-panel" aria-label="Example queries">
-    <p class="landing__examples-panel-title">{{ content.examplesLabel }}</p>
-    <div class="landing__examples-panel-list">
-      @for (query of content.exampleQueries; track query.id) {
-      <button type="button" class="example-pill-panel" (click)="selectExample(query)">
-        <span>{{ query.text }}</span>
-        <svg ibmIcon="chevron--sort--down" size="16"
-          style="display: block; width: 16px; height: 16px; transform: rotate(-90deg);"></svg>
-      </button>
-      }
-    </div>
-  </aside>
-
-  <!-- ── Focused 底部搜索栏 ── -->
-  <div class="landing__bottom-bar">
-    <form class="landing__search-bottom surface-card" (ngSubmit)="onSend()">
-      <button type="button" class="landing__tool-button" aria-label="Add content">
-        <svg ibmIcon="add" size="16" style="display: block; width: 18px; height: 18px; color: #000000;"></svg>
-      </button>
-
-      <input #bottomInput id="landing-input-bottom" class="landing__input" type="text"
-        [placeholder]="content.inputPlaceholder" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)"
-        name="search-bottom" aria-label="Ask ITU AI" (focus)="onInputFocus()" (blur)="onInputBlur()" />
-
-      <button type="button" class="landing__mic-button" aria-label="Use microphone">
-        <svg ibmIcon="microphone" size="16" style="display: block; width: 20px; height: 20px;"></svg>
-      </button>
-
-      <button type="submit" class="landing__send" aria-label="Send question">
-        <app-carbon-icon name="send-alt-filled" [size]="18" />
-      </button>
-    </form>
-  </div>
 </section>

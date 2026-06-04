@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 
@@ -18,6 +18,15 @@ export class EditingToolComponent {
   activeTab: EditingToolTab = 'settings';
   analysisDepth = 34;
   makeShorter = false;
+
+  // For input text and character count
+  protected readonly inputText = signal<string>('');
+  protected readonly inputCount = computed(() => this.inputText().length);
+
+  onInput(event: Event): void {
+    const target = event.target as HTMLTextAreaElement;
+    this.inputText.set(target.value);
+  }
 
   onSend(): void {
     console.log('Send editing tool content');

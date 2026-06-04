@@ -1,28 +1,23 @@
 import { Injectable } from '@angular/core';
-import { Observable, of, Subject } from 'rxjs';
-import { delay, switchMap } from 'rxjs/operators';
-import { ChatSession, StreamMessage, StreamResponse } from '../models';
+import { Observable, interval } from 'rxjs';
+import { take, map } from 'rxjs/operators';
+import { ChatSession, ChatMessage, StreamResponse } from '../models';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ChatMockService {
   private chatSessions: Map<string, ChatSession> = new Map();
-  private responseSubject = new Subject<StreamResponse>();
-
-  constructor() {
-    this.initializeMockData();
-  }
-
-  private initializeMockData(): void {
-    // Initialize with empty sessions for now
-  }
 
   /**
-   * Create a new chat session
+   * Create a new chat session and persist it in memory
    */
-  createSession(title: string): ChatSession {
+  createSession(firstQuestion: string): ChatSession {
     const id = this.generateId();
+    // Derive a readable title from the first question (truncate at 60 chars)
+    const title = firstQuestion.length > 60
+      ? firstQuestion.slice(0, 57) + '…'
+      : firstQuestion;
     const session: ChatSession = {
       id,
       title,
@@ -35,66 +30,114 @@ export class ChatMockService {
   }
 
   /**
-   * Send a message and get a mock response
+   * Send a user message and receive a simulated word-by-word streaming response.
+   * Each emitted StreamResponse carries a single word chunk (done: false),
+   * followed by a final sentinel (done: true, content: '').
    */
-  sendMessage(sessionId: string, content: string): Observable<StreamResponse> {
+  sendMessage(sessionId: string, userContent: string): Observable<StreamResponse> {
     const session = this.chatSessions.get(sessionId);
+
     if (!session) {
-      return of({
-        id: '',
-        content: 'Session not found',
-        done: true,
-        error: 'Session not found',
+      return new Observable(observer => {
+        observer.next({ id: '', content: 'Session not found.', done: true, error: 'Session not found' });
+        observer.complete();
       });
     }
 
-    // Add user message to session
-    const userMessage: StreamMessage = {
+    // Append user message
+    const userMsg: ChatMessage = {
       id: this.generateId(),
-      content,
+      content: userContent,
       timestamp: new Date(),
       type: 'user',
     };
-    session.messages.push(userMessage);
+    session.messages.push(userMsg);
+    session.updatedAt = new Date();
 
-    // Simulate streaming response
-    const mockResponse = this.getMockResponse(content);
-    return of({
-      id: this.generateId(),
-      content: mockResponse,
-      done: true,
-    }).pipe(delay(500));
+    // Build mock AI response text
+    const responseText = this.getMockResponse(userContent);
+    const words = responseText.split(' ');
+    const responseId = this.generateId();
+
+    return new Observable<StreamResponse>(observer => {
+      let index = 0;
+
+      const sub = interval(50).pipe(take(words.length + 1)).subscribe({
+        next: () => {
+          if (index < words.length) {
+            // Emit word chunk (prepend space for all but first word)
+            const chunk = index === 0 ? words[index] : ' ' + words[index];
+            observer.next({ id: responseId, content: chunk, done: false });
+            index++;
+          } else {
+            // Final: persist full AI message to session, then signal done
+            const assistantMsg: ChatMessage = {
+              id: responseId,
+              content: responseText,
+              timestamp: new Date(),
+              type: 'assistant',
+            };
+            session.messages.push(assistantMsg);
+            session.updatedAt = new Date();
+            observer.next({ id: responseId, content: '', done: true });
+            observer.complete();
+          }
+        },
+        error: err => observer.error(err),
+      });
+
+      // Teardown: cancel interval if subscriber unsubscribes early
+      return () => sub.unsubscribe();
+    });
   }
 
   /**
-   * Get mock response based on query
+   * Map a query to a mock response string.
    */
   private getMockResponse(query: string): string {
-    const responses: Record<string, string> = {
-      'find the latest documents under discussion': 'Here are the latest documents under discussion: [Mock Document 1], [Mock Document 2], [Mock Document 3]...',
-      'list director candidates with biographies': 'Director Candidates:\n1. Candidate A - Experience: 20 years\n2. Candidate B - Experience: 15 years...',
-      'provide links to past pp conferences': 'Past PP Conferences:\n- PP25 (2025): [Link]\n- PP24 (2024): [Link]\n- PP23 (2023): [Link]...',
-    };
+    const lower = query.toLowerCase();
 
-    const lowerQuery = query.toLowerCase();
-    for (const [key, value] of Object.entries(responses)) {
-      if (lowerQuery.includes(key.split(' ')[0])) {
-        return value;
-      }
+    if (lower.includes('document') || lower.includes('latest')) {
+      return 'Here are the latest documents currently under discussion at PP26: ' +
+        'Document 1 — Proposal on ITU Strategic Plan 2024-2027 (C24/1), ' +
+        'Document 2 — Amendment to the ITU Convention Article 8 (C24/2), ' +
+        'Document 3 — Resolution on Bridging the Digital Divide (C24/3). ' +
+        'These documents are open for contributions until the end of the plenary session.';
     }
 
-    return 'This is a mock response. Connect to a real backend for actual answers.';
+    if (lower.includes('director') || lower.includes('candidate')) {
+      return 'The following candidates have been nominated for ITU Director positions: ' +
+        'Candidate A — Dr. Maria Chen, 20 years of experience in telecommunications policy, ' +
+        'previously served as Deputy Director of the Radiocommunication Bureau. ' +
+        'Candidate B — Mr. James Okonkwo, 15 years in digital infrastructure development, ' +
+        'former Head of ICT at the African Union. ' +
+        'Full biographies are available in document C24/Candidates.';
+    }
+
+    if (lower.includes('conference') || lower.includes('pp')) {
+      return 'Past Plenipotentiary Conferences: ' +
+        'PP-22 was held in Bucharest, Romania (26 Sep – 14 Oct 2022). ' +
+        'PP-18 was held in Dubai, UAE (29 Oct – 16 Nov 2018). ' +
+        'PP-14 was held in Busan, Republic of Korea (20 Oct – 7 Nov 2014). ' +
+        'Official records and outcome documents are available on the ITU website under the PP section.';
+    }
+
+    return 'Thank you for your question about "' + query + '". ' +
+      'This is a simulated response from the ITU AI assistant. ' +
+      'In the production version, this will be connected to a real backend that retrieves ' +
+      'and synthesises information from official PP26 documents, resolutions, and contributions. ' +
+      'Please try one of the example queries to see more specific mock responses.';
   }
 
   /**
-   * Get a session by ID
+   * Retrieve a session by ID (returns undefined if not found)
    */
   getSession(sessionId: string): ChatSession | undefined {
     return this.chatSessions.get(sessionId);
   }
 
   /**
-   * Get all sessions
+   * Get all sessions (for future sidebar history)
    */
   getAllSessions(): ChatSession[] {
     return Array.from(this.chatSessions.values());
@@ -108,7 +151,7 @@ export class ChatMockService {
   }
 
   /**
-   * Generate a unique ID
+   * Generate a short unique ID
    */
   private generateId(): string {
     return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;

@@ -32,11 +32,6 @@
 /* ── Content container ── */
 .pp-docs__content {
   width: min(100%, 48rem);
-  /*
-   * Reduced top margin vs chat-landing's clamp(8.5rem, 30vh, 30.125rem)
-   * because this page has subtitle + filter tabs + cards below the title.
-   * Formula keeps the same responsive clamp approach at a tighter scale.
-   */
   margin-top: clamp(3rem, 12vh, 10rem);
   text-align: center;
 }

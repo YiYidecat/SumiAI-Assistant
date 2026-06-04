@@ -1,0 +1,127 @@
+<section class="conversation" aria-label="Chat conversation">
+
+  <!-- ── Header bar ── -->
+  <header class="conversation__header">
+    <div class="conversation__header-left">
+      <span class="conversation__logo">
+        <span class="conversation__logo-itu">ITU </span><span class="conversation__logo-ai">AI</span>
+      </span>
+      <span class="conversation__title-divider" aria-hidden="true">·</span>
+      <h1 class="conversation__title" [title]="session?.title ?? ''">
+        {{ session?.title ?? 'New conversation' }}
+      </h1>
+    </div>
+    <button
+      type="button"
+      id="new-chat-btn"
+      class="conversation__new-chat-btn"
+      aria-label="Start a new conversation"
+      (click)="startNewChat()"
+    >
+      <svg ibmIcon="edit" size="16" style="display:block;width:16px;height:16px;"></svg>
+      New conversation
+    </button>
+  </header>
+
+  <!-- ── Body: messages col + right panel ── -->
+  <div class="conversation__body">
+
+    <!-- Messages column — contains scrollable messages + floating input -->
+    <div class="conversation__main-col">
+
+      <main class="conversation__messages" aria-live="polite" aria-label="Conversation messages">
+
+        @for (msg of messages(); track msg.id) {
+
+          <!-- User message -->
+          @if (msg.type === 'user') {
+            <div class="conversation__message conversation__message--user">
+              <div class="conversation__message-bubble">
+                <p class="conversation__message-text">{{ msg.content }}</p>
+              </div>
+            </div>
+          }
+
+          <!-- Assistant message -->
+          @if (msg.type === 'assistant') {
+            <div class="conversation__message conversation__message--assistant">
+              <div class="conversation__avatar" aria-hidden="true">
+                <span class="conversation__avatar-itu">ITU</span>
+                <span class="conversation__avatar-ai">AI</span>
+              </div>
+              <div class="conversation__message-content">
+                <p class="conversation__message-text">{{ msg.content }}<span
+                    class="conversation__cursor"
+                    [class.conversation__cursor--visible]="msg.streaming"
+                    aria-hidden="true"
+                  ></span>
+                </p>
+              </div>
+            </div>
+          }
+        }
+
+        <!-- Scroll anchor -->
+        <div #messagesEnd class="conversation__scroll-anchor" aria-hidden="true"></div>
+      </main>
+
+      <!-- ── Floating bottom input bar ── -->
+      <div class="conversation__bottom-bar">
+        <form class="conversation__search surface-card" (ngSubmit)="onSend()">
+          <button type="button" class="conversation__tool-button" aria-label="Add content" [disabled]="isStreaming()">
+            <svg ibmIcon="add" size="16" style="display:block;width:18px;height:18px;color:#000000;"></svg>
+          </button>
+
+          <input
+            #chatInput
+            id="chat-input"
+            class="conversation__input"
+            type="text"
+            placeholder="Ask a follow-up question…"
+            [ngModel]="inputQuery()"
+            (ngModelChange)="inputQuery.set($event)"
+            name="chat"
+            aria-label="Type your message"
+            [disabled]="isStreaming()"
+          />
+
+          <button type="button" class="conversation__mic-button" aria-label="Use microphone" [disabled]="isStreaming()">
+            <svg ibmIcon="microphone" size="16" style="display:block;width:20px;height:20px;"></svg>
+          </button>
+
+          <button
+            type="submit"
+            id="send-message-btn"
+            class="conversation__send"
+            aria-label="Send message"
+            [disabled]="isStreaming() || !inputQuery().trim()"
+          >
+            <app-carbon-icon name="send-alt-filled" [size]="18" />
+          </button>
+        </form>
+      </div>
+
+    </div><!-- /.conversation__main-col -->
+
+    <!-- ── Right-side Examples panel ── -->
+    <aside class="conversation__examples-panel" aria-label="Example queries">
+      <p class="conversation__examples-panel-title">Example queries</p>
+      <div class="conversation__examples-panel-list">
+        @for (query of exampleQueries; track query.id) {
+        <button
+          type="button"
+          class="example-pill-panel"
+          [disabled]="isStreaming()"
+          (click)="selectExample(query)"
+        >
+          <span>{{ query.text }}</span>
+          <svg ibmIcon="chevron--sort--down" size="16"
+            style="display:block;width:16px;height:16px;transform:rotate(-90deg);"></svg>
+        </button>
+        }
+      </div>
+    </aside>
+
+  </div><!-- /.conversation__body -->
+
+</section>

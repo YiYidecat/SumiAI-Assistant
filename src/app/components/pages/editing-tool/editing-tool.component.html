@@ -13,9 +13,12 @@
         class="editing-tool__input"
         [placeholder]="content.inputPlaceholder"
         maxlength="20000"
+        (input)="onInput($event)"
       ></textarea>
       <div class="editing-tool__search-footer">
-        <span class="editing-tool__counter">0/20,000 characters</span>
+        <span class="editing-tool__counter">
+          {{ inputCount() }}/20,000 characters
+        </span>
         <button
           type="submit"
           class="editing-tool__send"

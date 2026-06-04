@@ -11,6 +11,10 @@ export const routes: Routes = [
     loadComponent: () => import('./components/chat-landing/chat-landing.component').then(m => m.ChatLandingComponent),
   },
   {
+    path: 'ai-agent/chat/:sessionId',
+    loadComponent: () => import('./components/chat-conversation/chat-conversation.component').then(m => m.ChatConversationComponent),
+  },
+  {
     path: 'editing-tool',
     loadComponent: () => import('./components/pages/editing-tool/editing-tool.component').then(m => m.EditingToolComponent),
   },
