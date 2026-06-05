@@ -127,7 +127,7 @@
   background: transparent;
   border-radius: 1.4375rem;
   color: #1b2b32;
-  font-size: clamp(0.7rem, 1.02vw, 1.125rem);
+  font-size: clamp(0.8rem, 1.02vw, 1.125rem);
   font-weight: 700;
   text-align: left;
   opacity: 1;
@@ -197,7 +197,7 @@
   padding: 0;
   color: #0076A1;
   font-family: Gibson, 'Arial', 'Helvetica Neue', Arial, sans-serif;
-  font-size: clamp(0.35rem, 1.0vw, 0.875rem);
+  font-size: clamp(0.75rem, 0.85vw, 0.9rem);
   font-style: normal;
   font-weight: 400;
   line-height: 1.35;

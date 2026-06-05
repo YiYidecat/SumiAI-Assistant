@@ -47,6 +47,7 @@
   line-height: 1;
   letter-spacing: -0.046875rem;
   color: #000;
+  margin-bottom: clamp(0.5rem, 1.05vh, 0.75rem);
 }
 
 .pp-docs__logo-itu {
@@ -135,6 +136,7 @@
 .pp-docs__cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  align-items: start;   /* each card sizes to its own content, no forced equal height */
   gap: 0.75rem;
   text-align: left;
 }
