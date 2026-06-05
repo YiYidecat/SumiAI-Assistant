@@ -1,27 +1,27 @@
-<section class="editing-tool">
+<section class="editing-tool relative flex flex-col items-center justify-start min-w-0 min-h-0">
 
-  <div class="editing-tool__workspace">
-    <h2 class="editing-tool__title">
+  <div class="editing-tool__workspace text-center">
+    <h2 class="editing-tool__title w-full min-h-[2.25rem] text-center font-gibson font-extrabold leading-none tracking-[-0.047rem] text-black mb-5">
       {{ content.titlePrefix }}
-      <span class="logo-itu">ITU </span>
+      <span class="logo-itu text-itu-navy">ITU </span>
       <span class="logo-ai">AI</span>
       {{ content.titleSuffix }}
     </h2>
 
-    <form class="editing-tool__search" (ngSubmit)="onSend()">
+    <form class="editing-tool__search relative w-full bg-white border border-[#aebdc366] transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md" (ngSubmit)="onSend()">
       <textarea
-        class="editing-tool__input"
+        class="editing-tool__input w-full p-0 resize-none overflow-auto text-foreground leading-[1.5] bg-transparent border-0 outline-none font-[inherit] placeholder:text-itu-muted placeholder:text-left"
         [placeholder]="content.inputPlaceholder"
         maxlength="20000"
         (input)="onInput($event)"
       ></textarea>
       <div class="editing-tool__search-footer">
-        <span class="editing-tool__counter">
+        <span class="editing-tool__counter font-normal text-itu-muted">
           {{ inputCount() }}/20,000 characters
         </span>
         <button
           type="submit"
-          class="editing-tool__send"
+          class="editing-tool__send grid place-items-center p-0 text-white bg-itu-blue border-0 rounded-full shadow-itu-send cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2"
           aria-label="Send content"
         >
           <app-carbon-icon name="send-alt-filled" [size]="18" />
@@ -31,11 +31,11 @@
   </div>
 </section>
 
-<aside class="right-side" aria-label="Editing tool side panel">
-  <div class="right-side__tabs" role="tablist" aria-label="Editing tool panel">
+<aside class="right-side flex flex-col h-full min-w-0 bg-[rgba(217,237,245,0.4)] border-l border-itu-light" aria-label="Editing tool side panel">
+  <div class="right-side__tabs flex border-b border-[#cbe1ea]" role="tablist" aria-label="Editing tool panel">
     <button
       type="button"
-      class="right-side__tab"
+      class="right-side__tab relative p-0 text-itu-muted font-[inherit] font-bold bg-transparent border-0 cursor-pointer transition-colors duration-200 hover:text-[#5d7e88]"
       role="tab"
       [class.right-side__tab--active]="activeTab === 'settings'"
       [attr.aria-selected]="activeTab === 'settings'"
@@ -45,7 +45,7 @@
     </button>
     <button
       type="button"
-      class="right-side__tab"
+      class="right-side__tab relative p-0 text-itu-muted font-[inherit] font-bold bg-transparent border-0 cursor-pointer transition-colors duration-200 hover:text-[#5d7e88]"
       role="tab"
       [class.right-side__tab--active]="activeTab === 'history'"
       [attr.aria-selected]="activeTab === 'history'"
@@ -56,19 +56,19 @@
   </div>
 
   @if (activeTab === 'settings') {
-    <form class="right-side__panel" role="tabpanel" aria-label="Settings">
-      <label class="field">
-        <span class="field__Output-language">Output language</span>
-        <span class="field__select">
-          <select class="field__control" aria-label="Output language">
+    <form class="right-side__panel flex flex-col" role="tabpanel" aria-label="Settings">
+      <label class="field flex flex-col">
+        <span class="field__Output-language text-itu-text font-medium leading-[1.2]">Output language</span>
+        <span class="field__select relative block w-full">
+          <select class="field__control w-full text-itu-text font-[inherit] font-medium bg-white border border-itu-border outline-none appearance-none cursor-pointer transition-all duration-200 hover:border-[#b8d3dc] focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]" aria-label="Output language">
             <option>English</option>
           </select>
           <app-carbon-icon name="chevron-down" [size]="14" />
         </span>
       </label>
 
-      <div class="field field--range">
-        <span class="field__label">Analysis depth</span>
+      <div class="field field--range flex flex-col">
+        <span class="field__label text-itu-text font-medium leading-[1.2]">Analysis depth</span>
         <span class="field__range-labels">
           <span>Standard</span>
           <span>Deep</span>
@@ -85,33 +85,33 @@
         />
       </div>
 
-      <label class="switch-row">
+      <label class="switch-row flex items-center justify-start text-itu-text font-bold cursor-pointer select-none">
         <input
           type="checkbox"
-          class="switch-row__input"
+          class="switch-row__input sr-only"
           [checked]="makeShorter"
           (change)="toggleMakeShorter()"
           aria-label="Make it shorter"
         />
-        <span class="switch" aria-hidden="true">
-          <span class="switch__thumb"></span>
+        <span class="switch relative inline-block bg-itu-light rounded-pill shrink-0 transition-colors duration-200" aria-hidden="true">
+          <span class="switch__thumb absolute top-1 left-1 bg-white rounded-full shadow-sm transition-transform duration-[0.22s]"></span>
         </span>
-        <span class="field__label">Make it shorter</span>
+        <span class="field__label text-itu-text font-medium leading-[1.2]">Make it shorter</span>
       </label>
 
-      <label class="field">
-        <span class="field__label">Custom Instructions</span>
+      <label class="field flex flex-col">
+        <span class="field__label text-itu-text font-medium leading-[1.2]">Custom Instructions</span>
         <textarea
-          class="field__textarea"
+          class="field__textarea w-full text-itu-text font-[inherit] resize-none bg-itu-panel border border-itu-panel outline-none transition-all duration-200 focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
           placeholder="Type any requirements for the editing..."
         ></textarea>
       </label>
 
-      <button type="button" class="right-side__apply">Apply</button>
+      <button type="button" class="right-side__apply self-start text-white font-[inherit] font-normal tracking-[0.0045rem] bg-[#0174A3] border-0 rounded-pill shadow-[0_0.18rem_0.45rem_rgb(0_145_182/0.28)] cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]">Apply</button>
     </form>
   } @else {
-    <div class="right-side__panel right-side__history" role="tabpanel" aria-label="History">
-      <p class="right-side__history-empty">No history yet.</p>
+    <div class="right-side__panel right-side__history flex flex-col" role="tabpanel" aria-label="History">
+      <p class="right-side__history-empty m-0 text-[#9dafb5] font-medium">No history yet.</p>
     </div>
   }
 </aside>

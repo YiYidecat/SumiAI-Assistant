@@ -35,3 +35,5 @@ yarn.lock
 # agents
 .agents/
 skills-lock.json
+issues.md
+prd.md

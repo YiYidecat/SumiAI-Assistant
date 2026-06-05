@@ -5,41 +5,24 @@
   min-height: 0;
 }
 
+/* ── Translate main — clamp padding only ── */
 .translate {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
   padding: clamp(1rem, 2vw, 2rem) clamp(1.25rem, 3vw, 3rem);
-  min-width: 0;
-  min-height: 0;
 }
 
+/* ── Workspace — clamp width and margin-top only ── */
 .translate__workspace {
   width: min(100%, 34.5rem);
   margin-top: clamp(8.5rem, 30vh, 30.125rem);
-  text-align: center;
 }
 
+/* ── Title — clamp font-size only ── */
 .translate__title {
-  width: 100%;
-  min-height: 2.25rem;
-
-  text-align: center;
-  font-family: 'Gibson', 'Arial', 'Helvetica Neue', Arial, sans-serif;
-  font-weight: 800;
   font-size: clamp(1.5rem, 1.83vw, 1.75rem);
-  line-height: 1;
-  letter-spacing: -0.098rem;
-  color: #000;
-  margin-bottom: 1.25rem;
 }
 
-.logo-itu {
-  color: #004d6b;
-}
-.logo-ai { 
+/* ── Gradient AI logo — kept in CSS (gradient text) ── */
+.logo-ai {
   background: linear-gradient(90deg, #004d6b 0%, #009cd5 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -47,54 +30,34 @@
   color: transparent;
 }
 
-/* Content card (textarea container) */
+/* ── Content card (textarea container) — clamp height, padding, border-radius, box-shadow ── */
 .translate__card {
-  position: relative;
-  width: 100%;
   height: clamp(5.35rem, 12vw, 7.25rem);
   padding: clamp(0.85rem, 1.2vw, 1.1rem) clamp(0.95rem, 1.4vw, 1.25rem);
-  background: #fff;
-  border: 0.0625rem solid #aebdc366;
   border-radius: clamp(0.85rem, 1.1vw, 1.1rem);
   box-shadow: 0 0.2rem 0.55rem #00baff1f;
+  opacity: 1;
+  transform: translateY(0);
   transition:
     opacity 0.25s ease,
     transform 0.25s ease,
     border-color 0.22s ease,
     box-shadow 0.22s ease;
-  opacity: 1;
-  transform: translateY(0);
 }
 
-.translate__card:hover,
-.translate__card:focus-within {
-  box-shadow: 0 0.5rem 1.25rem hsl(var(--shadow-color) / 0.14);
-  border-color: hsl(var(--border));
-}
-
+/* ── Input — clamp font-size and height calc ── */
 .translate__input {
-  width: 100%;
   height: calc(100% - 1.6rem);
-  padding: 0;
-  resize: none;
-  overflow: auto;
-  color: hsl(var(--foreground));
   font-size: clamp(0.7rem, 0.78vw, 1.02rem);
-  /* font-weight: 500; */
-  line-height: 1.5;
-  background: transparent;
-  border: 0;
-  outline: 0;
-  font-family: inherit;
 }
 
 .translate__input::placeholder {
   text-align: left;
-  /* font: normal normal normal 16px/18px Gibson; */
   letter-spacing: 0px;
   color: #AEBDC3;
 }
 
+/* ── Card footer — absolute positioning (kept in CSS) ── */
 .translate__card-footer {
   position: absolute;
   left: clamp(0.95rem, 1.4vw, 1.25rem);
@@ -105,120 +68,38 @@
   gap: clamp(0.45rem, 0.65vw, 0.6rem);
 }
 
-/* "+" / Upload button — circular outlined */
+/* ── Add button — clamp width/height only ── */
 .translate__add {
-  display: grid;
   width: clamp(1.45rem, 1.85vw, 1.75rem);
   height: clamp(1.45rem, 1.85vw, 1.75rem);
-  place-items: center;
-  padding: 0;
-  color: #91aab2;
-  background: #fff;
-  border: 0.0625rem solid #d8e6eb;
-  border-radius: 50%;
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
 }
 
-.translate__add:hover {
-  color: #0076a1;
-  background: #e6f7fc;
-  border-color: hsl(var(--primary) / 0.36);
-  box-shadow: 0 0.2rem 0.5rem #00baff1f;
-}
-
-.translate__add:active {
-  transform: translateY(0);
-}
-
-.translate__add:focus-visible {
-  outline: 0.1875rem solid hsl(var(--ring));
-  outline-offset: 0.125rem;
-}
-
-/* Counter aligned to the right (next to the send button) */
+/* ── Counter — clamp font-size only ── */
 .translate__counter {
-  margin-left: auto;
   font-size: clamp(0.55rem, 1.0vw, 0.75rem);
-  font-weight: 400;
-  color: #AEBDC3;
-  letter-spacing: 0px;
 }
 
-/* Send button (round, primary) */
+/* ── Send — clamp width/height only ── */
 .translate__send {
-  display: grid;
   width: clamp(1.45rem, 1.85vw, 2rem);
   height: clamp(1.45rem, 1.85vw, 2rem);
-  place-items: center;
-  padding: 0;
-  color: #fff;
-  background: #009CD5;
-  border: 0;
-  border-radius: 50%;
-  box-shadow: 0 0.2rem 0.5rem rgb(0 145 182 / 0.32);
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
 }
 
-.translate__send:hover {
-  background: #007a99;
-  box-shadow: 0 0.3rem 0.7rem rgb(0 145 182 / 0.42);
-}
-
-.translate__send:active {
-  transform: translateY(0);
-}
-
-.translate__send:focus-visible {
-  outline: 0.1875rem solid hsl(var(--ring));
-  outline-offset: 0.125rem;
-}
-
-/* ============================================================
- * Right side panel (Settings / History)
- * ============================================================ */
+/* ── Right side — clamp padding and gap only ── */
 .right-side {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-width: 0;
   padding: clamp(0.85rem, 1.4vw, 1.35rem) clamp(0.95rem, 1.55vw, 1.5rem);
-  background: rgba(217, 237, 245, 0.4);
-  border-left: 0.0625rem solid #d9edf5;
   gap: clamp(0.15rem, 0.15vw, 0.18rem);
 }
 
+/* ── Tabs — clamp gap only ── */
 .right-side__tabs {
-  display: flex;
   gap: clamp(0.6rem, 1.0vw, 1.0rem);
-  /* padding-bottom: clamp(0.45rem, 0.7vw, 0.65rem); */
-  border-bottom: 0.0625rem solid #cbe1ea;
 }
 
+/* ── Tab — clamp font-size and bottom padding; ::after active indicator ── */
 .right-side__tab {
-  position: relative;
   padding: 0 0 clamp(0.32rem, 0.6vw, 0.5rem);
-  color: #AEBDC3;
-  font-family: inherit;
   font-size: clamp(0.78rem, 1.2vw, 1.2rem);
-  font-weight: 700;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.right-side__tab:hover {
-  color: #5d7e88;
 }
 
 .right-side__tab--active {
@@ -246,31 +127,34 @@
   border-radius: 0.25rem;
 }
 
+/* ── Panel — clamp gap and padding-top only ── */
 .right-side__panel {
-  display: flex;
-  flex-direction: column;
   gap: clamp(1.3rem, 2vh, 2rem);
   padding-top: clamp(0.7rem, 1.4vh, 1rem);
 }
 
-/* ---------- Generic field ---------- */
+/* ── Field — clamp gap only ── */
 .field {
-  display: flex;
-  flex-direction: column;
   gap: clamp(0.3rem, 0.7vw, 0.6rem);
 }
 
+/* ── Field label — clamp font-size only (no border-image for translate) ── */
 .field__label {
-  color: #1b2b32;
   font-size: clamp(0.68rem, 1.0vw, 1.02rem);
-  font-weight: 500;
-  line-height: 1.2;
 }
 
-/* ---------- Select / dropdown ---------- */
+/* ── Field--language — clamp gap only ── */
+.field--language {
+  gap: clamp(0.35rem, 0.65vh, 0.55rem);
+}
+
+/* ── Language pair — clamp gap only ── */
+.language-pair {
+  gap: clamp(0.18rem, 0.3vh, 0.32rem);
+}
+
+/* ── Select — clamp margins (kept in CSS) + absolute icon positioning ── */
 .field__select {
-  position: relative;
-  display: block;
   margin-top: 0.4375rem;
   margin-bottom: 0.4375rem;
   margin-left: 0.4375rem;
@@ -286,103 +170,32 @@
   pointer-events: none;
 }
 
+/* ── Control — clamp h, padding, border-radius, box-shadow ── */
 .field__control {
-  width: 100%;
   height: clamp(1.85rem, 2.5vw, 2.5rem);
   padding: 0 clamp(1.6rem, 2.5vw, 2.5rem) 0 clamp(0.65rem, 1vw, 1rem);
-  color: #1b2b32;
-  font-family: inherit;
   font-size: clamp(0.68rem, 1.0vw, 1.02rem);
-  font-weight: 500;
-  background: #fff;
-  border: 0.0625rem solid #d8e6eb;
   border-radius: clamp(0.4rem, 0.55vw, 0.55rem);
   box-shadow: 0 0.1rem 0.2rem #00baff0d;
-  outline: 0;
-  appearance: none;
   -webkit-appearance: none;
-  cursor: pointer;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
 }
 
-.field__control:hover {
-  border-color: #b8d3dc;
-}
-
-.field__control:focus {
-  border-color: hsl(var(--primary) / 0.5);
-  box-shadow: 0 0 0 0.125rem hsl(var(--primary) / 0.18);
-}
-
-/* ---------- Language pair (input <-> output) ---------- */
-.field--language {
-  gap: clamp(0.35rem, 0.65vh, 0.55rem);
-}
-
-.language-pair {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: clamp(0.18rem, 0.3vh, 0.32rem);
-
-  width: 100%;
-  /* height: 8.6rem; */
-  background: #D1EBF5 0% 0% no-repeat padding-box;
-  border: 1px solid #D1EBF5;
-  opacity: 1;
-  border-radius: 1.125rem;
-}
-
+/* ── Swap button — clamp width/height only ── */
 .language-pair__swap {
-  align-self: center;
-  display: grid;
   width: clamp(1.4rem, 1.8vw, 1.65rem);
   height: clamp(1.4rem, 1.8vw, 1.65rem);
-  place-items: center;
-  padding: 0;
-  color: #1b2b32;
-  background: transparent;
-  border: 0;
-  border-radius: 0.4rem;
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    transform 0.2s ease;
 }
 
-.language-pair__swap:hover {
-  color: #0076a1;
-  background: rgb(0 145 182 / 0.08);
-}
-
-.language-pair__swap:active {
-  transform: scale(0.96);
-}
-
-.language-pair__swap:focus-visible {
-  outline: 0.1875rem solid hsl(var(--ring));
-  outline-offset: 0.1875rem;
-}
-
-/* ============================================================
- * History (placeholder)
- * ============================================================ */
+/* ── History empty — clamp padding-top and font-size ── */
 .right-side__history-empty {
-  margin: 0;
   padding-top: clamp(0.5rem, 1.2vh, 0.85rem);
-  color: #9dafb5;
   font-size: clamp(0.68rem, 0.78vw, 0.82rem);
-  font-weight: 500;
 }
 
 /* ============================================================
  * Reduced motion
  * ============================================================ */
 @media (prefers-reduced-motion: reduce) {
-
   .translate__add,
   .translate__send,
   .right-side__tab,

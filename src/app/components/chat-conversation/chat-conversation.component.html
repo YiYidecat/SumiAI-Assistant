@@ -1,20 +1,20 @@
-<section class="conversation" aria-label="Chat conversation">
+<section class="conversation flex flex-col h-full min-h-0 bg-transparent overflow-hidden box-border" aria-label="Chat conversation">
 
   <!-- ── Header bar ── -->
-  <header class="conversation__header">
-    <div class="conversation__header-left">
-      <span class="conversation__logo">
+  <header class="conversation__header flex items-center justify-between shrink-0 gap-4 min-h-[3.5rem]">
+    <div class="conversation__header-left flex items-center gap-2.5 min-w-0 flex-1">
+      <span class="conversation__logo font-gibson font-extrabold whitespace-nowrap shrink-0 tracking-[-0.02em]">
         <span class="conversation__logo-itu">ITU </span><span class="conversation__logo-ai">AI</span>
       </span>
-      <span class="conversation__title-divider" aria-hidden="true">·</span>
-      <h1 class="conversation__title" [title]="session?.title ?? ''">
+      <span class="conversation__title-divider text-muted-foreground text-[1.1rem] shrink-0" aria-hidden="true">·</span>
+      <h1 class="conversation__title m-0 font-medium text-foreground whitespace-nowrap overflow-hidden text-ellipsis min-w-0" [title]="session?.title ?? ''">
         {{ session?.title ?? 'New conversation' }}
       </h1>
     </div>
     <button
       type="button"
       id="new-chat-btn"
-      class="conversation__new-chat-btn"
+      class="conversation__new-chat-btn inline-flex items-center gap-1.5 shrink-0 py-2 px-4 text-[0.8125rem] font-medium font-[inherit] text-itu-mid bg-transparent border border-dashed border-[hsl(var(--primary)/0.4)] rounded-[1.5rem] cursor-pointer transition-all duration-200 hover:bg-[rgba(255,255,255,0.5)] hover:border-[hsl(var(--primary)/0.6)] hover:shadow-sm focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2"
       aria-label="Start a new conversation"
       (click)="startNewChat()"
     >
@@ -24,34 +24,34 @@
   </header>
 
   <!-- ── Body: messages col + right panel ── -->
-  <div class="conversation__body">
+  <div class="conversation__body grid flex-1 min-h-0 overflow-hidden">
 
     <!-- Messages column — contains scrollable messages + floating input -->
-    <div class="conversation__main-col">
+    <div class="conversation__main-col relative flex flex-col min-h-0 overflow-hidden">
 
-      <main class="conversation__messages" aria-live="polite" aria-label="Conversation messages">
+      <main class="conversation__messages flex flex-col gap-0 flex-1 overflow-y-auto scroll-smooth pb-24" aria-live="polite" aria-label="Conversation messages">
 
         @for (msg of messages(); track msg.id) {
 
           <!-- User message -->
           @if (msg.type === 'user') {
-            <div class="conversation__message conversation__message--user">
-              <div class="conversation__message-bubble">
-                <p class="conversation__message-text">{{ msg.content }}</p>
+            <div class="conversation__message conversation__message--user flex w-full justify-end mb-5">
+              <div class="conversation__message-bubble max-w-[min(80%,36rem)] py-3 px-[1.125rem] bg-[hsl(var(--primary)/0.12)] border border-[hsl(var(--primary)/0.2)] rounded-[1.25rem_1.25rem_0.25rem_1.25rem]">
+                <p class="conversation__message-text m-0 text-itu-navy font-medium leading-[1.6]">{{ msg.content }}</p>
               </div>
             </div>
           }
 
           <!-- Assistant message -->
           @if (msg.type === 'assistant') {
-            <div class="conversation__message conversation__message--assistant">
-              <div class="conversation__avatar" aria-hidden="true">
-                <span class="conversation__avatar-itu">ITU</span>
-                <span class="conversation__avatar-ai">AI</span>
+            <div class="conversation__message conversation__message--assistant grid gap-[0.875rem] items-start mb-8">
+              <div class="conversation__avatar flex flex-col items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-itu-navy to-itu-blue shrink-0 mt-0.5" aria-hidden="true">
+                <span class="conversation__avatar-itu text-[0.55rem] font-extrabold text-white/85 tracking-[0.02em] leading-none font-gibson">ITU</span>
+                <span class="conversation__avatar-ai text-[0.45rem] font-extrabold text-white leading-none font-gibson">AI</span>
               </div>
-              <div class="conversation__message-content">
-                <p class="conversation__message-text">{{ msg.content }}<span
-                    class="conversation__cursor"
+              <div class="conversation__message-content min-w-0">
+                <p class="conversation__message-text m-0 text-foreground leading-[1.75] whitespace-pre-wrap break-words">{{ msg.content }}<span
+                    class="conversation__cursor inline-block w-0.5 h-[1.1em] bg-itu-blue rounded-[1px] ml-0.5 align-text-bottom opacity-0 transition-opacity duration-150"
                     [class.conversation__cursor--visible]="msg.streaming"
                     aria-hidden="true"
                   ></span>
@@ -62,20 +62,20 @@
         }
 
         <!-- Scroll anchor -->
-        <div #messagesEnd class="conversation__scroll-anchor" aria-hidden="true"></div>
+        <div #messagesEnd class="conversation__scroll-anchor h-px shrink-0" aria-hidden="true"></div>
       </main>
 
       <!-- ── Floating bottom input bar ── -->
-      <div class="conversation__bottom-bar">
-        <form class="conversation__search surface-card" (ngSubmit)="onSend()">
-          <button type="button" class="conversation__tool-button" aria-label="Add content" [disabled]="isStreaming()">
+      <div class="conversation__bottom-bar absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none">
+        <form class="conversation__search flex w-full max-w-[40rem] items-center gap-2 px-3 bg-white border border-[#AEBDC380] rounded-[2.4375rem] pointer-events-auto transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md surface-card" (ngSubmit)="onSend()">
+          <button type="button" class="conversation__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#91aab2] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Add content" [disabled]="isStreaming()">
             <svg ibmIcon="add" size="16" style="display:block;width:18px;height:18px;color:#000000;"></svg>
           </button>
 
           <input
             #chatInput
             id="chat-input"
-            class="conversation__input"
+            class="conversation__input min-w-0 flex-1 text-foreground bg-transparent border-0 outline-none font-[inherit] placeholder:text-[#b4c5ca] disabled:opacity-60 disabled:cursor-not-allowed"
             type="text"
             placeholder="Ask a follow-up question…"
             [ngModel]="inputQuery()"
@@ -85,14 +85,14 @@
             [disabled]="isStreaming()"
           />
 
-          <button type="button" class="conversation__mic-button" aria-label="Use microphone" [disabled]="isStreaming()">
+          <button type="button" class="conversation__mic-button grid w-8 h-8 shrink-0 place-items-center text-muted-foreground rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Use microphone" [disabled]="isStreaming()">
             <svg ibmIcon="microphone" size="16" style="display:block;width:20px;height:20px;"></svg>
           </button>
 
           <button
             type="submit"
             id="send-message-btn"
-            class="conversation__send"
+            class="conversation__send grid place-items-center p-0 text-white bg-itu-blue border-0 rounded-full shadow-itu-send shrink-0 cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2"
             aria-label="Send message"
             [disabled]="isStreaming() || !inputQuery().trim()"
           >
@@ -104,13 +104,13 @@
     </div><!-- /.conversation__main-col -->
 
     <!-- ── Right-side Examples panel ── -->
-    <aside class="conversation__examples-panel" aria-label="Example queries">
-      <p class="conversation__examples-panel-title">Example queries</p>
-      <div class="conversation__examples-panel-list">
+    <aside class="conversation__examples-panel col-start-2 flex flex-col overflow-y-auto" aria-label="Example queries">
+      <p class="conversation__examples-panel-title m-0 text-itu-caption font-semibold">Example queries</p>
+      <div class="conversation__examples-panel-list flex flex-col items-start gap-2.5">
         @for (query of exampleQueries; track query.id) {
         <button
           type="button"
-          class="example-pill-panel"
+          class="example-pill-panel inline-flex items-center gap-2 py-2 px-[0.875rem] text-itu-mid font-gibson font-medium bg-[rgba(255,255,255,0.25)] border border-dashed border-itu-mid rounded-[1.25rem] cursor-pointer text-left transition-all duration-200 tracking-[-0.03rem] hover:bg-[rgba(255,255,255,0.9)] hover:border-[hsl(var(--primary)/0.5)] hover:shadow-sm disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
           [disabled]="isStreaming()"
           (click)="selectExample(query)"
         >

@@ -1,25 +1,25 @@
-<section class="pp-docs" aria-labelledby="pp-docs-title">
+<section class="pp-docs flex flex-col items-center justify-start min-w-0 min-h-0 h-full overflow-y-auto box-border" aria-labelledby="pp-docs-title">
 
   <!-- ── Main content ── -->
-  <div class="pp-docs__content">
+  <div class="pp-docs__content w-full max-w-[48rem] mx-auto text-center">
 
     <!-- Title -->
-    <h2 id="pp-docs-title" class="pp-docs__title">
+    <h2 id="pp-docs-title" class="pp-docs__title w-full min-h-[2.25rem] text-center font-gibson font-extrabold leading-none tracking-[-0.047rem] text-black">
       {{ content.titlePrefix }}
-      <span class="pp-docs__logo-itu">ITU </span>
+      <span class="pp-docs__logo-itu text-itu-navy">ITU </span>
       <span class="pp-docs__logo-ai">AI</span>
       {{ content.titleSuffix }}
     </h2>
 
     <!-- Subtitle -->
-    <p class="pp-docs__subtitle">{{ content.subtitle }}</p>
+    <p class="pp-docs__subtitle max-w-[48rem] mx-auto text-[#A2A2A2] font-semibold leading-[1.55] text-center tracking-[-0.034rem]">{{ content.subtitle }}</p>
 
     <!-- Filter tabs -->
-    <nav class="pp-docs__tabs" role="tablist" aria-label="Document category filter">
+    <nav class="pp-docs__tabs flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Document category filter">
       @for (tab of content.filterTabs; track tab.id) {
         <button
           type="button"
-          class="pp-docs__tab"
+          class="pp-docs__tab py-[0.35rem] px-4 font-[inherit] font-medium text-black bg-transparent border border-[#B4B4B4] rounded-pill cursor-pointer whitespace-nowrap transition-all duration-200 hover:text-itu-mid hover:bg-[rgba(255,255,255,0.7)] hover:border-itu-mid focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
           role="tab"
           [id]="'pp-docs-tab-' + tab.id"
           [class.pp-docs__tab--active]="selectedTabId() === tab.id"
@@ -35,7 +35,7 @@
     <!-- Example cards grid -->
     <div
       id="pp-docs-cards"
-      class="pp-docs__cards"
+      class="pp-docs__cards grid grid-cols-2 items-start gap-3 text-left"
       role="tabpanel"
       [attr.aria-labelledby]="'pp-docs-tab-' + selectedTabId()"
       aria-label="Example queries"
@@ -43,7 +43,7 @@
       @for (card of filteredCards(); track card.id) {
         <button
           type="button"
-          class="pp-docs__card"
+          class="pp-docs__card block w-full py-[0.875rem] px-4 text-itu-mid font-gibson font-medium leading-[1.55] text-left bg-[rgba(255,255,255,0.25)] border border-dashed border-itu-mid rounded-[1.25rem] cursor-pointer transition-all duration-200 hover:bg-[rgba(255,255,255,0.9)] hover:border-[hsl(var(--primary)/0.55)] hover:shadow-itu-md active:scale-[0.99] focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
           [attr.aria-label]="'Ask: ' + card.text"
           (click)="selectExample(card.text)"
         >
@@ -52,7 +52,7 @@
       }
 
       @if (filteredCards().length === 0) {
-        <p class="pp-docs__cards-empty">No example queries for this category yet.</p>
+        <p class="pp-docs__cards-empty col-span-full m-0 py-6 text-center text-[#9dafb5]">No example queries for this category yet.</p>
       }
     </div>
 
@@ -61,16 +61,16 @@
 </section>
 
 <!-- ── Bottom search bar — direct :host child so grid-template-rows applies ── -->
-<div class="pp-docs__bottom-bar">
-  <form class="pp-docs__search" (ngSubmit)="onSend()">
+<div class="pp-docs__bottom-bar col-start-1 row-start-2 flex items-center justify-center">
+  <form class="pp-docs__search flex w-full max-w-[40rem] items-center gap-2 px-3 bg-white border border-[#AEBDC380] rounded-[2.4375rem] transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md" (ngSubmit)="onSend()">
 
-    <button type="button" class="pp-docs__tool-button" aria-label="Add content">
+    <button type="button" class="pp-docs__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#91aab2] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc]" aria-label="Add content">
       <svg ibmIcon="add" size="16" style="display: block; width: 18px; height: 18px; color: #000000;"></svg>
     </button>
 
     <input
       id="pp-docs-search-input"
-      class="pp-docs__input"
+      class="pp-docs__input min-w-0 flex-1 text-foreground bg-transparent border-0 outline-none font-[inherit] placeholder:text-[#b4c5ca]"
       type="text"
       [placeholder]="content.inputPlaceholder"
       [ngModel]="searchQuery()"
@@ -79,11 +79,11 @@
       aria-label="Ask ITU AI"
     />
 
-    <button type="button" class="pp-docs__mic-button" aria-label="Use microphone">
+    <button type="button" class="pp-docs__mic-button grid w-8 h-8 shrink-0 place-items-center text-muted-foreground bg-transparent border-0 rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc]" aria-label="Use microphone">
       <svg ibmIcon="microphone" size="16" style="display: block; width: 20px; height: 20px;"></svg>
     </button>
 
-    <button type="submit" class="pp-docs__send" aria-label="Send question">
+    <button type="submit" class="pp-docs__send grid place-items-center p-0 text-white bg-itu-blue border-0 rounded-full shadow-itu-send cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2" aria-label="Send question">
       <app-carbon-icon name="send-alt-filled" [size]="18" />
     </button>
 

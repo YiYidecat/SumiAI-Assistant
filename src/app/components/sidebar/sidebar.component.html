@@ -1,42 +1,65 @@
 <!-- Mobile backdrop — click to close the drawer -->
 <div class="sidebar__overlay" (click)="closeDrawer()" aria-hidden="true"></div>
 
-<aside class="sidebar" aria-label="Primary navigation">
-  <div class="sidebar__brand">
-    <h1 class="sidebar__logo">
-      <span class="sidebar__logo-itu">ITU </span>
+<aside
+  class="sidebar flex w-full h-full flex-col bg-[rgba(217,237,245,0.52)] rounded-[1.125rem_0_0_1.125rem] relative"
+  aria-label="Primary navigation"
+>
+  <div class="sidebar__brand relative">
+    <h1 class="sidebar__logo font-gibson font-[770] leading-none tracking-[-0.025em]">
+      <span class="sidebar__logo-itu text-itu-navy">ITU </span>
       <span class="sidebar__logo-ai"> AI</span>
     </h1>
-    <p class="sidebar__powered">Powered by ITU</p>
+    <p class="sidebar__powered text-left leading-[1.5] tracking-[-0.03em] text-itu-muted">Powered by ITU</p>
   </div>
 
-  <nav class="sidebar__nav">
+  <nav class="sidebar__nav flex flex-1 flex-col">
     @for (item of navItems(); track item.id) {
-    <a class="sidebar__nav-item" [class.sidebar__nav-item--disabled]="item.disabled"
-      [attr.aria-disabled]="item.disabled || null" [routerLink]="item.route"
-      routerLinkActive="sidebar__nav-item--active" [routerLinkActiveOptions]="{ exact: true }"
-      (click)="closeDrawer()">
+    <a
+      class="sidebar__nav-item flex items-center gap-2.5 bg-transparent rounded-pill text-itu-text font-bold text-left cursor-pointer no-underline transition-colors duration-200 hover:text-itu-dark hover:bg-[#d6edf5] hover:shadow-itu-md"
+      [class.sidebar__nav-item--disabled]="item.disabled"
+      [class.cursor-default]="item.disabled"
+      [attr.aria-disabled]="item.disabled || null"
+      [routerLink]="item.route"
+      routerLinkActive="sidebar__nav-item--active bg-[#D1EAF2]"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="closeDrawer()"
+    >
       <svg [ibmIcon]="item.icon" size="16" style="display: block; width: 18px; height: 18px;"></svg>
       <span>{{ item.label }}</span>
     </a>
     }
   </nav>
 
-  <footer class="sidebar__footer">
-    <div class="sidebar__footer-links">
-      <a class="sidebar__footer-link" routerLink="/disclaimer" aria-label="Open disclaimer" (click)="closeDrawer()">
+  <footer class="sidebar__footer flex items-end justify-between gap-3">
+    <div class="sidebar__footer-links flex items-center">
+      <a
+        class="sidebar__footer-link inline-flex items-center gap-1 p-0 text-itu-mid font-gibson text-sm font-normal leading-[1.35] bg-transparent border-0 cursor-pointer underline underline-offset-2 transition-colors duration-200 hover:text-itu-navy"
+        routerLink="/disclaimer"
+        aria-label="Open disclaimer"
+        (click)="closeDrawer()"
+      >
         <span>Disclaimer</span>
         <svg ibmIcon="launch" size="16" style="display: block; width: 14px; height: 14px;"></svg>
       </a>
-      <button type="button" class="sidebar__footer-link" aria-label="Open feedback">
+      <button
+        type="button"
+        class="sidebar__footer-link inline-flex items-center gap-1 p-0 text-itu-mid font-gibson text-sm font-normal leading-[1.35] bg-transparent border-0 cursor-pointer underline underline-offset-2 transition-colors duration-200 hover:text-itu-navy"
+        aria-label="Open feedback"
+      >
         <span>Feedback</span>
         <svg ibmIcon="launch" size="16" style="display: block; width: 14px; height: 14px;"></svg>
       </button>
     </div>
 
-    <div class="sidebar__accessibility" aria-label="Accessibility controls">
+    <div class="sidebar__accessibility flex items-center gap-2" aria-label="Accessibility controls">
       @for (action of accessibilityActions(); track action.id) {
-      <button type="button" class="sidebar__round-button" [attr.aria-label]="action.label" [title]="action.label">
+      <button
+        type="button"
+        class="sidebar__round-button grid place-items-center text-[#0c6377] bg-[rgba(255,255,255,0.2)] border border-[hsl(var(--primary)/0.35)] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-navy hover:bg-[rgba(255,255,255,0.72)] hover:border-[hsl(var(--primary)/0.58)] hover:shadow-itu-md"
+        [attr.aria-label]="action.label"
+        [title]="action.label"
+      >
         <svg [ibmIcon]="action.icon" size="16" style="display: block; width: 18px; height: 18px;"></svg>
       </button>
       }

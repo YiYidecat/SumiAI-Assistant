@@ -1,3 +1,4 @@
+/* ── Host sizing (clamp width cannot be expressed in Tailwind config) ── */
 :host {
   display: flex;
   width: clamp(14rem, 23.8%, 22.75rem);
@@ -24,18 +25,12 @@
   }
 }
 
+/* ── Sidebar padding (clamp) ── */
 .sidebar {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  flex-direction: column;
   padding: clamp(1rem, 1.55vw, 1.5rem);
-  background: rgba(217, 237, 245, 0.52) 0% 0% no-repeat padding-box;
-  border-radius: 1.125rem 0 0 1.125rem;
-  position: relative;
 }
 
-/* Mobile: flat left edge (it's already flush against the viewport left) */
+/* Mobile: flat left edge, blur, shadow, scroll */
 @media (max-width: 768px) {
   .sidebar {
     border-radius: 0 1.125rem 1.125rem 0;
@@ -72,26 +67,19 @@
   }
 }
 
+/* ── Brand block clamp margins ── */
 .sidebar__brand {
   margin-bottom: clamp(1.25rem, 4vh, 3.15rem);
-  margin-top: clamp(.25rem, 4vh, .65rem);
-  position: relative;
+  margin-top: clamp(0.25rem, 4vh, 0.65rem);
 }
 
+/* ── Logo clamp font-size and indent ── */
 .sidebar__logo {
   font-size: clamp(2.05rem, 3.25vw, 3.25rem);
-  font-weight: 770;
-  line-height: 1;
-  letter-spacing: -0.025em;
   margin-left: clamp(0.75rem, 1.6vw, 1.5rem);
 }
 
-/* ITU - 深蓝色 */
-.sidebar__logo-itu {
-  color: #004d6b;
-}
-
-/* AI - 从深蓝到浅蓝的渐变 */
+/* AI gradient text — cannot be expressed with Tailwind */
 .sidebar__logo-ai {
   background: linear-gradient(90deg, #004d6b 0%, #009cd5 100%);
   -webkit-background-clip: text;
@@ -100,53 +88,35 @@
   color: transparent;
 }
 
+/* ── Powered-by clamp font-size and indent ── */
 .sidebar__powered {
-  margin-top: 0.125rem;
-  text-align: left;
   font-size: clamp(0.48rem, 1.0vw, 0.85rem);
-  line-height: 1.5;
-  letter-spacing: -0.03em;
-  color: #AEBDC3;
-  opacity: 1;
   margin-left: clamp(0.75rem, 1.6vw, 1.5rem);
 }
 
+/* ── Nav gap (clamp) ── */
 .sidebar__nav {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: clamp(.35rem, 1vh, .4rem);
+  gap: clamp(0.35rem, 1vh, 0.4rem);
 }
 
+/* ── Nav item clamp sizes, padding, states ── */
 .sidebar__nav-item {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
   width: min(100%, 20rem);
   min-height: clamp(1.8rem, 5.6vh, 2.8125rem);
-  background: transparent;
-  border-radius: 1.4375rem;
-  color: #1b2b32;
   font-size: clamp(0.8rem, 1.02vw, 1.125rem);
-  font-weight: 700;
-  text-align: left;
-  opacity: 1;
-  margin-left: 0;
-  margin-top: 0;
-  cursor: pointer;
-  text-decoration: none;
-  transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease,
-    color 0.2s ease;
-  padding: 0 clamp(.65rem, 1.5vw, 1.5rem);
+  padding: 0 clamp(0.65rem, 1.5vw, 1.5rem);
   box-sizing: border-box;
 }
 
-.sidebar__nav-item:hover {
-  color: #07596f;
-  background: #d6edf5 0% 0% no-repeat padding-box;
-  box-shadow: 0 0.625rem 1.5rem hsl(var(--shadow-color) / 0.14);
+.sidebar__nav-item--active {
+  background: #D1EAF2;
+}
+
+.sidebar__nav-item--disabled:hover {
+  color: #1b2b32;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
 }
 
 .sidebar__nav-item:active {
@@ -159,58 +129,15 @@
   outline-offset: 0.1875rem;
 }
 
-.sidebar__nav-item--active {
-  background: #D1EAF2 0% 0% no-repeat padding-box;
-  opacity: 1;
-}
-
-.sidebar__nav-item--disabled {
-  cursor: default;
-}
-
-.sidebar__nav-item--disabled:hover {
-  color: #1b2b32;
-  background: transparent;
-  box-shadow: none;
-  transform: none;
-}
-
+/* ── Footer clamp padding-top ── */
 .sidebar__footer {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.75rem;
   padding-top: clamp(1rem, 3vh, 1.5rem);
 }
 
+/* ── Footer links clamp gap and indent ── */
 .sidebar__footer-links {
-  display: flex;
-  align-items: center;
-  gap: clamp(.45rem, .85vw, .75rem);
+  gap: clamp(0.45rem, 0.85vw, 0.75rem);
   margin-left: clamp(0.75rem, 1.6vw, 1.5rem);
-}
-
-.sidebar__footer-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0;
-  color: #0076A1;
-  font-family: Gibson, 'Arial', 'Helvetica Neue', Arial, sans-serif;
-  font-size: clamp(0.75rem, 0.85vw, 0.9rem);
-  font-style: normal;
-  font-weight: 400;
-  line-height: 1.35;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  text-decoration-line: underline;
-  text-underline-offset: 0.125rem;
-  transition: color 0.2s ease;
-}
-
-.sidebar__footer-link:hover {
-  color: #003f57;
 }
 
 .sidebar__footer-link:active {
@@ -223,34 +150,10 @@
   border-radius: 0.5rem;
 }
 
-.sidebar__accessibility {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
+/* ── Round button clamp sizes, states ── */
 .sidebar__round-button {
-  display: grid;
   width: clamp(1.6rem, 2.43vw, 2.4375rem);
   height: clamp(1.6rem, 2.43vw, 2.4375rem);
-  place-items: center;
-  color: #0c6377;
-  background: rgb(255 255 255 / 0.2);
-  border: 0.0625rem solid hsl(var(--primary) / 0.35);
-  border-radius: 9999rem;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    color 0.2s ease;
-}
-
-.sidebar__round-button:hover {
-  color: #003f57;
-  background: rgb(255 255 255 / 0.72);
-  border-color: hsl(var(--primary) / 0.58);
-  box-shadow: 0 0.5rem 1.25rem hsl(var(--shadow-color) / 0.14);
 }
 
 .sidebar__round-button:active {

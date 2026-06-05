@@ -6,52 +6,30 @@
 }
 
 /* ============================================================
- * Section grid
+ * Section grid — clamp columns/rows kept here
  * ============================================================ */
 .landing {
   position: relative;
-  display: grid;
-  /* Col 1: main content | Col 2: right panel */
   grid-template-columns: minmax(0, 1fr) clamp(14rem, 23.8vw, 22.75rem);
   grid-template-rows: 1fr auto;
-  height: 100%;
-  min-height: 0;
-  background: transparent;
-  overflow: hidden;
   padding: clamp(1rem, 2vw, 2rem) clamp(1.25rem, 3vw, 3rem);
-  box-sizing: border-box;
 }
 
-
 /* ============================================================
- * Main content area  (grid col 1, row 1)
+ * Main content area — clamp margin-top + width: min()
  * ============================================================ */
 .landing__content {
   width: min(100%, 34.5rem);
-  /* Centered vertically and horizontally */
-  margin: auto;
   margin-top: clamp(8.5rem, 26vh, 30.125rem);
-  text-align: center;
-  overflow: hidden;
-  height: auto;
   max-height: 100%;
 }
 
-/* Title */
+/* ── Title: clamp font-size only ── */
 .landing__title {
-  width: 100%;
-  max-width: 45rem;
-  min-height: 2.25rem;
-  text-align: center;
-  font-family: 'Gibson', 'Arial', 'Helvetica Neue', Arial, sans-serif;
-  font-weight: 800;
   font-size: clamp(1.5rem, 1.83vw, 1.75rem);
-  line-height: 1;
-  letter-spacing: -0.046875rem;
-  color: #000;
-  margin-bottom: 1.25rem;
 }
 
+/* ── ITU / AI logo spans ── */
 .landing_logo-itu {
   color: #004d6b;
 }
@@ -64,22 +42,11 @@
   color: transparent;
 }
 
-/* ── Search form ── */
+/* ── Search bar: clamp min-height + box-shadow + border kept here ── */
 .landing__search {
-  display: flex;
-  width: 100%;
-  max-width: 40rem;
   min-height: clamp(3.5rem, 8vh, 3.875rem);
-  align-items: center;
-  gap: 0.5rem;
-  padding-inline: 0.75rem;
-  background: #fff;
   box-shadow: 0 0.1875rem 0.5rem #00BAFF1F;
   border: 0.03125rem solid #AEBDC380;
-  border-radius: 2.4375rem;
-  transition:
-    border-color 0.22s ease,
-    box-shadow 0.22s ease;
 }
 
 .landing__search.surface-card:hover,
@@ -88,168 +55,26 @@
   border-color: hsl(var(--border));
 }
 
-/* ── Examples below search ── */
-.landing__examples {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  width: 100%;
-  opacity: 1;
-  margin-top: 0.8rem;
-  align-items: flex-start;
-}
-
+/* ── Examples label: clamp font-size ── */
 .landing__examples p {
-  margin-bottom: -0.25rem;
-  color: #263b43;
   font-size: clamp(0.875rem, 1.05vw, 1rem);
-  font-weight: 500;
-  align-items: flex-start;
 }
 
-.landing__example-list {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
-}
-
-.example-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  color: #0076A1;
-  font-size: 0.75rem;
-  font-weight: 500;
-  background: rgb(255 255 255 / 0.25);
-  border: 1px dashed #0076A1;
-  border-radius: 1.5rem;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
-}
-
-.example-pill:hover {
-  color: hsl(var(--primary));
-  background: rgb(255 255 255 / 0.6);
-  border-color: hsl(var(--primary));
-  box-shadow: 0 0.625rem 1.5rem hsl(var(--shadow-color) / 0.16);
-}
-
-.example-pill:active {
-  transform: translateY(0);
-}
-
-.example-pill:focus-visible {
-  outline: 0.1875rem solid hsl(var(--ring));
-  outline-offset: 0.1875rem;
-}
-
+/* ── Example pill span: clamp font-size ── */
 .landing__example-list .example-pill span {
-  color: #0076A1;
   font-size: clamp(0.875rem, 1.05vw, 1rem);
-  font-family: 'Gibson', 'Arial', 'Helvetica Neue', Arial, sans-serif;
 }
 
-.landing__example-list .example-pill svg {
-  color: #0076A1;
-}
-
-/* ── Tool / mic buttons ── */
-.landing__tool-button,
-.landing__mic-button {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  flex-shrink: 0;
-  place-items: center;
-  color: hsl(var(--muted-foreground));
-  border-radius: 9999rem;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
-  transform: translateY(0);
-}
-
-.landing__tool-button {
-  color: #91aab2;
-  background: rgb(255 255 255 / 0.75);
-  border: 0.0625rem solid hsl(var(--border));
-}
-
-.landing__tool-button:hover,
-.landing__mic-button:hover {
-  color: #0076a1;
-  background: #e6f7fc;
-  border-color: hsl(var(--primary) / 0.36);
-}
-
-.landing__tool-button:active,
-.landing__mic-button:active {
-  transform: translateY(0);
-}
-
-.landing__tool-button:focus-visible,
-.landing__mic-button:focus-visible {
-  outline: 0.1875rem solid hsl(var(--ring));
-  outline-offset: 0.1875rem;
-}
-
+/* ── Send button: clamp width/height ── */
 .landing__send {
-  display: grid;
   width: clamp(1.45rem, 1.85vw, 2rem);
   height: clamp(1.45rem, 1.85vw, 2rem);
-  place-items: center;
-  padding: 0;
-  color: #fff;
-  background: #009CD5;
-  border: 0;
-  border-radius: 50%;
-  box-shadow: 0 0.2rem 0.5rem rgb(0 145 182 / 0.32);
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
 }
 
-.landing__send:hover {
-  background: #007a99;
-  box-shadow: 0 0.3rem 0.7rem rgb(0 145 182 / 0.42);
-}
-
-.landing__send:active {
-  transform: translateY(0);
-}
-
-.landing__send:focus-visible {
-  outline: 0.1875rem solid hsl(var(--ring));
-  outline-offset: 0.125rem;
-}
-
-/* ── Search input ── */
+/* ── Input: clamp font-size ── */
 .landing__input {
-  min-width: 0;
-  flex: 1;
-  color: hsl(var(--foreground));
   font-size: clamp(0.875rem, 1.05vw, 1rem);
-  background: transparent;
-  border: 0;
-  outline: none;
-  font-family: inherit;
 }
-
-.landing__input::placeholder {
-  color: #b4c5ca;
-}
-
-
 
 /* ============================================================
  * Reduced motion
