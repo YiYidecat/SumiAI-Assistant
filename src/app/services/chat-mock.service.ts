@@ -129,6 +129,38 @@ export class ChatMockService extends ChatApiService {
         'Official records and outcome documents are available on the ITU website under the PP section.';
     }
 
+    if (lower.includes('markdown') || lower.includes('test')) {
+      return `Here is a demonstration of the **Markdown capabilities** of the AI assistant:
+
+### 1. Typography & Formatting
+You can use *italic*, **bold**, and ~~strikethrough~~ text.
+This is a [link to the ITU Website](https://www.itu.int).
+
+### 2. Lists
+- First bullet point
+- Second bullet point
+  - Nested point
+
+1. First numbered item
+2. Second numbered item
+
+### 3. Data Presentation
+| Document | Title | Status |
+|---|---|---|
+| C24/1 | Strategic Plan 2024-2027 | Draft |
+| C24/2 | Budget Overview | Final |
+
+### 4. Code Blocks & Quotes
+> This is a blockquote. It is often used to highlight important text or quotes from official documents.
+
+\`\`\`javascript
+// Example of a code block
+function greet() {
+  console.log("Hello from ITU PP26!");
+}
+\`\`\``;
+    }
+
     return 'Thank you for your question about "' + query + '". ' +
       'This is a simulated response from the ITU AI assistant. ' +
       'In the production version, this will be connected to a real backend that retrieves ' +

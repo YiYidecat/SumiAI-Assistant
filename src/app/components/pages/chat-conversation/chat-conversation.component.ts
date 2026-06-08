@@ -14,6 +14,7 @@ import { ChatMockService } from '../../../services/chat-mock.service';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { ChatMessage, ChatSession, ExampleQuery } from '../../../models';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
+import { MarkdownPipe } from '../../../pipes/markdown.pipe';
 import { IconModule, IconService } from 'carbon-components-angular';
 import Add16 from '@carbon/icons/es/add/16';
 import Microphone16 from '@carbon/icons/es/microphone/16';
@@ -33,7 +34,7 @@ interface DisplayMessage {
 @Component({
   selector: 'app-chat-conversation',
   standalone: true,
-  imports: [FormsModule, CarbonIconComponent, IconModule],
+  imports: [FormsModule, CarbonIconComponent, IconModule, MarkdownPipe],
   templateUrl: './chat-conversation.component.html',
   styleUrl: './chat-conversation.component.css',
 })

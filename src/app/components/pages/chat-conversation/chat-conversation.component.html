@@ -36,12 +36,21 @@
 
               <!-- Message content -->
               <div class="conversation__message-content min-w-0">
-                <p class="conversation__message-text m-0 text-foreground leading-[1.75] whitespace-pre-wrap break-words">{{ msg.content }}<span
-                    class="conversation__cursor inline-block w-0.5 h-[1.1em] bg-itu-blue rounded-[1px] ml-0.5 align-text-bottom opacity-0 transition-opacity duration-150"
-                    [class.conversation__cursor--visible]="msg.streaming"
-                    aria-hidden="true"
-                  ></span>
-                </p>
+                @if (msg.streaming) {
+                  <!-- Streaming: plain text + blinking cursor -->
+                  <p class="conversation__message-text m-0 text-foreground leading-[1.75] whitespace-pre-wrap break-words">
+                    {{ msg.content }}<span
+                      class="conversation__cursor inline-block w-0.5 h-[1.1em] bg-itu-blue rounded-[1px] ml-0.5 align-text-bottom conversation__cursor--visible"
+                      aria-hidden="true"
+                    ></span>
+                  </p>
+                } @else {
+                  <!-- Completed: render as sanitised Markdown -->
+                  <div
+                    class="conversation__message-markdown conversation__message-text"
+                    [innerHTML]="msg.content | markdown"
+                  ></div>
+                }
               </div>
 
               <!-- Feedback buttons — shown only after streaming completes -->
