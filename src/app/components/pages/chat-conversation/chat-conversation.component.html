@@ -1,28 +1,5 @@
 <section class="conversation flex flex-col h-full min-h-0 bg-transparent overflow-hidden box-border" aria-label="Chat conversation">
 
-  <!-- ── Header bar ── -->
-  <header class="conversation__header flex items-center justify-between shrink-0 gap-4 min-h-[3.5rem]">
-    <div class="conversation__header-left flex items-center gap-2.5 min-w-0 flex-1">
-      <span class="conversation__logo font-gibson font-extrabold whitespace-nowrap shrink-0 tracking-[-0.02em]">
-        <span class="conversation__logo-itu">ITU </span><span class="conversation__logo-ai">AI</span>
-      </span>
-      <span class="conversation__title-divider text-muted-foreground text-[1.1rem] shrink-0" aria-hidden="true">·</span>
-      <h1 class="conversation__title m-0 font-medium text-foreground whitespace-nowrap overflow-hidden text-ellipsis min-w-0" [title]="session?.title ?? ''">
-        {{ session?.title ?? 'New conversation' }}
-      </h1>
-    </div>
-    <button
-      type="button"
-      id="new-chat-btn"
-      class="conversation__new-chat-btn inline-flex items-center gap-1.5 shrink-0 py-2 px-4 text-[0.8125rem] font-medium font-[inherit] text-itu-mid bg-transparent border border-dashed border-[hsl(var(--primary)/0.4)] rounded-[1.5rem] cursor-pointer transition-all duration-200 hover:bg-[rgba(255,255,255,0.5)] hover:border-[hsl(var(--primary)/0.6)] hover:shadow-sm focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2"
-      aria-label="Start a new conversation"
-      (click)="startNewChat()"
-    >
-      <svg ibmIcon="edit" size="16" style="display:block;width:16px;height:16px;"></svg>
-      New conversation
-    </button>
-  </header>
-
   <!-- ── Body: messages col + right panel ── -->
   <div class="conversation__body grid flex-1 min-h-0 overflow-hidden">
 
@@ -36,19 +13,28 @@
           <!-- User message -->
           @if (msg.type === 'user') {
             <div class="conversation__message conversation__message--user flex w-full justify-end mb-5">
-              <div class="conversation__message-bubble max-w-[min(80%,36rem)] py-3 px-[1.125rem] bg-[hsl(var(--primary)/0.12)] border border-[hsl(var(--primary)/0.2)] rounded-[1.25rem_1.25rem_0.25rem_1.25rem]">
-                <p class="conversation__message-text m-0 text-itu-navy font-medium leading-[1.6]">{{ msg.content }}</p>
+            <div class="conversation__message-bubble max-w-[min(80%,36rem)] py-3 px-[1.125rem] bg-[#D1EBF5] rounded-[0.85rem]">
+                <p class="conversation__message-text m-0 text-black font-normal leading-[1.5]">{{ msg.content }}</p>
               </div>
             </div>
           }
 
           <!-- Assistant message -->
           @if (msg.type === 'assistant') {
-            <div class="conversation__message conversation__message--assistant grid gap-[0.875rem] items-start mb-8">
-              <div class="conversation__avatar flex flex-col items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-itu-navy to-itu-blue shrink-0 mt-0.5" aria-hidden="true">
-                <span class="conversation__avatar-itu text-[0.55rem] font-extrabold text-white/85 tracking-[0.02em] leading-none font-gibson">ITU</span>
-                <span class="conversation__avatar-ai text-[0.45rem] font-extrabold text-white leading-none font-gibson">AI</span>
+            <div class="conversation__message conversation__message--assistant grid items-start mb-8">
+
+              <!-- Avatar wrapper with pulse rings (animated during streaming) -->
+              <div
+                class="conversation__avatar-wrapper"
+                [class.conversation__avatar-wrapper--streaming]="msg.streaming"
+                aria-hidden="true"
+              >
+                <span class="conversation__avatar-pulse"></span>
+                <span class="conversation__avatar-pulse conversation__avatar-pulse--outer"></span>
+                <div class="conversation__avatar w-[1.25rem] h-[1.25rem] rounded-full bg-[#009CD5] shrink-0"></div>
               </div>
+
+              <!-- Message content -->
               <div class="conversation__message-content min-w-0">
                 <p class="conversation__message-text m-0 text-foreground leading-[1.75] whitespace-pre-wrap break-words">{{ msg.content }}<span
                     class="conversation__cursor inline-block w-0.5 h-[1.1em] bg-itu-blue rounded-[1px] ml-0.5 align-text-bottom opacity-0 transition-opacity duration-150"
@@ -57,6 +43,43 @@
                   ></span>
                 </p>
               </div>
+
+              <!-- Feedback buttons — shown only after streaming completes -->
+              @if (!msg.streaming) {
+                <div class="conversation__feedback col-start-2 flex items-center gap-0.5 mt-1">
+                  <!-- Copy -->
+                  <button
+                    type="button"
+                    class="conversation__feedback-btn"
+                    [class.conversation__feedback-btn--active]="getFeedback(msg.id).copied"
+                    aria-label="Copy message"
+                    (click)="copyMessage(msg.id, msg.content)"
+                  >
+                    <svg ibmIcon="copy" size="16" style="display:block;width:16px;height:16px;"></svg>
+                  </button>
+                  <!-- Dislike -->
+                  <button
+                    type="button"
+                    class="conversation__feedback-btn"
+                    [class.conversation__feedback-btn--active]="getFeedback(msg.id).disliked"
+                    aria-label="Dislike response"
+                    (click)="toggleDislike(msg.id)"
+                  >
+                    <svg ibmIcon="thumbs-down" size="16" style="display:block;width:16px;height:16px;"></svg>
+                  </button>
+                  <!-- Like -->
+                  <button
+                    type="button"
+                    class="conversation__feedback-btn"
+                    [class.conversation__feedback-btn--active]="getFeedback(msg.id).liked"
+                    aria-label="Like response"
+                    (click)="toggleLike(msg.id)"
+                  >
+                    <svg ibmIcon="thumbs-up" size="16" style="display:block;width:16px;height:16px;"></svg>
+                  </button>
+                </div>
+              }
+
             </div>
           }
         }

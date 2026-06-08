@@ -10,15 +10,17 @@ import {
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { ChatMockService } from '../../services/chat-mock.service';
-import { LandingContentService } from '../../services/landing-content.service';
-import { ChatMessage, ChatSession, ExampleQuery } from '../../models';
-import { CarbonIconComponent } from '../ui/carbon-icon/carbon-icon.component';
+import { ChatMockService } from '../../../services/chat-mock.service';
+import { LandingContentService } from '../../../services/landing-content.service';
+import { ChatMessage, ChatSession, ExampleQuery } from '../../../models';
+import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { IconModule, IconService } from 'carbon-components-angular';
 import Add16 from '@carbon/icons/es/add/16';
 import Microphone16 from '@carbon/icons/es/microphone/16';
 import ChevronSortDown16 from '@carbon/icons/es/chevron--sort--down/16';
-import Edit16 from '@carbon/icons/es/edit/16';
+import Copy16 from '@carbon/icons/es/copy/16';
+import ThumbsDown16 from '@carbon/icons/es/thumbs-down/16';
+import ThumbsUp16 from '@carbon/icons/es/thumbs-up/16';
 
 /** A displayable message — may still be streaming */
 interface DisplayMessage {
@@ -55,7 +57,7 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   private streamSub?: Subscription;
 
   constructor() {
-    this.iconService.registerAll([Add16, Microphone16, ChevronSortDown16, Edit16]);
+    this.iconService.registerAll([Add16, Microphone16, ChevronSortDown16, Copy16, ThumbsDown16, ThumbsUp16]);
   }
 
   ngOnInit(): void {
@@ -111,6 +113,42 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   startNewChat(): void {
     void this.router.navigate(['/ai-agent']);
   }
+
+  // ── Feedback state ────────────────────────────────────────────────────────
+
+  private readonly feedbackMap = new Map<string, { liked: boolean; disliked: boolean; copied: boolean }>();
+
+  getFeedback(msgId: string): { liked: boolean; disliked: boolean; copied: boolean } {
+    if (!this.feedbackMap.has(msgId)) {
+      this.feedbackMap.set(msgId, { liked: false, disliked: false, copied: false });
+    }
+    return this.feedbackMap.get(msgId)!;
+  }
+
+  toggleLike(msgId: string): void {
+    const fb = this.getFeedback(msgId);
+    fb.liked = !fb.liked;
+    if (fb.liked) fb.disliked = false;
+  }
+
+  toggleDislike(msgId: string): void {
+    const fb = this.getFeedback(msgId);
+    fb.disliked = !fb.disliked;
+    if (fb.disliked) fb.liked = false;
+  }
+
+  async copyMessage(msgId: string, content: string): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(content);
+      const fb = this.getFeedback(msgId);
+      fb.copied = true;
+      setTimeout(() => { fb.copied = false; }, 1500);
+    } catch {
+      // Clipboard API unavailable — silent fail
+    }
+  }
+
+  // ── Message streaming ────────────────────────────────────────────────────
 
   private sendMessage(content: string): void {
     if (!this.session) return;

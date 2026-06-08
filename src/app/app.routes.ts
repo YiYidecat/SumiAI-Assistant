@@ -8,11 +8,11 @@ export const routes: Routes = [
   },
   {
     path: 'ai-agent',
-    loadComponent: () => import('./components/chat-landing/chat-landing.component').then(m => m.ChatLandingComponent),
+    loadComponent: () => import('./components/pages/chat-landing/chat-landing.component').then(m => m.ChatLandingComponent),
   },
   {
     path: 'ai-agent/chat/:sessionId',
-    loadComponent: () => import('./components/chat-conversation/chat-conversation.component').then(m => m.ChatConversationComponent),
+    loadComponent: () => import('./components/pages/chat-conversation/chat-conversation.component').then(m => m.ChatConversationComponent),
   },
   {
     path: 'editing-tool',
@@ -32,6 +32,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    loadComponent: () => import('./components/chat-landing/chat-landing.component').then(m => m.ChatLandingComponent),
+    loadComponent: () => import('./components/pages/chat-landing/chat-landing.component').then(m => m.ChatLandingComponent),
   },
 ];

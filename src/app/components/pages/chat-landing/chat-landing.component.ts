@@ -1,10 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { LandingContentService } from '../../services/landing-content.service';
-import { ChatMockService } from '../../services/chat-mock.service';
-import { ExampleQuery } from '../../models';
-import { CarbonIconComponent } from '../ui/carbon-icon/carbon-icon.component';
+import { LandingContentService } from '../../../services/landing-content.service';
+import { ChatMockService } from '../../../services/chat-mock.service';
+import { ExampleQuery } from '../../../models';
+import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { IconModule, IconService } from 'carbon-components-angular';
 import Add16 from '@carbon/icons/es/add/16';
 import Microphone16 from '@carbon/icons/es/microphone/16';

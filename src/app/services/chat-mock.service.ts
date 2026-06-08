@@ -1,12 +1,19 @@
 import { Injectable } from '@angular/core';
 import { Observable, interval } from 'rxjs';
-import { take, map } from 'rxjs/operators';
+import { take } from 'rxjs/operators';
 import { ChatSession, ChatMessage, StreamResponse } from '../models';
+import { ChatApiService } from './chat-api.service';
 
+/**
+ * In-memory mock implementation of ChatApiService.
+ * Simulates word-by-word SSE streaming with a 50 ms interval.
+ * Replace this binding in main.ts with a real HttpClient-based service
+ * once the ITU backend is available.
+ */
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-export class ChatMockService {
+export class ChatMockService extends ChatApiService {
   private chatSessions: Map<string, ChatSession> = new Map();
 
   /**
@@ -34,7 +41,7 @@ export class ChatMockService {
    * Each emitted StreamResponse carries a single word chunk (done: false),
    * followed by a final sentinel (done: true, content: '').
    */
-  sendMessage(sessionId: string, userContent: string): Observable<StreamResponse> {
+  sendMessage(sessionId: string, userContent: string, category?: string): Observable<StreamResponse> {
     const session = this.chatSessions.get(sessionId);
 
     if (!session) {
@@ -154,6 +161,6 @@ export class ChatMockService {
    * Generate a short unique ID
    */
   private generateId(): string {
-    return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    return `${Date.now()}-${Math.random().toString(36).substring(2, 11)}`;
   }
 }

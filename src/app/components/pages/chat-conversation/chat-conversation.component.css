@@ -12,37 +12,8 @@
   grid-template-columns: minmax(0, 1fr) clamp(14rem, 23.8vw, 22.75rem);
 }
 
-/* ============================================================
- * Header: clamp padding
- * ============================================================ */
-.conversation__header {
-  padding: 0.875rem clamp(1.25rem, 3vw, 3rem);
-}
-
-/* ============================================================
- * Logo spans — color / gradient text
- * ============================================================ */
-.conversation__logo-itu {
-  color: #004d6b;
-  letter-spacing: -0.02em;
-}
-
-.conversation__logo-ai {
-  background: linear-gradient(90deg, #004d6b 0%, #009cd5 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ============================================================
- * Title: clamp font-size
- * ============================================================ */
-.conversation__logo {
-  font-size: clamp(1.125rem, 1.5vw, 1.25rem);
-}
-
-.conversation__title {
-  font-size: clamp(0.8125rem, 1vw, 0.9375rem);
+.conversation__main-col {
+  margin-top: 1rem;
 }
 
 /* ============================================================
@@ -71,14 +42,16 @@
   }
 }
 
-/* ── Assistant message: grid columns ── */
+/* ── Assistant message: 2-column grid with separate row/col gaps ── */
 .conversation__message--assistant {
   grid-template-columns: 2.25rem 1fr;
+  column-gap: 0.875rem;
+  row-gap: 0.25rem;
 }
 
-/* ── User message text: clamp font-size ── */
+/* ── User message text: 16px / 1.5 line-height per design spec ── */
 .conversation__message--user .conversation__message-text {
-  font-size: clamp(0.875rem, 1.05vw, 1rem);
+  font-size: 1rem;
 }
 
 /* ── Assistant message text: clamp font-size ── */
@@ -94,6 +67,89 @@
 @keyframes cursor-blink {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0; }
+}
+
+/* ============================================================
+ * Avatar wrapper — positions avatar + pulse rings
+ * ============================================================ */
+.conversation__avatar-wrapper {
+  position: relative;
+  width: 1.85rem;   /* matches w-9 on the avatar */
+  height: 1.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-row: 1;
+  align-self: start;
+  margin-top: 0.125rem;
+}
+
+/* Avatar circle sits above the rings */
+.conversation__avatar {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Pulse rings (animated only when streaming) ── */
+.conversation__avatar-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(0, 156, 213, 0.22);
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+}
+
+.conversation__avatar-pulse--outer {
+  inset: -0.4rem;
+  background: rgba(0, 156, 213, 0.09);
+}
+
+.conversation__avatar-wrapper--streaming .conversation__avatar-pulse {
+  animation: avatar-pulse 1.8s ease-in-out infinite;
+}
+
+.conversation__avatar-wrapper--streaming .conversation__avatar-pulse--outer {
+  animation: avatar-pulse 1.8s ease-in-out 0.45s infinite;
+}
+
+@keyframes avatar-pulse {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* ============================================================
+ * Feedback buttons (copy / dislike / like)
+ * ============================================================ */
+.conversation__feedback-btn {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #aabfc7;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.conversation__feedback-btn:hover {
+  background: rgba(0, 156, 213, 0.08);
+  color: #009cd5;
+}
+
+.conversation__feedback-btn--active {
+  color: #009cd5;
+  background: rgba(0, 156, 213, 0.12);
 }
 
 /* ============================================================
@@ -154,7 +210,8 @@
   .conversation__tool-button,
   .conversation__mic-button,
   .conversation__send,
-  .example-pill-panel {
+  .example-pill-panel,
+  .conversation__feedback-btn {
     transition: none;
     animation: none;
   }
@@ -162,6 +219,12 @@
   .conversation__cursor--visible {
     animation: none;
     opacity: 1;
+  }
+
+  .conversation__avatar-wrapper--streaming .conversation__avatar-pulse,
+  .conversation__avatar-wrapper--streaming .conversation__avatar-pulse--outer {
+    animation: none;
+    opacity: 0;
   }
 }
 
@@ -188,13 +251,5 @@
 
   .conversation__search {
     max-width: 100%;
-  }
-
-  .conversation__header {
-    padding: 0.75rem 1rem;
-  }
-
-  .conversation__new-chat-btn span {
-    display: none;
   }
 }
