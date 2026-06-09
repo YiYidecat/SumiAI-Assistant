@@ -8,7 +8,7 @@
       {{ content.titleSuffix }}
     </h2>
 
-    <form class="editing-tool__search relative w-full bg-white border border-[#aebdc366] transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md" (ngSubmit)="onSend()">
+    <form class="editing-tool__search relative w-full bg-white border border-[#aebdc366] transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md" (submit)="onSubmit($event)">
       <textarea
         class="editing-tool__input w-full p-0 resize-none overflow-auto text-foreground leading-[1.5] bg-transparent border-0 outline-none font-[inherit] placeholder:text-itu-muted placeholder:text-left"
         [placeholder]="content.inputPlaceholder"

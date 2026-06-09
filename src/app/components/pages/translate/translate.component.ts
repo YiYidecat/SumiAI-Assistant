@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { LandingContentService } from '../../../services/landing-content.service';
+import { NotificationService } from '../../../services/notification.service';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { IconModule, IconService } from 'carbon-components-angular';
 import Add16 from '@carbon/icons/es/add/16';
@@ -16,6 +17,7 @@ type TranslateTab = 'settings' | 'history';
 })
 export class TranslateComponent {
   private readonly landingContent = inject(LandingContentService);
+  private readonly notificationService = inject(NotificationService);
   private readonly iconService = inject(IconService);
 
   constructor() {
@@ -69,13 +71,9 @@ export class TranslateComponent {
 
   onSend(): void {
     if (!this.inputText().trim()) {
+      this.notificationService.show('error', 'Translation content is empty');
       return;
     }
-    console.log('Translate request', {
-      from: this.inputLanguageId(),
-      to: this.outputLanguageId(),
-      engine: this.engineId(),
-      text: this.inputText(),
-    });
+    this.notificationService.show('success', `Translation started: ${this.inputLanguageId()} to ${this.outputLanguageId()} using ${this.engineId()}`);
   }
 }

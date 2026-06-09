@@ -21,8 +21,18 @@
       <span class="app-shell__mobile-AI">AI</span>
     </header>
 
-    <main class="min-w-0 min-h-0 flex-1 flex flex-col overflow-hidden" (click)="closeSidebarOnMainClick()">
+    <main class="relative min-w-0 min-h-0 flex-1 flex flex-col overflow-hidden" (click)="closeSidebarOnMainClick()">
       <router-outlet />
+
+      <!-- Global Toast Notification Container scoped to workspace -->
+      <div class="absolute top-10 left-5 z-[9999] flex flex-col gap-2 pointer-events-none *:pointer-events-auto">
+        @for (n of notificationService.notifications(); track n.id) {
+          <ibm-toast
+            [notificationObj]="{ type: n.type, title: n.title, subtitle: n.message, caption: '', showClose: true }"
+            (close)="notificationService.dismiss(n.id)"
+          ></ibm-toast>
+        }
+      </div>
     </main>
   </section>
 </div>

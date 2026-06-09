@@ -12,6 +12,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { ChatMockService } from '../../../services/chat-mock.service';
 import { LandingContentService } from '../../../services/landing-content.service';
+import { NotificationService } from '../../../services/notification.service';
 import { ChatMessage, ChatSession, ExampleQuery } from '../../../models';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { MarkdownPipe } from '../../../pipes/markdown.pipe';
@@ -43,6 +44,7 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly chatMock = inject(ChatMockService);
   private readonly landingContent = inject(LandingContentService);
+  private readonly notificationService = inject(NotificationService);
   private readonly iconService = inject(IconService);
 
   @ViewChild('messagesEnd') messagesEndRef!: ElementRef<HTMLDivElement>;
@@ -199,7 +201,8 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
           this.scrollToBottom();
         }
       },
-      error: () => {
+      error: (err: any) => {
+        this.notificationService.show('error', 'Failed to send message: ' + (err.message || 'Unknown error'));
         this.messages.update(msgs =>
           msgs.map(m =>
             m.id === assistantId

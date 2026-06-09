@@ -60,7 +60,7 @@ export class PpDocumentsAgentComponent {
   onSend(): void {
     const query = this.searchQuery().trim();
     if (!query) return;
-    console.log('[PpDocumentsAgent] onSend:', query);
+    // console.log('[PpDocumentsAgent] onSend:', query);
     // Future: dispatch to a search service / navigate to results view
   }
 }

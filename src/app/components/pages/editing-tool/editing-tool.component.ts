@@ -1,6 +1,7 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
+import { NotificationService } from '../../../services/notification.service';
 
 type EditingToolTab = 'settings' | 'history';
 
@@ -13,6 +14,7 @@ type EditingToolTab = 'settings' | 'history';
 })
 export class EditingToolComponent {
   private readonly landingContent = inject(LandingContentService);
+  private readonly notificationService = inject(NotificationService);
 
   content = this.landingContent.getEditingToolContent();
   activeTab: EditingToolTab = 'settings';
@@ -28,8 +30,13 @@ export class EditingToolComponent {
     this.inputText.set(target.value);
   }
 
+  onSubmit(event: Event): void {
+    event.preventDefault();
+    this.onSend();
+  }
+
   onSend(): void {
-    console.log('Send editing tool content');
+    this.notificationService.show('info', 'Editing tool content submitted (mock)');
   }
 
   selectTab(tab: EditingToolTab): void {
