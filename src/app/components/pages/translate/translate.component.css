@@ -1,4 +1,10 @@
 :host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.translate-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(14rem, 23.8vw, 22.75rem);
   height: 100%;
@@ -210,11 +216,15 @@
  * ============================================================ */
 @media (max-width: 768px) {
   :host {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
     height: auto;
     min-height: calc(100dvh - 3.25rem);
     overflow-y: auto;
+  }
+
+  .translate-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    height: auto;
   }
 
   .translate {

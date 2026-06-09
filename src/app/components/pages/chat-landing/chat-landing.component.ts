@@ -5,6 +5,7 @@ import { LandingContentService } from '../../../services/landing-content.service
 import { ChatMockService } from '../../../services/chat-mock.service';
 import { ExampleQuery } from '../../../models';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
+import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
 import { IconModule, IconService } from 'carbon-components-angular';
 import Add16 from '@carbon/icons/es/add/16';
 import Microphone16 from '@carbon/icons/es/microphone/16';
@@ -13,7 +14,7 @@ import ChevronSortDown16 from '@carbon/icons/es/chevron--sort--down/16';
 @Component({
   selector: 'app-chat-landing',
   standalone: true,
-  imports: [FormsModule, CarbonIconComponent, IconModule],
+  imports: [FormsModule, CarbonIconComponent, IconModule, FileDropzoneComponent],
   templateUrl: './chat-landing.component.html',
   styleUrl: './chat-landing.component.css',
 })
@@ -47,5 +48,11 @@ export class ChatLandingComponent {
     // Focus the input so the user can review/edit before sending
     const input = document.getElementById('landing-input') as HTMLInputElement | null;
     input?.focus();
+  }
+
+  onFileDrop(files: File[]) {
+    if (files.length > 0) {
+      alert(`File dropped in Chat Landing: ${files[0].name}`);
+    }
   }
 }

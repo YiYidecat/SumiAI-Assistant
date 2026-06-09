@@ -2,6 +2,12 @@
  * Host — grid: section (1fr, scrolls) + bottom bar (auto, fixed)
  * ============================================================ */
 :host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.pp-docs-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(14rem, 25.8vw, 22.75rem);
   grid-template-rows: 1fr auto;
@@ -112,11 +118,15 @@
  * ============================================================ */
 @media (max-width: 768px) {
   :host {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 1fr auto;
     height: auto;
     min-height: calc(100dvh - 3.25rem);
     overflow-y: auto;
+  }
+
+  .pp-docs-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    height: auto;
   }
 
   .pp-docs {

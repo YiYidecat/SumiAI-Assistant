@@ -1,6 +1,7 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
+import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
 import { NotificationService } from '../../../services/notification.service';
 
 type EditingToolTab = 'settings' | 'history';
@@ -10,7 +11,7 @@ type EditingToolTab = 'settings' | 'history';
   standalone: true,
   templateUrl: './editing-tool.component.html',
   styleUrl: './editing-tool.component.css',
-  imports: [CarbonIconComponent],
+  imports: [CarbonIconComponent, FileDropzoneComponent],
 })
 export class EditingToolComponent {
   private readonly landingContent = inject(LandingContentService);
@@ -50,5 +51,11 @@ export class EditingToolComponent {
 
   toggleMakeShorter(): void {
     this.makeShorter = !this.makeShorter;
+  }
+
+  onFileDrop(files: File[]) {
+    if (files.length > 0) {
+      alert(`File dropped in Editing Tool: ${files[0].name}`);
+    }
   }
 }

@@ -1,4 +1,6 @@
-<section class="editing-tool relative flex flex-col items-center justify-start min-w-0 min-h-0">
+<app-file-dropzone (fileDrop)="onFileDrop($event)" class="w-full h-full block min-h-0">
+  <div class="editing-tool-layout">
+    <section class="editing-tool relative flex flex-col items-center justify-start min-w-0 min-h-0">
 
   <div class="editing-tool__workspace text-center">
     <h2 class="editing-tool__title w-full min-h-[2.25rem] text-center font-gibson font-extrabold leading-none tracking-[-0.047rem] text-black mb-5">
@@ -115,3 +117,5 @@
     </div>
   }
 </aside>
+  </div>
+</app-file-dropzone>

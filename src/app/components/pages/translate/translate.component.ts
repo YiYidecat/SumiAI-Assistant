@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { NotificationService } from '../../../services/notification.service';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
+import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
 import { IconModule, IconService } from 'carbon-components-angular';
 import Add16 from '@carbon/icons/es/add/16';
 import ArrowsHorizontal16 from '@carbon/icons/es/arrows--horizontal/16';
@@ -13,7 +14,7 @@ type TranslateTab = 'settings' | 'history';
   standalone: true,
   templateUrl: './translate.component.html',
   styleUrl: './translate.component.css',
-  imports: [CarbonIconComponent, IconModule],
+  imports: [CarbonIconComponent, IconModule, FileDropzoneComponent],
 })
 export class TranslateComponent {
   private readonly landingContent = inject(LandingContentService);
@@ -62,6 +63,17 @@ export class TranslateComponent {
   onInput(event: Event): void {
     const target = event.target as HTMLTextAreaElement;
     this.inputText.set(target.value);
+  }
+
+  onFileDrop(files: File[]) {
+    // Basic placeholder for file drop handling logic.
+    // In a real application, we would validate file type/size and read content or upload.
+    console.log('Files dropped in Translate Page:', files);
+    if (files.length > 0) {
+      const file = files[0];
+      // Example: read text file or handle upload
+      alert(`File dropped: ${file.name}`);
+    }
   }
 
   onSubmit(event: Event): void {

@@ -1,4 +1,10 @@
 :host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.editing-tool-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(14rem, 23.8vw, 22.75rem);
   height: 100%;
@@ -328,11 +334,15 @@
 @media (max-width: 768px) {
   /* Collapse to single column; right panel stacks below */
   :host {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
     height: auto;
     min-height: calc(100dvh - 3.25rem); /* subtract mobile header */
     overflow-y: auto;
+  }
+
+  .editing-tool-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    height: auto;
   }
 
   .editing-tool {

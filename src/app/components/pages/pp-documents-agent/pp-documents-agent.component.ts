@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
+import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
 import { IconModule, IconService } from 'carbon-components-angular';
 import Add16 from '@carbon/icons/es/add/16';
 import Microphone16 from '@carbon/icons/es/microphone/16';
@@ -10,7 +11,7 @@ import Microphone16 from '@carbon/icons/es/microphone/16';
 @Component({
   selector: 'app-pp-documents-agent',
   standalone: true,
-  imports: [CommonModule, FormsModule, CarbonIconComponent, IconModule],
+  imports: [CommonModule, FormsModule, CarbonIconComponent, IconModule, FileDropzoneComponent],
   templateUrl: './pp-documents-agent.component.html',
   styleUrl: './pp-documents-agent.component.css',
 })
@@ -62,5 +63,11 @@ export class PpDocumentsAgentComponent {
     if (!query) return;
     // console.log('[PpDocumentsAgent] onSend:', query);
     // Future: dispatch to a search service / navigate to results view
+  }
+
+  onFileDrop(files: File[]) {
+    if (files.length > 0) {
+      alert(`File dropped in PP Documents Agent: ${files[0].name}`);
+    }
   }
 }
