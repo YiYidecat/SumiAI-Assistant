@@ -15,6 +15,7 @@ import { LandingContentService } from '../../../services/landing-content.service
 import { NotificationService } from '../../../services/notification.service';
 import { ChatMessage, ChatSession, ExampleQuery } from '../../../models';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
+import { AutoResizeDirective } from '../../../directives/auto-resize.directive';
 import { MarkdownPipe } from '../../../pipes/markdown.pipe';
 import { IconModule, IconService } from 'carbon-components-angular';
 import Add16 from '@carbon/icons/es/add/16';
@@ -35,7 +36,7 @@ interface DisplayMessage {
 @Component({
   selector: 'app-chat-conversation',
   standalone: true,
-  imports: [FormsModule, CarbonIconComponent, IconModule, MarkdownPipe],
+  imports: [FormsModule, CarbonIconComponent, AutoResizeDirective, IconModule, MarkdownPipe],
   templateUrl: './chat-conversation.component.html',
   styleUrl: './chat-conversation.component.css',
 })
@@ -48,7 +49,7 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   private readonly iconService = inject(IconService);
 
   @ViewChild('messagesEnd') messagesEndRef!: ElementRef<HTMLDivElement>;
-  @ViewChild('chatInput') chatInputRef!: ElementRef<HTMLInputElement>;
+  @ViewChild('chatInput') chatInputRef!: ElementRef<HTMLTextAreaElement>;
 
   session: ChatSession | null = null;
   messages = signal<DisplayMessage[]>([]);
@@ -106,11 +107,21 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
     if (!query || this.isStreaming()) return;
     this.inputQuery.set('');
     this.sendMessage(query);
+    
+    // Reset textarea height to initial state
+    setTimeout(() => {
+      if (this.chatInputRef?.nativeElement) {
+        this.chatInputRef.nativeElement.dispatchEvent(new Event('input'));
+      }
+    }, 0);
   }
 
   selectExample(query: ExampleQuery): void {
     this.inputQuery.set(query.text);
-    setTimeout(() => this.chatInputRef?.nativeElement?.focus());
+    setTimeout(() => {
+      this.chatInputRef?.nativeElement?.focus();
+      this.chatInputRef?.nativeElement?.dispatchEvent(new Event('input'));
+    });
   }
 
   startNewChat(): void {

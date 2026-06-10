@@ -65,10 +65,8 @@
   font-size: clamp(0.875rem, 1.05vw, 1rem);
 }
 
-/* ── Send button: clamp width/height ── */
+/* ── Send button ── */
 .landing__send {
-  width: clamp(1.45rem, 1.85vw, 2rem);
-  height: clamp(1.45rem, 1.85vw, 2rem);
 }
 
 /* ── Input: clamp font-size ── */

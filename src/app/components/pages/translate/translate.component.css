@@ -38,7 +38,8 @@
 
 /* ── Content card (textarea container) — clamp height, padding, border-radius, box-shadow ── */
 .translate__card {
-  height: clamp(5.35rem, 12vw, 7.25rem);
+  height: auto;
+  min-height: clamp(5.35rem, 12vw, 7.25rem);
   padding: clamp(0.85rem, 1.2vw, 1.1rem) clamp(0.95rem, 1.4vw, 1.25rem);
   border-radius: clamp(0.85rem, 1.1vw, 1.1rem);
   box-shadow: 0 0.2rem 0.55rem #00baff1f;
@@ -63,12 +64,10 @@
   color: #AEBDC3;
 }
 
-/* ── Card footer — absolute positioning (kept in CSS) ── */
+/* ── Card footer ── */
 .translate__card-footer {
-  position: absolute;
-  left: clamp(0.95rem, 1.4vw, 1.25rem);
-  right: clamp(0.7rem, 1vw, 0.95rem);
-  bottom: clamp(0.55rem, 0.9vw, 0.8rem);
+  width: 100%;
+  margin-top: 0.5rem;
   display: flex;
   align-items: center;
   gap: clamp(0.45rem, 0.65vw, 0.6rem);
@@ -241,7 +240,8 @@
   }
 
   .translate__card {
-    height: clamp(4.5rem, 14vw, 6rem);
+    height: auto;
+    min-height: clamp(4.5rem, 14vw, 6rem);
   }
 
   .right-side {

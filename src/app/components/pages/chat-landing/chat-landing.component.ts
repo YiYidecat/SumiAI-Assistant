@@ -6,6 +6,8 @@ import { ChatMockService } from '../../../services/chat-mock.service';
 import { ExampleQuery } from '../../../models';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
+import { FileBadgeComponent } from '../../ui/file-badge/file-badge.component';
+import { AutoResizeDirective } from '../../../directives/auto-resize.directive';
 import { IconModule, IconService } from 'carbon-components-angular';
 import Add16 from '@carbon/icons/es/add/16';
 import Microphone16 from '@carbon/icons/es/microphone/16';
@@ -14,7 +16,7 @@ import ChevronSortDown16 from '@carbon/icons/es/chevron--sort--down/16';
 @Component({
   selector: 'app-chat-landing',
   standalone: true,
-  imports: [FormsModule, CarbonIconComponent, IconModule, FileDropzoneComponent],
+  imports: [FormsModule, CarbonIconComponent, IconModule, FileDropzoneComponent, FileBadgeComponent, AutoResizeDirective],
   templateUrl: './chat-landing.component.html',
   styleUrl: './chat-landing.component.css',
 })
@@ -43,16 +45,25 @@ export class ChatLandingComponent {
     });
   }
 
+  droppedFiles = signal<File[]>([]);
+
   selectExample(query: ExampleQuery): void {
     this.searchQuery.set(query.text);
     // Focus the input so the user can review/edit before sending
-    const input = document.getElementById('landing-input') as HTMLInputElement | null;
-    input?.focus();
+    setTimeout(() => {
+      const input = document.getElementById('landing-input') as HTMLTextAreaElement | null;
+      input?.focus();
+      input?.dispatchEvent(new Event('input'));
+    });
   }
 
   onFileDrop(files: File[]) {
     if (files.length > 0) {
-      alert(`File dropped in Chat Landing: ${files[0].name}`);
+      this.droppedFiles.update(current => [...current, ...files]);
     }
+  }
+
+  removeFile(index: number) {
+    this.droppedFiles.update(current => current.filter((_, i) => i !== index));
   }
 }

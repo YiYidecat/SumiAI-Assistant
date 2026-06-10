@@ -88,10 +88,8 @@
   box-shadow: 0 0.1875rem 0.5rem #00BAFF1F;
 }
 
-/* ── Send — clamp width/height only ── */
+/* ── Send ── */
 .pp-docs__send {
-  width: clamp(1.45rem, 1.85vw, 2rem);
-  height: clamp(1.45rem, 1.85vw, 2rem);
 }
 
 /* ── Input — clamp font-size only ── */
@@ -159,8 +157,15 @@
     min-width: 100%;
   }
 
+  /* Fix bottom bar to viewport bottom in mobile mode */
   .pp-docs__bottom-bar {
-    padding: 0 0 clamp(0.75rem, 2vh, 1rem);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    padding: 0.75rem;
+    background: transparent;
   }
 
   .pp-docs__search {

@@ -64,31 +64,43 @@
 
 <!-- ── Bottom search bar — direct :host child so grid-template-rows applies ── -->
 <div class="pp-docs__bottom-bar col-start-1 row-start-2 flex items-center justify-center">
-  <form class="pp-docs__search flex w-full max-w-[40rem] items-center gap-2 px-3 bg-white border border-[#AEBDC380] rounded-[2.4375rem] transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md" (ngSubmit)="onSend()">
+  <form class="pp-docs__search flex flex-col w-full max-w-[40rem] gap-2 p-3 bg-white border border-[#AEBDC380] rounded-[2.4375rem] transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md" (ngSubmit)="onSend()">
 
-    <button type="button" class="pp-docs__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#91aab2] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc]" aria-label="Add content">
-      <svg ibmIcon="add" size="16" style="display: block; width: 18px; height: 18px; color: #000000;"></svg>
-    </button>
+    @if (droppedFiles().length > 0) {
+      <div class="flex flex-wrap gap-3 w-full px-2">
+        @for (file of droppedFiles(); track $index) {
+          <app-file-badge [file]="file" (remove)="removeFile($index)"></app-file-badge>
+        }
+      </div>
+    }
 
-    <input
-      id="pp-docs-search-input"
-      class="pp-docs__input min-w-0 flex-1 text-foreground bg-transparent border-0 outline-none font-[inherit] placeholder:text-[#b4c5ca]"
-      type="text"
-      [placeholder]="content.inputPlaceholder"
-      [ngModel]="searchQuery()"
-      (ngModelChange)="searchQuery.set($event)"
-      name="pp-docs-search"
-      aria-label="Ask ITU AI"
-    />
+    <div class="flex w-full items-end gap-2">
+      <button type="button" class="pp-docs__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#91aab2] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc]" aria-label="Add content">
+        <svg ibmIcon="add" size="16" style="display: block; width: 18px; height: 18px; color: #000000;"></svg>
+      </button>
 
-    <button type="button" class="pp-docs__mic-button grid w-8 h-8 shrink-0 place-items-center text-muted-foreground bg-transparent border-0 rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc]" aria-label="Use microphone">
-      <svg ibmIcon="microphone" size="16" style="display: block; width: 20px; height: 20px;"></svg>
-    </button>
+      <textarea
+        rows="1"
+        appAutoResize
+        id="pp-docs-search-input"
+        class="pp-docs__input min-w-0 flex-1 text-foreground bg-transparent border-0 outline-none font-[inherit] placeholder:text-[#b4c5ca] resize-none overflow-y-auto"
+        style="max-height: 250px; min-height: 32px; padding-top: 4px; padding-bottom: 4px;"
+        [placeholder]="content.inputPlaceholder"
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+        name="pp-docs-search"
+        aria-label="Ask ITU AI"
+        (keydown.enter)="onSend(); $event.preventDefault()"
+      ></textarea>
 
-    <button type="submit" class="pp-docs__send grid place-items-center p-0 text-white bg-itu-blue border-0 rounded-full shadow-itu-send cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2" aria-label="Send question">
-      <app-carbon-icon name="send-alt-filled" [size]="18" />
-    </button>
+      <button type="button" class="pp-docs__mic-button grid w-8 h-8 shrink-0 place-items-center text-muted-foreground bg-transparent border-0 rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc]" aria-label="Use microphone">
+        <svg ibmIcon="microphone" size="16" style="display: block; width: 20px; height: 20px;"></svg>
+      </button>
 
+      <button type="submit" class="pp-docs__send grid w-8 h-8 shrink-0 place-items-center p-0 text-white bg-itu-blue border-0 rounded-full shadow-itu-send cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2" aria-label="Send question">
+        <img src="assets/Send-AI.png" alt="Send" style="width: 16px; height: 16px; object-fit: contain;">
+      </button>
+    </div>
   </form>
 </div>
   </div>

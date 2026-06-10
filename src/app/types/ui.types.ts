@@ -17,7 +17,8 @@ export type CarbonIconName =
   | 'arrows-horizontal'
   | 'arrow-up'
   | 'send-alt-filled'
-  | 'document-add';
+  | 'document-add'
+  | 'close';
 
 export type UiButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type UiButtonSize = 'sm' | 'md' | 'lg' | 'icon';

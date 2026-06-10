@@ -3,6 +3,8 @@ import { LandingContentService } from '../../../services/landing-content.service
 import { NotificationService } from '../../../services/notification.service';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
+import { FileBadgeComponent } from '../../ui/file-badge/file-badge.component';
+import { AutoResizeDirective } from '../../../directives/auto-resize.directive';
 import { IconModule, IconService } from 'carbon-components-angular';
 import Add16 from '@carbon/icons/es/add/16';
 import ArrowsHorizontal16 from '@carbon/icons/es/arrows--horizontal/16';
@@ -14,7 +16,7 @@ type TranslateTab = 'settings' | 'history';
   standalone: true,
   templateUrl: './translate.component.html',
   styleUrl: './translate.component.css',
-  imports: [CarbonIconComponent, IconModule, FileDropzoneComponent],
+  imports: [CarbonIconComponent, IconModule, FileDropzoneComponent, FileBadgeComponent, AutoResizeDirective],
 })
 export class TranslateComponent {
   private readonly landingContent = inject(LandingContentService);
@@ -32,6 +34,7 @@ export class TranslateComponent {
   protected readonly outputLanguageId = signal<string>(this.content.defaultOutputLanguageId);
   protected readonly engineId = signal<string>(this.content.defaultEngineId);
   protected readonly inputText = signal<string>('');
+  protected readonly droppedFiles = signal<File[]>([]);
 
   protected readonly inputCount = computed(() => this.inputText().length);
 
@@ -66,14 +69,13 @@ export class TranslateComponent {
   }
 
   onFileDrop(files: File[]) {
-    // Basic placeholder for file drop handling logic.
-    // In a real application, we would validate file type/size and read content or upload.
-    console.log('Files dropped in Translate Page:', files);
     if (files.length > 0) {
-      const file = files[0];
-      // Example: read text file or handle upload
-      alert(`File dropped: ${file.name}`);
+      this.droppedFiles.update(current => [...current, ...files]);
     }
+  }
+
+  removeFile(index: number) {
+    this.droppedFiles.update(current => current.filter((_, i) => i !== index));
   }
 
   onSubmit(event: Event): void {

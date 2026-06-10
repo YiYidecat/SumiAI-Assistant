@@ -10,9 +10,21 @@
       {{ content.titleSuffix }}
     </h2>
 
-    <form class="editing-tool__search relative w-full bg-white border border-[#aebdc366] transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md" (submit)="onSubmit($event)">
+    <form class="editing-tool__search relative w-full bg-white border border-[#aebdc366] transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md flex flex-col" (submit)="onSubmit($event)">
+      
+      @if (droppedFiles().length > 0) {
+        <div class="flex flex-wrap gap-3 px-[clamp(0.85rem,1.2vw,1.1rem)] pt-[clamp(0.85rem,1.2vw,1.1rem)]">
+          @for (file of droppedFiles(); track $index) {
+            <app-file-badge [file]="file" (remove)="removeFile($index)"></app-file-badge>
+          }
+        </div>
+      }
+
       <textarea
-        class="editing-tool__input w-full p-0 resize-none overflow-auto text-foreground leading-[1.5] bg-transparent border-0 outline-none font-[inherit] placeholder:text-itu-muted placeholder:text-left"
+        rows="1"
+        appAutoResize
+        class="editing-tool__input w-full p-0 resize-none overflow-y-auto text-foreground leading-[1.5] bg-transparent border-0 outline-none font-[inherit] placeholder:text-itu-muted placeholder:text-left flex-1"
+        style="max-height: 250px; min-height: clamp(4rem, 10vh, 5rem);"
         [placeholder]="content.inputPlaceholder"
         maxlength="20000"
         (input)="onInput($event)"
@@ -26,7 +38,7 @@
           class="editing-tool__send grid place-items-center p-0 text-white bg-itu-blue border-0 rounded-full shadow-itu-send cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2"
           aria-label="Send content"
         >
-          <app-carbon-icon name="send-alt-filled" [size]="18" />
+          <img src="assets/Send-AI.png" alt="Send" style="width: 16px; height: 16px; object-fit: contain;">
         </button>
       </div>
     </form>
@@ -96,7 +108,7 @@
           aria-label="Make it shorter"
         />
         <span class="switch relative inline-block bg-itu-light rounded-pill shrink-0 transition-colors duration-200" aria-hidden="true">
-          <span class="switch__thumb absolute top-1 left-1 bg-white rounded-full shadow-sm transition-transform duration-[0.22s]"></span>
+          <span class="switch__thumb absolute bg-white rounded-full shadow-sm transition-transform duration-[0.22s]"></span>
         </span>
         <span class="field__label text-itu-text font-medium leading-[1.2]">Make it shorter</span>
       </label>
@@ -104,7 +116,7 @@
       <label class="field flex flex-col">
         <span class="field__label text-itu-text font-medium leading-[1.2]">Custom Instructions</span>
         <textarea
-          class="field__textarea w-full text-itu-text font-[inherit] resize-none bg-itu-panel border border-itu-panel outline-none transition-all duration-200 focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
+          class="field__textarea w-full text-itu-text font-[1rem] resize-none bg-itu-panel border border-itu-panel outline-none transition-all duration-200 focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
           placeholder="Type any requirements for the editing..."
         ></textarea>
       </label>

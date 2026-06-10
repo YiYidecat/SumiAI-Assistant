@@ -99,36 +99,39 @@
 
       <!-- ── Floating bottom input bar ── -->
       <div class="conversation__bottom-bar absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none">
-        <form class="conversation__search flex w-full max-w-[40rem] items-center gap-2 px-3 bg-white border border-[#AEBDC380] rounded-[2.4375rem] pointer-events-auto transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md surface-card" (ngSubmit)="onSend()">
+        <form class="conversation__search flex w-full max-w-[40rem] items-end gap-2 p-3 bg-white border border-[#AEBDC380] rounded-[2.4375rem] pointer-events-auto transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md surface-card" (ngSubmit)="onSend()">
           <button type="button" class="conversation__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#91aab2] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Add content" [disabled]="isStreaming()">
             <svg ibmIcon="add" size="16" style="display:block;width:18px;height:18px;color:#000000;"></svg>
           </button>
 
-          <input
+          <textarea
+            rows="1"
             #chatInput
+            appAutoResize
             id="chat-input"
-            class="conversation__input min-w-0 flex-1 text-foreground bg-transparent border-0 outline-none font-[inherit] placeholder:text-[#b4c5ca] disabled:opacity-60 disabled:cursor-not-allowed"
-            type="text"
+            class="conversation__input min-w-0 flex-1 text-foreground bg-transparent border-0 outline-none font-[inherit] placeholder:text-[#b4c5ca] disabled:opacity-60 disabled:cursor-not-allowed resize-none overflow-y-auto"
+            style="max-height: 250px; min-height: 32px; padding-top: 4px; padding-bottom: 4px;"
             placeholder="Ask a follow-up question…"
             [ngModel]="inputQuery()"
             (ngModelChange)="inputQuery.set($event)"
             name="chat"
             aria-label="Type your message"
             [disabled]="isStreaming()"
-          />
+            (keydown.enter)="onSend(); $event.preventDefault()"
+          ></textarea>
 
           <button type="button" class="conversation__mic-button grid w-8 h-8 shrink-0 place-items-center text-muted-foreground rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Use microphone" [disabled]="isStreaming()">
-            <svg ibmIcon="microphone" size="16" style="display:block;width:20px;height:20px;"></svg>
+            <svg ibmIcon="microphone" size="16" style="display:block;width:22px;height:22px;"></svg>
           </button>
 
           <button
             type="submit"
             id="send-message-btn"
-            class="conversation__send grid place-items-center p-0 text-white bg-itu-blue border-0 rounded-full shadow-itu-send shrink-0 cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2"
+            class="conversation__send grid w-8 h-8 shrink-0 place-items-center p-0 text-white bg-itu-blue border-0 rounded-full shadow-itu-send cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2"
             aria-label="Send message"
             [disabled]="isStreaming() || !inputQuery().trim()"
           >
-            <app-carbon-icon name="send-alt-filled" [size]="18" />
+            <img src="assets/Send-AI.png" alt="Send" style="width: 16px; height: 16px; object-fit: contain;">
           </button>
         </form>
       </div>

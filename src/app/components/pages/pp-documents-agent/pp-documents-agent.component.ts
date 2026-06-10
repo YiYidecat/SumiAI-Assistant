@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
+import { FileBadgeComponent } from '../../ui/file-badge/file-badge.component';
+import { AutoResizeDirective } from '../../../directives/auto-resize.directive';
 import { IconModule, IconService } from 'carbon-components-angular';
 import Add16 from '@carbon/icons/es/add/16';
 import Microphone16 from '@carbon/icons/es/microphone/16';
@@ -11,7 +13,7 @@ import Microphone16 from '@carbon/icons/es/microphone/16';
 @Component({
   selector: 'app-pp-documents-agent',
   standalone: true,
-  imports: [CommonModule, FormsModule, CarbonIconComponent, IconModule, FileDropzoneComponent],
+  imports: [CommonModule, FormsModule, CarbonIconComponent, IconModule, FileDropzoneComponent, FileBadgeComponent, AutoResizeDirective],
   templateUrl: './pp-documents-agent.component.html',
   styleUrl: './pp-documents-agent.component.css',
 })
@@ -31,6 +33,7 @@ export class PpDocumentsAgentComponent {
 
   /** Search query bound to the bottom search bar */
   readonly searchQuery = signal<string>('');
+  readonly droppedFiles = signal<File[]>([]);
 
   /**
    * Derived list of example cards filtered by the active tab.
@@ -52,6 +55,11 @@ export class PpDocumentsAgentComponent {
   /** Fill the search bar with an example card's text */
   selectExample(text: string): void {
     this.searchQuery.set(text);
+    setTimeout(() => {
+      const input = document.getElementById('pp-docs-search-input') as HTMLTextAreaElement | null;
+      input?.focus();
+      input?.dispatchEvent(new Event('input'));
+    });
   }
 
   /**
@@ -67,7 +75,11 @@ export class PpDocumentsAgentComponent {
 
   onFileDrop(files: File[]) {
     if (files.length > 0) {
-      alert(`File dropped in PP Documents Agent: ${files[0].name}`);
+      this.droppedFiles.update(current => [...current, ...files]);
     }
+  }
+
+  removeFile(index: number) {
+    this.droppedFiles.update(current => current.filter((_, i) => i !== index));
   }
 }
