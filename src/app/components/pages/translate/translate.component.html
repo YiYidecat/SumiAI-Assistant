@@ -1,53 +1,145 @@
-<app-file-dropzone (fileDrop)="onFileDrop($event)" class="w-full h-full block min-h-0">
-  <div class="translate-layout">
-    <section class="translate relative flex flex-col items-center justify-start min-w-0 min-h-0 w-full">
+<div class="translate-layout">
 
-    <div class="translate__workspace text-center">
-      <h2 class="translate__title w-full min-h-[2.25rem] text-center font-gibson font-extrabold leading-none tracking-[-0.127rem] text-black mb-5">
+  <!-- ══ Main content ════════════════════════════════════════════════════════ -->
+  <section class="translate" aria-label="Translate main area">
+    <div class="translate__workspace">
+
+      <!-- Title -->
+      <h2 class="translate__title font-gibson font-extrabold leading-none tracking-[-0.127rem] text-black">
         {{ content.titlePrefix }}
-        <span class="logo-itu text-itu-navy">ITU </span>
-        <span class="logo-ai">AI</span>
+        <span class="logo-itu text-itu-navy">ITU </span><span class="logo-ai">AI</span>
         {{ content.titleSuffix }}
       </h2>
 
-      <form class="translate__card relative w-full bg-white border border-[#aebdc366] transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md flex flex-col" (submit)="onSubmit($event)">
-        
-        @if (droppedFiles().length > 0) {
-          <div class="flex flex-wrap gap-3 px-[clamp(0.75rem,4vw,1.25rem)] pt-[clamp(0.75rem,3vw,1.25rem)]">
-            @for (file of droppedFiles(); track $index) {
-              <app-file-badge [file]="file" (remove)="removeFile($index)"></app-file-badge>
+      <!-- ── Language selector row ── -->
+      <div class="lang-row">
+        <!-- Input language -->
+        <span class="lang-select">
+          <select
+            class="lang-select__control text-itu-text font-[inherit] font-medium bg-white border border-itu-border outline-none appearance-none cursor-pointer transition-all duration-200 hover:border-[#b8d3dc] focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
+            aria-label="Input language"
+            [value]="inputLanguageId()"
+            (change)="onInputLanguageChange($event)"
+          >
+            @for (lang of content.languages; track lang.id) {
+              <option [value]="lang.id">{{ lang.label }}</option>
+            }
+          </select>
+          <app-carbon-icon name="chevron-down" [size]="14" />
+        </span>
+
+        <!-- Swap button -->
+        <button
+          type="button"
+          class="lang-swap grid place-items-center p-0 text-itu-text bg-transparent border-0 rounded-[0.4rem] cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[rgba(0,145,182,0.08)] active:scale-[0.96] focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
+          (click)="swapLanguages()"
+          aria-label="Swap input and output languages"
+          title="Swap languages"
+        >
+          <svg ibmIcon="arrows--horizontal" size="16" style="display:block;width:20px;height:20px;"></svg>
+        </button>
+
+        <!-- Output language -->
+        <span class="lang-select">
+          <select
+            class="lang-select__control text-itu-text font-[inherit] font-medium bg-white border border-itu-border outline-none appearance-none cursor-pointer transition-all duration-200 hover:border-[#b8d3dc] focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
+            aria-label="Output language"
+            [value]="outputLanguageId()"
+            (change)="onOutputLanguageChange($event)"
+          >
+            @for (lang of content.languages; track lang.id) {
+              <option [value]="lang.id">{{ lang.label }}</option>
+            }
+          </select>
+          <app-carbon-icon name="chevron-down" [size]="14" />
+        </span>
+      </div>
+
+      <!-- ── Dropzone ── -->
+      <div
+        class="dropzone"
+        [class.dropzone--drag-over]="isDragOver()"
+        [class.dropzone--has-files]="fileEntries().length > 0"
+        role="button"
+        tabindex="0"
+        aria-label="Upload files for translation. Drag and drop or click to browse."
+        (click)="onDropzoneClick()"
+        (keydown.enter)="onDropzoneClick()"
+        (keydown.space)="onDropzoneClick()"
+        (dragenter)="onDragEnter($event)"
+        (dragleave)="onDragLeave($event)"
+        (dragover)="onDragOver($event)"
+        (drop)="onDrop($event)"
+      >
+        <!-- Hidden file input -->
+        <input
+          type="file"
+          multiple
+          hidden
+          #fileInput
+          aria-hidden="true"
+          (change)="onFileInputChange($event)"
+        >
+
+        @if (fileEntries().length === 0) {
+          <!-- ── State 1: Empty ── -->
+          <div class="dropzone__empty">
+            <div class="dropzone__icon-wrap">
+              <svg ibmIcon="cloud--upload" size="32" style="display:block;"></svg>
+            </div>
+            <p class="dropzone__hint-primary">Import your content to ITU AI Translate</p>
+            <p class="dropzone__hint-secondary">
+              Drag and drop your file here, or <span class="dropzone__browse-link">click to browse</span>
+            </p>
+          </div>
+        } @else {
+          <!-- ── State 2 & 3: File entries ── -->
+          <div class="dropzone__entries" (click)="$event.stopPropagation()">
+            @for (entry of fileEntries(); track entry.id) {
+              @if (entry.status === 'uploading') {
+                <!-- State 2: Progress -->
+                <div class="file-progress" role="status" [attr.aria-label]="'Uploading ' + entry.file.name">
+                  <div class="file-progress__header">
+                    <span class="file-progress__type">{{ entry.fileType }}</span>
+                    <span class="file-progress__name">{{ entry.file.name }}</span>
+                    <span class="file-progress__pct">{{ entry.progress | number:'1.0-0' }}%</span>
+                  </div>
+                  <div class="progress-bar" role="progressbar" [attr.aria-valuenow]="entry.progress" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar__fill" [style.width.%]="entry.progress"></div>
+                  </div>
+                </div>
+              } @else {
+                <!-- State 3: Complete card -->
+                <div class="file-card">
+                  <button
+                    type="button"
+                    class="file-card__close"
+                    [attr.aria-label]="'Remove ' + entry.file.name"
+                    (click)="removeEntry(entry.id); $event.stopPropagation()"
+                  >
+                    <svg ibmIcon="close" size="16" style="display:block;width:14px;height:14px;"></svg>
+                  </button>
+                  <span class="file-card__type">{{ entry.fileType }}</span>
+                  <span class="file-card__name">{{ entry.file.name }}</span>
+                  <p class="file-card__message">You can now download your translated file!</p>
+                  <button
+                    type="button"
+                    class="file-card__download"
+                    (click)="$event.stopPropagation()"
+                  >
+                    Download translated file
+                  </button>
+                </div>
+              }
             }
           </div>
         }
+      </div>
 
-        <textarea
-          rows="1"
-          appAutoResize
-          class="translate__input w-full p-0 resize-none overflow-y-auto text-foreground leading-[1.5] bg-transparent border-0 outline-none font-[inherit] placeholder:text-itu-muted placeholder:text-left flex-1"
-          style="max-height: 250px; min-height: clamp(4rem, 10vh, 5rem);"
-          [placeholder]="content.inputPlaceholder"
-          maxlength="20000"
-          (input)="onInput($event)"
-          aria-label="Content to translate"
-        ></textarea>
-
-        <div class="translate__card-footer">
-          <span class="translate__counter ml-auto font-normal text-itu-muted">
-            {{ inputCount() }}/20,000 characters
-          </span>
-
-          <button
-            type="submit"
-            class="translate__send grid place-items-center p-0 text-white bg-itu-blue border-0 rounded-full shadow-itu-send cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2"
-            aria-label="Send content for translation"
-          >
-            <img src="assets/Send-AI.png" alt="Send" style="width: 16px; height: 16px; object-fit: contain;">
-          </button>
-        </div>
-      </form>
     </div>
   </section>
 
+  <!-- ══ Right sidebar ════════════════════════════════════════════════════════ -->
   <aside class="right-side flex flex-col h-full min-w-0 bg-[rgba(217,237,245,0.4)] border-l border-itu-light" aria-label="Translate side panel">
     <div class="right-side__tabs flex border-b border-[#cbe1ea]" role="tablist" aria-label="Translate panel tabs">
       <button
@@ -74,50 +166,6 @@
 
     @if (activeTab() === 'settings') {
       <div class="right-side__panel flex flex-col" role="tabpanel" aria-label="Settings">
-        <div class="field field--language flex flex-col">
-          <span class="field__label text-itu-text font-medium leading-[1.2]">Input - Output language</span>
-
-          <div class="language-pair flex flex-col items-stretch bg-itu-panel border border-itu-panel rounded-[1.125rem] w-full">
-            <span class="field__select relative block">
-              <select
-                class="field__control w-full text-itu-text font-[inherit] font-medium bg-white border border-itu-border outline-none appearance-none cursor-pointer transition-all duration-200 hover:border-[#b8d3dc] focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
-                aria-label="Input language"
-                [value]="inputLanguageId()"
-                (change)="onInputLanguageChange($event)"
-              >
-                @for (lang of content.languages; track lang.id) {
-                  <option [value]="lang.id">{{ lang.label }}</option>
-                }
-              </select>
-              <app-carbon-icon name="chevron-down" [size]="14" />
-            </span>
-
-            <button
-              type="button"
-              class="language-pair__swap self-center grid place-items-center p-0 text-itu-text bg-transparent border-0 rounded-[0.4rem] cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[rgba(0,145,182,0.08)] active:scale-[0.96] focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
-              (click)="swapLanguages()"
-              aria-label="Swap input and output languages"
-              title="Swap languages"
-            >
-              <svg ibmIcon="arrows--horizontal" size="16" style="display: block; width: 24px; height: 24px;"></svg>
-            </button>
-
-            <span class="field__select relative block">
-              <select
-                class="field__control w-full text-itu-text font-[inherit] font-medium bg-white border border-itu-border outline-none appearance-none cursor-pointer transition-all duration-200 hover:border-[#b8d3dc] focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
-                aria-label="Output language"
-                [value]="outputLanguageId()"
-                (change)="onOutputLanguageChange($event)"
-              >
-                @for (lang of content.languages; track lang.id) {
-                  <option [value]="lang.id">{{ lang.label }}</option>
-                }
-              </select>
-              <app-carbon-icon name="chevron-down" [size]="14" />
-            </span>
-          </div>
-        </div>
-
         <label class="field flex flex-col">
           <span class="field__label text-itu-text font-medium leading-[1.2]">Translation Engine</span>
           <span class="field__select relative block">
@@ -141,5 +189,5 @@
       </div>
     }
   </aside>
-  </div>
-</app-file-dropzone>
+
+</div>

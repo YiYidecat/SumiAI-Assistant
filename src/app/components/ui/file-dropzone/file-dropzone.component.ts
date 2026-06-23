@@ -13,13 +13,13 @@ export class FileDropzoneComponent {
   isDragging = false;
   private dragCounter = 0;
 
-  @HostListener('dragover', ['$event'])
+  @HostListener('window:dragover', ['$event'])
   onDragOver(event: DragEvent) {
     event.preventDefault();
     event.stopPropagation();
   }
 
-  @HostListener('dragenter', ['$event'])
+  @HostListener('window:dragenter', ['$event'])
   onDragEnter(event: DragEvent) {
     event.preventDefault();
     event.stopPropagation();
@@ -27,7 +27,7 @@ export class FileDropzoneComponent {
     this.isDragging = true;
   }
 
-  @HostListener('dragleave', ['$event'])
+  @HostListener('window:dragleave', ['$event'])
   onDragLeave(event: DragEvent) {
     event.preventDefault();
     event.stopPropagation();
@@ -38,7 +38,7 @@ export class FileDropzoneComponent {
     }
   }
 
-  @HostListener('drop', ['$event'])
+  @HostListener('window:drop', ['$event'])
   onDrop(event: DragEvent) {
     event.preventDefault();
     event.stopPropagation();

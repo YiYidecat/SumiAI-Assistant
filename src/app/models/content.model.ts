@@ -38,7 +38,6 @@ export interface TranslateContent {
   titlePrefix: string;
   titleHighlight: string;
   titleSuffix: string;
-  inputPlaceholder: string;
   languages: LanguageOption[];
   engines: TranslationEngineOption[];
   defaultInputLanguageId: string;

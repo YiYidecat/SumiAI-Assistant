@@ -15,6 +15,8 @@ import { LandingContentService } from '../../../services/landing-content.service
 import { NotificationService } from '../../../services/notification.service';
 import { ChatMessage, ChatSession, ExampleQuery } from '../../../models';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
+import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
+import { FileBadgeComponent } from '../../ui/file-badge/file-badge.component';
 import { AutoResizeDirective } from '../../../directives/auto-resize.directive';
 import { MarkdownPipe } from '../../../pipes/markdown.pipe';
 import { IconModule, IconService } from 'carbon-components-angular';
@@ -36,7 +38,15 @@ interface DisplayMessage {
 @Component({
   selector: 'app-chat-conversation',
   standalone: true,
-  imports: [FormsModule, CarbonIconComponent, AutoResizeDirective, IconModule, MarkdownPipe],
+  imports: [
+    FormsModule,
+    CarbonIconComponent,
+    FileDropzoneComponent,
+    FileBadgeComponent,
+    AutoResizeDirective,
+    IconModule,
+    MarkdownPipe,
+  ],
   templateUrl: './chat-conversation.component.html',
   styleUrl: './chat-conversation.component.css',
 })
@@ -57,6 +67,9 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   isStreaming = signal<boolean>(false);
 
   exampleQueries: ExampleQuery[] = [];
+
+  // File drag-and-drop state
+  droppedFiles = signal<File[]>([]);
 
   private streamSub?: Subscription;
 
@@ -122,6 +135,16 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
       this.chatInputRef?.nativeElement?.focus();
       this.chatInputRef?.nativeElement?.dispatchEvent(new Event('input'));
     });
+  }
+
+  onFileDrop(files: File[]) {
+    if (files.length > 0) {
+      this.droppedFiles.update(current => [...current, ...files]);
+    }
+  }
+
+  removeFile(index: number) {
+    this.droppedFiles.update(current => current.filter((_, i) => i !== index));
   }
 
   startNewChat(): void {

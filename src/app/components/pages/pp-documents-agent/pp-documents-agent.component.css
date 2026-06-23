@@ -19,7 +19,7 @@
 .pp-docs {
   grid-column: 1;
   grid-row: 1;
-  padding: clamp(0.75rem, 1.5vw, 1.5rem) clamp(0.95rem, 2.2vw, 2.3rem);
+  padding: clamp(0.75rem, 1.4vw, 1.4rem) clamp(0.75rem, 1.6vw, 1.6rem);
 }
 
 /* ── Content container — clamp margin-top only ── */

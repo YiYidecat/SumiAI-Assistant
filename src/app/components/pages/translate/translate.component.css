@@ -1,9 +1,15 @@
+/* ============================================================
+ * Host
+ * ============================================================ */
 :host {
   display: block;
   height: 100%;
   min-height: 0;
 }
 
+/* ============================================================
+ * Two-column layout grid
+ * ============================================================ */
 .translate-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(14rem, 23.8vw, 22.75rem);
@@ -11,23 +17,38 @@
   min-height: 0;
 }
 
-/* ── Translate main — clamp padding only ── */
+/* ============================================================
+ * Main translate section
+ * ============================================================ */
 .translate {
   padding: clamp(1rem, 2vw, 2rem) clamp(1.25rem, 3vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
 }
 
-/* ── Workspace — clamp width and margin-top only ── */
+/* ── Workspace container ── */
 .translate__workspace {
   width: min(100%, 34.5rem);
-  margin-top: clamp(8.5rem, 30vh, 30.125rem);
+  margin-top: clamp(6rem, 22vh, 18rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.85rem, 1.4vh, 1.25rem);
 }
 
-/* ── Title — clamp font-size only ── */
+/* ── Title ── */
 .translate__title {
   font-size: clamp(1.5rem, 1.83vw, 1.75rem);
+  width: 100%;
+  text-align: center;
+  margin: 0 0 clamp(0.5rem, 1vh, 0.85rem);
 }
 
-/* ── Gradient AI logo — kept in CSS (gradient text) ── */
+/* ── ITU gradient logo ── */
 .logo-ai {
   background: linear-gradient(90deg, #004d6b 0%, #009cd5 100%);
   -webkit-background-clip: text;
@@ -36,72 +57,329 @@
   color: transparent;
 }
 
-/* ── Content card (textarea container) — clamp height, padding, border-radius, box-shadow ── */
-.translate__card {
-  height: auto;
-  min-height: clamp(5.35rem, 12vw, 7.25rem);
-  padding: clamp(0.85rem, 1.2vw, 1.1rem) clamp(0.95rem, 1.4vw, 1.25rem);
-  border-radius: clamp(0.85rem, 1.1vw, 1.1rem);
-  box-shadow: 0 0.2rem 0.55rem #00baff1f;
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease,
-    border-color 0.22s ease,
-    box-shadow 0.22s ease;
-}
-
-/* ── Input — clamp font-size and height calc ── */
-.translate__input {
-  height: calc(100% - 1.6rem);
-  font-size: clamp(0.7rem, 0.78vw, 1.02rem);
-}
-
-.translate__input::placeholder {
-  text-align: left;
-  letter-spacing: 0px;
-  color: #AEBDC3;
-}
-
-/* ── Card footer ── */
-.translate__card-footer {
-  width: 100%;
-  margin-top: 0.5rem;
+/* ============================================================
+ * Language selector row
+ * ============================================================ */
+.lang-row {
   display: flex;
   align-items: center;
-  gap: clamp(0.45rem, 0.65vw, 0.6rem);
+  gap: clamp(0.35rem, 0.65vw, 0.6rem);
+  width: 100%;
 }
 
-/* ── Add button — clamp width/height only ── */
-.translate__add {
-  width: clamp(1.45rem, 1.85vw, 1.75rem);
-  height: clamp(1.45rem, 1.85vw, 1.75rem);
+.lang-select {
+  position: relative;
+  flex: 1;
+  display: block;
 }
 
-/* ── Counter — clamp font-size only ── */
-.translate__counter {
-  font-size: clamp(0.55rem, 1.0vw, 0.75rem);
+.lang-select__control {
+  width: 100%;
+  height: clamp(1.85rem, 2.5vw, 2.5rem);
+  padding: 0 clamp(1.6rem, 2.5vw, 2.5rem) 0 clamp(0.65rem, 1vw, 1rem);
+  font-size: clamp(0.68rem, 1.0vw, 1.02rem);
+  border-radius: clamp(0.4rem, 0.55vw, 0.55rem);
+  box-shadow: 0 0.1rem 0.2rem #00baff0d;
+  -webkit-appearance: none;
 }
 
-/* ── Send — clamp width/height only ── */
-.translate__send {
-  width: clamp(1.45rem, 1.85vw, 2rem);
-  height: clamp(1.45rem, 1.85vw, 2rem);
+.lang-select app-carbon-icon {
+  position: absolute;
+  right: clamp(0.55rem, 0.85vw, 0.8rem);
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b8189;
+  pointer-events: none;
 }
 
-/* ── Right side — clamp padding and gap only ── */
+/* ── Swap button ── */
+.lang-swap {
+  flex-shrink: 0;
+  width: clamp(1.4rem, 1.8vw, 1.65rem);
+  height: clamp(1.4rem, 1.8vw, 1.65rem);
+}
+
+/* ============================================================
+ * Dropzone
+ * ============================================================ */
+.dropzone {
+  width: 100%;
+  min-height: clamp(11rem, 28vh, 18rem);
+  border: 2px dashed #aebdc3;
+  border-radius: clamp(0.85rem, 1.1vw, 1.1rem);
+  background: rgba(255, 255, 255, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.dropzone:hover,
+.dropzone:focus-visible {
+  border-color: #009cd5;
+  background: rgba(209, 235, 245, 0.35);
+  box-shadow: 0 0 0 3px rgba(0, 156, 213, 0.12);
+}
+
+.dropzone--drag-over {
+  border-color: #0076a1;
+  background: rgba(0, 145, 182, 0.07);
+  box-shadow: 0 0 0 4px rgba(0, 118, 161, 0.18);
+}
+
+/* When files are present, align items to the top-left */
+.dropzone--has-files {
+  align-items: flex-start;
+  justify-content: flex-start;
+  cursor: default;
+  padding: clamp(0.85rem, 1.4vw, 1.25rem);
+}
+
+/* ── Empty state ── */
+.dropzone__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.4rem, 0.8vh, 0.65rem);
+  pointer-events: none;
+  user-select: none;
+}
+
+.dropzone__icon-wrap {
+  color: #aebdc3;
+  transition: color 0.2s ease;
+  margin-bottom: clamp(0.2rem, 0.5vh, 0.4rem);
+}
+
+.dropzone:hover .dropzone__icon-wrap,
+.dropzone--drag-over .dropzone__icon-wrap {
+  color: #0076a1;
+}
+
+.dropzone__hint-primary {
+  margin: 0;
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  font-weight: 600;
+  color: #3d5962;
+  text-align: center;
+}
+
+.dropzone__hint-secondary {
+  margin: 0;
+  font-size: clamp(0.68rem, 0.9vw, 0.82rem);
+  color: #9dafb5;
+  text-align: center;
+}
+
+.dropzone__browse-link {
+  color: #0076a1;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+/* ── File entries container ── */
+.dropzone__entries {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1.2vh, 1rem);
+  cursor: default;
+}
+
+/* ============================================================
+ * State 2 — Upload progress
+ * ============================================================ */
+.file-progress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: clamp(0.6rem, 1vw, 0.85rem) clamp(0.75rem, 1.2vw, 1rem);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #d2e8f0;
+  border-radius: clamp(0.5rem, 0.75vw, 0.75rem);
+}
+
+.file-progress__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.file-progress__type {
+  flex-shrink: 0;
+  font-size: clamp(0.55rem, 0.7vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #9dafb5;
+  text-transform: uppercase;
+  background: #eaf5f9;
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.file-progress__name {
+  flex: 1;
+  font-size: clamp(0.7rem, 0.9vw, 0.88rem);
+  font-weight: 500;
+  color: #2d4a54;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-progress__pct {
+  flex-shrink: 0;
+  font-size: clamp(0.6rem, 0.75vw, 0.72rem);
+  font-weight: 600;
+  color: #0076a1;
+  min-width: 2.5rem;
+  text-align: right;
+}
+
+/* ── Progress bar ── */
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: #d9edf5;
+  border-radius: 99rem;
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0076a1 0%, #009cd5 100%);
+  border-radius: 99rem;
+  transition: width 0.06s linear;
+}
+
+/* ============================================================
+ * State 3 — Completed file card
+ * ============================================================ */
+.file-card {
+  position: relative;
+  width: 100%;
+  background: white;
+  border: 1px solid #d2e8f0;
+  border-radius: clamp(0.5rem, 0.75vw, 0.75rem);
+  padding: clamp(0.7rem, 1.1vw, 1rem) clamp(0.85rem, 1.3vw, 1.15rem);
+  box-shadow: 0 0.15rem 0.4rem rgba(0, 186, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: box-shadow 0.2s ease;
+}
+
+.file-card:hover {
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 118, 161, 0.12);
+}
+
+/* ── Close button ── */
+.file-card__close {
+  position: absolute;
+  top: clamp(0.4rem, 0.65vw, 0.6rem);
+  right: clamp(0.4rem, 0.65vw, 0.6rem);
+  width: 1.375rem;
+  height: 1.375rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  color: #9dafb5;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.file-card__close:hover {
+  color: #c0392b;
+  background: rgba(192, 57, 43, 0.08);
+}
+
+.file-card__close:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* ── File type badge ── */
+.file-card__type {
+  font-size: clamp(0.55rem, 0.7vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #9dafb5;
+  text-transform: uppercase;
+}
+
+/* ── Filename ── */
+.file-card__name {
+  font-size: clamp(0.75rem, 1.0vw, 0.92rem);
+  font-weight: 600;
+  color: #2d4a54;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 1.75rem;
+}
+
+/* ── Success message ── */
+.file-card__message {
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(0.65rem, 0.82vw, 0.78rem);
+  color: #6b8189;
+}
+
+/* ── Download button ── */
+.file-card__download {
+  align-self: flex-start;
+  padding: clamp(0.3rem, 0.5vw, 0.4rem) clamp(0.75rem, 1.2vw, 1rem);
+  font-size: clamp(0.65rem, 0.82vw, 0.78rem);
+  font-weight: 600;
+  font-family: inherit;
+  color: white;
+  background: #004d6b;
+  border: 0;
+  border-radius: clamp(0.3rem, 0.45vw, 0.4rem);
+  cursor: pointer;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+
+.file-card__download:hover {
+  background: #003a52;
+  box-shadow: 0 2px 8px rgba(0, 77, 107, 0.25);
+}
+
+.file-card__download:active {
+  background: #002d40;
+}
+
+.file-card__download:focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* ============================================================
+ * Right sidebar
+ * ============================================================ */
 .right-side {
   padding: clamp(0.85rem, 1.4vw, 1.35rem) clamp(0.95rem, 1.55vw, 1.5rem);
   gap: clamp(0.15rem, 0.15vw, 0.18rem);
 }
 
-/* ── Tabs — clamp gap only ── */
 .right-side__tabs {
   gap: clamp(0.6rem, 1.0vw, 1.0rem);
 }
 
-/* ── Tab — clamp font-size and bottom padding; ::after active indicator ── */
 .right-side__tab {
   padding: 0 0 clamp(0.32rem, 0.6vw, 0.5rem);
   font-size: clamp(0.78rem, 1.2vw, 1.2rem);
@@ -132,33 +410,19 @@
   border-radius: 0.25rem;
 }
 
-/* ── Panel — clamp gap and padding-top only ── */
 .right-side__panel {
   gap: clamp(1.3rem, 2vh, 2rem);
   padding-top: clamp(0.7rem, 1.4vh, 1rem);
 }
 
-/* ── Field — clamp gap only ── */
 .field {
   gap: clamp(0.3rem, 0.7vw, 0.6rem);
 }
 
-/* ── Field label — clamp font-size only (no border-image for translate) ── */
 .field__label {
   font-size: clamp(0.68rem, 1.0vw, 1.02rem);
 }
 
-/* ── Field--language — clamp gap only ── */
-.field--language {
-  gap: clamp(0.35rem, 0.65vh, 0.55rem);
-}
-
-/* ── Language pair — clamp gap only ── */
-.language-pair {
-  gap: clamp(0.18rem, 0.3vh, 0.32rem);
-}
-
-/* ── Select — clamp margins (kept in CSS) + absolute icon positioning ── */
 .field__select {
   margin-top: 0.4375rem;
   margin-bottom: 0.4375rem;
@@ -175,7 +439,6 @@
   pointer-events: none;
 }
 
-/* ── Control — clamp h, padding, border-radius, box-shadow ── */
 .field__control {
   height: clamp(1.85rem, 2.5vw, 2.5rem);
   padding: 0 clamp(1.6rem, 2.5vw, 2.5rem) 0 clamp(0.65rem, 1vw, 1rem);
@@ -185,13 +448,6 @@
   -webkit-appearance: none;
 }
 
-/* ── Swap button — clamp width/height only ── */
-.language-pair__swap {
-  width: clamp(1.4rem, 1.8vw, 1.65rem);
-  height: clamp(1.4rem, 1.8vw, 1.65rem);
-}
-
-/* ── History empty — clamp padding-top and font-size ── */
 .right-side__history-empty {
   padding-top: clamp(0.5rem, 1.2vh, 0.85rem);
   font-size: clamp(0.68rem, 0.78vw, 0.82rem);
@@ -201,11 +457,13 @@
  * Reduced motion
  * ============================================================ */
 @media (prefers-reduced-motion: reduce) {
-  .translate__add,
-  .translate__send,
-  .right-side__tab,
+  .dropzone,
+  .lang-swap,
   .field__control,
-  .language-pair__swap {
+  .lang-select__control,
+  .file-card__close,
+  .file-card__download,
+  .progress-bar__fill {
     transition: none;
   }
 }
@@ -239,9 +497,8 @@
     font-size: clamp(1.25rem, 4.5vw, 1.75rem);
   }
 
-  .translate__card {
-    height: auto;
-    min-height: clamp(4.5rem, 14vw, 6rem);
+  .dropzone {
+    min-height: clamp(9rem, 22vh, 13rem);
   }
 
   .right-side {

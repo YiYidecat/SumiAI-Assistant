@@ -80,10 +80,10 @@
 }
 
 /* ── Send — clamp width/height only ── */
-.editing-tool__send {
+/* .editing-tool__send {
   width: clamp(1.45rem, 1.85vw, 2rem);
   height: clamp(1.45rem, 1.85vw, 2rem);
-}
+} */
 
 /* ── Right side — clamp padding and gap only ── */
 .right-side {

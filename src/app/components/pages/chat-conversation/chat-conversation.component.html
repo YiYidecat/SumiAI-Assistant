@@ -1,3 +1,4 @@
+<app-file-dropzone (fileDrop)="onFileDrop($event)" class="w-full h-full block min-h-0">
 <section class="conversation flex flex-col h-full min-h-0 bg-transparent overflow-hidden box-border" aria-label="Chat conversation">
 
   <!-- ── Body: messages col + right panel ── -->
@@ -24,18 +25,20 @@
             <div class="conversation__message conversation__message--assistant grid items-start mb-8">
 
               <!-- Avatar wrapper with pulse rings (animated during streaming) -->
-              <div
-                class="conversation__avatar-wrapper"
-                [class.conversation__avatar-wrapper--streaming]="msg.streaming"
-                aria-hidden="true"
-              >
-                <span class="conversation__avatar-pulse"></span>
-                <span class="conversation__avatar-pulse conversation__avatar-pulse--outer"></span>
-                <div class="conversation__avatar w-[1.25rem] h-[1.25rem] rounded-full bg-[#009CD5] shrink-0"></div>
-              </div>
+              @if (msg.streaming) {
+                <div
+                  class="conversation__avatar-wrapper"
+                  [class.conversation__avatar-wrapper--streaming]="msg.streaming"
+                  aria-hidden="true"
+                >
+                  <span class="conversation__avatar-pulse"></span>
+                  <span class="conversation__avatar-pulse conversation__avatar-pulse--outer"></span>
+                  <div class="conversation__avatar w-[0.9rem] h-[0.9rem] rounded-full bg-[#009CD5] shrink-0"></div>
+                </div>
+              }
 
               <!-- Message content -->
-              <div class="conversation__message-content min-w-0">
+              <div class="conversation__message-content min-w-0" [class.col-start-2]="!msg.streaming">
                 @if (msg.streaming) {
                   <!-- Streaming: plain text + blinking cursor -->
                   <p class="conversation__message-text m-0 text-foreground leading-[1.75] whitespace-pre-wrap break-words">
@@ -99,40 +102,51 @@
 
       <!-- ── Floating bottom input bar ── -->
       <div class="conversation__bottom-bar absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none">
-        <form class="conversation__search flex w-full max-w-[40rem] items-end gap-2 p-3 bg-white border border-[#AEBDC380] rounded-[2.4375rem] pointer-events-auto transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md surface-card" (ngSubmit)="onSend()">
-          <button type="button" class="conversation__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#91aab2] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Add content" [disabled]="isStreaming()">
-            <svg ibmIcon="add" size="16" style="display:block;width:18px;height:18px;color:#000000;"></svg>
-          </button>
+        <form class="conversation__search flex flex-col w-full max-w-[40rem] gap-2 p-3 bg-white border border-[#AEBDC380] rounded-[2.4375rem] pointer-events-auto transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md surface-card" (ngSubmit)="onSend()">
+          
+          @if (droppedFiles().length > 0) {
+            <div class="flex flex-wrap gap-3 w-full px-2">
+              @for (file of droppedFiles(); track $index) {
+                <app-file-badge [file]="file" (remove)="removeFile($index)"></app-file-badge>
+              }
+            </div>
+          }
 
-          <textarea
-            rows="1"
-            #chatInput
-            appAutoResize
-            id="chat-input"
-            class="conversation__input min-w-0 flex-1 text-foreground bg-transparent border-0 outline-none font-[inherit] placeholder:text-[#b4c5ca] disabled:opacity-60 disabled:cursor-not-allowed resize-none overflow-y-auto"
-            style="max-height: 250px; min-height: 32px; padding-top: 4px; padding-bottom: 4px;"
-            placeholder="Ask a follow-up question…"
-            [ngModel]="inputQuery()"
-            (ngModelChange)="inputQuery.set($event)"
-            name="chat"
-            aria-label="Type your message"
-            [disabled]="isStreaming()"
-            (keydown.enter)="onSend(); $event.preventDefault()"
-          ></textarea>
+          <div class="flex w-full items-end gap-2">
+            <button type="button" class="conversation__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#91aab2] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Add content" [disabled]="isStreaming()">
+              <svg ibmIcon="add" size="16" style="display:block;width:18px;height:18px;color:#000000;"></svg>
+            </button>
 
-          <button type="button" class="conversation__mic-button grid w-8 h-8 shrink-0 place-items-center text-muted-foreground rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Use microphone" [disabled]="isStreaming()">
-            <svg ibmIcon="microphone" size="16" style="display:block;width:22px;height:22px;"></svg>
-          </button>
+            <textarea
+              rows="1"
+              #chatInput
+              appAutoResize
+              id="chat-input"
+              class="conversation__input min-w-0 flex-1 text-foreground bg-transparent border-0 outline-none font-[inherit] placeholder:text-[#b4c5ca] disabled:opacity-60 disabled:cursor-not-allowed resize-none overflow-y-auto"
+              style="max-height: 250px; min-height: 32px; padding-top: 4px; padding-bottom: 4px;"
+              placeholder="Ask a follow-up question…"
+              [ngModel]="inputQuery()"
+              (ngModelChange)="inputQuery.set($event)"
+              name="chat"
+              aria-label="Type your message"
+              [disabled]="isStreaming()"
+              (keydown.enter)="onSend(); $event.preventDefault()"
+            ></textarea>
 
-          <button
-            type="submit"
-            id="send-message-btn"
-            class="conversation__send grid w-8 h-8 shrink-0 place-items-center p-0 text-white bg-itu-blue border-0 rounded-full shadow-itu-send cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2"
-            aria-label="Send message"
-            [disabled]="isStreaming() || !inputQuery().trim()"
-          >
-            <img src="assets/Send-AI.png" alt="Send" style="width: 16px; height: 16px; object-fit: contain;">
-          </button>
+            <button type="button" class="conversation__mic-button grid w-8 h-8 shrink-0 place-items-center text-muted-foreground rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Use microphone" [disabled]="isStreaming()">
+              <svg ibmIcon="microphone" size="16" style="display:block;width:22px;height:22px;"></svg>
+            </button>
+
+            <button
+              type="submit"
+              id="send-message-btn"
+              class="conversation__send grid w-8 h-8 shrink-0 place-items-center p-0 text-white bg-itu-blue border-0 rounded-full shadow-itu-send cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2"
+              aria-label="Send message"
+              [disabled]="isStreaming() || !inputQuery().trim()"
+            >
+              <img src="assets/Send-AI.png" alt="Send" style="width: 1rem; height: 1rem; object-fit: contain;">
+            </button>
+          </div>
         </form>
       </div>
 
@@ -160,3 +174,4 @@
   </div><!-- /.conversation__body -->
 
 </section>
+</app-file-dropzone>
