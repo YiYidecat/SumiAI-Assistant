@@ -32,6 +32,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    loadComponent: () => import('./components/pages/chat-landing/chat-landing.component').then(m => m.ChatLandingComponent),
+    loadComponent: () => import('./components/pages/error-page/error-page.component').then(m => m.ErrorPageComponent),
   },
 ];

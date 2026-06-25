@@ -1,0 +1,104 @@
+/* ── Host container ── */
+:host {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Error Page Container ── */
+.error-page-container {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 1.5rem;
+}
+
+/* ── Unplug icon ── */
+.error-page__icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ── "Nothing to see here" ── */
+.error-page__title {
+  font-family: Gibson, sans-serif;
+  font-weight: normal;
+}
+
+/* ── "Start a new conversation with ITU AI" ── */
+.error-page__subtitle {
+  font-family: Gibson, sans-serif;
+  font-weight: normal;
+}
+
+/* ── "New conversation" button ── */
+.error-page__btn {
+  width: 10.3125rem;
+  height: 2.25rem;
+  font-size: 0.875rem;
+  line-height: 1.0625rem;
+  letter-spacing: -0.42px;
+}
+
+/* ── Desktop Sizing & Position (width > 768px) ── */
+@media (min-width: 769px) {
+  .error-page-container {
+    /* 
+      Relative positioning on desktop:
+      Instead of hardcoded right: 41.715rem, we use 61% from the right edge.
+      This corresponds to the relative horizontal center of the error content 
+      in the main content window (accounting for the 23.8% wide sidebar).
+    */
+    right: 61%;
+    transform: translate(50%, -50%);
+    left: auto;
+    width: auto;
+    padding: 0;
+  }
+
+  .error-page__icon {
+    width: 5.68rem;
+    height: 5.68rem;
+  }
+
+  .error-page__title {
+    font-size: 1.875rem; /* 30px */
+    line-height: 2.5rem;  /* 40px */
+  }
+
+  .error-page__subtitle {
+    font-size: 1.25rem;   /* 20px */
+    line-height: 1.375rem; /* 22px */
+  }
+}
+
+/* ── Mobile Sizing & Position (width <= 768px) ── */
+@media (max-width: 768px) {
+  .error-page-container {
+    left: 50%;
+    transform: translate(-50%, -50%);
+    right: auto;
+    max-width: 22rem; /* Ensure it stays compact and neat on small screens */
+  }
+
+  .error-page__icon {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .error-page__title {
+    font-size: 1.5rem; /* 24px */
+    line-height: 2rem;  /* 32px */
+  }
+
+  .error-page__subtitle {
+    font-size: 1rem;    /* 16px */
+    line-height: 1.25rem;/* 20px */
+  }
+}
