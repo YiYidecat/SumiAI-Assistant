@@ -27,7 +27,7 @@ const EDITING_TOOL_CONTENT: EditingToolContent = {
 };
 
 const TRANSLATE_CONTENT: TranslateContent = {
-  titlePrefix: 'Upload it.',
+  titlePrefix: 'Write it or Upload it.',
   titleHighlight: 'ITU AI',
   titleSuffix: 'translates it.',
   languages: [

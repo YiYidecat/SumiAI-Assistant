@@ -5,7 +5,7 @@
     <div class="translate__workspace">
 
       <!-- Title -->
-      <h2 class="translate__title font-gibson font-extrabold leading-none tracking-[-0.127rem] text-black">
+      <h2 class="translate__title font-gibson font-extrabold leading-none tracking-[-0.097rem] text-black">
         {{ content.titlePrefix }}
         <span class="logo-itu text-itu-navy">ITU </span><span class="logo-ai">AI</span>
         {{ content.titleSuffix }}
@@ -89,8 +89,9 @@
             </div>
             <p class="dropzone__hint-primary">Import your content to ITU AI Translate</p>
             <p class="dropzone__hint-secondary">
-              Drag and drop your file here, or <span class="dropzone__browse-link">click to browse</span>
+              Drag and drop PDF, Text, or CSV Files or <span class="dropzone__browse-link">choose a file</span>
             </p>
+            <p class="dropzone__hint-limit">Files can be maximum of 5GB</p>
           </div>
         } @else {
           <!-- ── State 2 & 3: File entries ── -->
@@ -168,7 +169,7 @@
       <div class="right-side__panel flex flex-col" role="tabpanel" aria-label="Settings">
         <label class="field flex flex-col">
           <span class="field__label text-itu-text font-medium leading-[1.2]">Translation Engine</span>
-          <span class="field__select relative block">
+          <span class="field__select relative block w-full">
             <select
               class="field__control w-full text-itu-text font-[inherit] font-medium bg-white border border-itu-border outline-none appearance-none cursor-pointer transition-all duration-200 hover:border-[#b8d3dc] focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
               aria-label="Translation engine"

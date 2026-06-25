@@ -1,7 +1,8 @@
-import { Component, computed, inject, signal, HostBinding, HostListener, effect } from '@angular/core';
+import { Component, computed, inject, signal, HostBinding } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AppNavigationService } from '../../services/app-navigation.service';
+import { NotificationService } from '../../services/notification.service';
 import { IconModule, IconService } from 'carbon-components-angular';
 import ChatBot16 from '@carbon/icons/es/chat-bot/16';
 import RequestQuote16 from '@carbon/icons/es/request-quote/16';
@@ -10,6 +11,23 @@ import IbmWatsonLanguageTranslator16 from '@carbon/icons/es/ibm-watson--language
 import Launch16 from '@carbon/icons/es/launch/16';
 import Contrast16 from '@carbon/icons/es/contrast/16';
 import TextSmallCaps16 from '@carbon/icons/es/text--small-caps/16';
+
+interface FeedbackTag {
+  id: string;
+  label: string;
+}
+
+const FEEDBACK_TAGS: FeedbackTag[] = [
+  { id: 'incorrect',        label: 'Incorrect or incomplete answer' },
+  { id: 'no-document',      label: "Didn't find the right document" },
+  { id: 'bad-translation',  label: 'Translation was inaccurate' },
+  { id: 'edits-not-applied',label: "Requested edits weren't applied" },
+  { id: 'off-topic',        label: 'Off-topic / not what I asked for' },
+  { id: 'slow',             label: "Slow or didn't load" },
+  { id: 'tone',             label: "Tone or register wasn't appropriate" },
+  { id: 'ui-bug',           label: 'UI or display bug' },
+  { id: 'other',            label: 'Other' },
+];
 
 @Component({
   selector: 'app-sidebar',
@@ -21,9 +39,26 @@ import TextSmallCaps16 from '@carbon/icons/es/text--small-caps/16';
 export class SidebarComponent {
   private readonly navigation = inject(AppNavigationService);
   private readonly iconService = inject(IconService);
+  private readonly notificationService = inject(NotificationService);
 
   /** Whether the mobile drawer is open */
   readonly isMobileOpen = signal(false);
+
+  /** Whether the feedback panel is open */
+  readonly isFeedbackOpen = signal(false);
+
+  /** Set of selected feedback tag IDs */
+  readonly selectedTagIds = signal<Set<string>>(new Set());
+
+  /** Freeform feedback text */
+  readonly feedbackText = signal('');
+
+  /** Submit is allowed when at least one tag is selected or text is written */
+  readonly canSubmit = computed(() =>
+    this.selectedTagIds().size > 0 || this.feedbackText().trim().length > 0
+  );
+
+  readonly feedbackTags = FEEDBACK_TAGS;
 
   /** Bind the open class on :host so the CSS drawer animation works */
   @HostBinding('class.sidebar--open')
@@ -39,22 +74,56 @@ export class SidebarComponent {
       IbmWatsonLanguageTranslator16,
       Launch16,
       Contrast16,
-      TextSmallCaps16
+      TextSmallCaps16,
     ]);
   }
 
-  openDrawer() {
-    this.isMobileOpen.set(true);
-  }
-
-  closeDrawer() {
-    this.isMobileOpen.set(false);
-  }
-
-  toggleDrawer() {
-    this.isMobileOpen.update(v => !v);
-  }
+  openDrawer() { this.isMobileOpen.set(true); }
+  closeDrawer() { this.isMobileOpen.set(false); }
+  toggleDrawer() { this.isMobileOpen.update(v => !v); }
 
   navItems = computed(() => this.navigation.getPrimaryNav());
   accessibilityActions = computed(() => this.navigation.getAccessibilityActions());
+
+  // ── Feedback ────────────────────────────────────────────────────────────
+
+  toggleFeedback(): void {
+    const willOpen = !this.isFeedbackOpen();
+    this.isFeedbackOpen.set(willOpen);
+    if (!willOpen) {
+      this.resetFeedback();
+    }
+  }
+
+  toggleTag(id: string): void {
+    this.selectedTagIds.update(set => {
+      const next = new Set(set);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  }
+
+  isTagSelected(id: string): boolean {
+    return this.selectedTagIds().has(id);
+  }
+
+  onFeedbackInput(event: Event): void {
+    this.feedbackText.set((event.target as HTMLTextAreaElement).value);
+  }
+
+  submitFeedback(): void {
+    if (!this.canSubmit()) return;
+    this.notificationService.show('success', 'Thank you for your feedback!');
+    this.isFeedbackOpen.set(false);
+    this.resetFeedback();
+  }
+
+  private resetFeedback(): void {
+    this.selectedTagIds.set(new Set());
+    this.feedbackText.set('');
+  }
 }

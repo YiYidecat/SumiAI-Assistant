@@ -173,3 +173,87 @@
     transition-duration: 0.01ms;
   }
 }
+
+/* ============================================================
+ * Feedback button — active state (can't do color override in Tailwind without  )
+ * ============================================================ */
+.sidebar__footer-link--active {
+  color: #009CD5;
+}
+
+/* ============================================================
+ * Feedback panel — only clamp + non-Tailwind-expressible properties
+ * (flex/overflow/bg handled in HTML Tailwind classes)
+ * ============================================================ */
+
+/* clamp gap + padding; 0.5px border + alpha hex box-shadow can't be Tailwind */
+.feedback-panel {
+  gap: clamp(0.45rem, 0.8vh, 0.7rem);
+  padding: clamp(0.75rem, 1.2vw, 1rem);
+  background: #FFFFFF;
+  box-shadow: 0px 3px 16px #00BAFF33;
+  border: 0.5px solid #AEBDC380;
+  border-radius: clamp(0.9rem, 1.5vw, 1.25rem);
+}
+
+/* clamp font-size + margin-bottom (font-bold/color/leading in Tailwind HTML) */
+.feedback-panel__title {
+  margin: 0 0 clamp(0.2rem, 0.4vh, 0.35rem);
+  font-size: clamp(0.78rem, 1.0vw, 0.9rem);
+}
+
+/* clamp gap (flex/items-start in Tailwind HTML) */
+.feedback-tags {
+  gap: clamp(0.625rem, 0.75vh, 0.8rem);
+}
+
+/* clamp padding + font-size + line-height; letter-spacing; (border/rounded/cursor/color in Tailwind HTML) */
+.feedback-tag {
+  padding: clamp(0.22rem, 0.35vh, 0.3rem) clamp(0.65rem, 1.1vw, 0.9rem);
+  font-size: clamp(0.7rem, 0.825vw, 0.875rem);
+  line-height: clamp(1rem, 1.2vw, 1rem);
+  letter-spacing: -0.03em;
+}
+
+/* Selected state — overrides Tailwind text/border color */
+.feedback-tag--selected {
+  background: #0076A1  ;
+  color: #FFFFFF  ;
+}
+
+.feedback-tag--selected:hover {
+  background: #005a7a  ;
+}
+
+/* clamp min-height, border-radius, padding, font-size, line-height;
+   0.5px border + alpha hex box-shadow (w-full/bg-white/resize-none in Tailwind HTML) */
+.feedback-textarea {
+  min-height: clamp(3.55rem, 4.75vh, 5rem);
+  border: 0.5px solid #AEBDC380;
+  box-shadow: 0px 3px 8px #00BAFF1F;
+  border-radius: clamp(0.8rem, 1.2vw, 1.0625rem);
+  padding: clamp(0.4rem, 0.6vw, 0.55rem) clamp(0.55rem, 0.85vw, 0.75rem);
+  font-size: clamp(0.78rem, 1.0vw, 0.9rem);
+  line-height: clamp(1.0rem, 1.3vw, 1.125rem);
+}
+
+.feedback-textarea:focus {
+  border-color: #0076A1;
+  box-shadow: 0px 3px 8px #00BAFF3A;
+}
+
+/* clamp padding + font-size + line-height; letter-spacing;
+   (bg/border/rounded/text-white/cursor in Tailwind HTML) */
+.feedback-submit {
+  padding: clamp(0.3rem, 0.5vh, 0.42rem) clamp(0.9rem, 1.4vw, 1.2rem);
+  font-size: clamp(0.75rem, 0.88vw, 0.875rem);
+  line-height: clamp(0.95rem, 1.2vw, 1.0625rem);
+  letter-spacing: -0.03em;
+}
+
+.feedback-submit:focus-visible {
+  outline: 0.1875rem solid hsl(var(--ring));
+  outline-offset: 0.1875rem;
+}
+
+

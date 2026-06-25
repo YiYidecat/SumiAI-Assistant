@@ -34,7 +34,7 @@
 /* ── Workspace container ── */
 .translate__workspace {
   width: min(100%, 34.5rem);
-  margin-top: clamp(6rem, 22vh, 18rem);
+  margin-top: clamp(8.5rem, 30vh, 30.125rem);
   display: flex;
   flex-direction: column;
   gap: clamp(0.85rem, 1.4vh, 1.25rem);
@@ -105,9 +105,9 @@
 .dropzone {
   width: 100%;
   min-height: clamp(11rem, 28vh, 18rem);
-  border: 2px dashed #aebdc3;
+  border: 2px dashed #0076A1;
   border-radius: clamp(0.85rem, 1.1vw, 1.1rem);
-  background: rgba(255, 255, 255, 0.55);
+  background: #D1EBF5;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -119,28 +119,47 @@
     box-shadow 0.2s ease;
   outline: none;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
-.dropzone:hover,
 .dropzone:focus-visible {
-  border-color: #009cd5;
-  background: rgba(209, 235, 245, 0.35);
-  box-shadow: 0 0 0 3px rgba(0, 156, 213, 0.12);
+  box-shadow: 0 0 0 3px rgba(0, 118, 161, 0.25);
 }
 
 .dropzone--drag-over {
-  border-color: #0076a1;
-  background: rgba(0, 145, 182, 0.07);
-  box-shadow: 0 0 0 4px rgba(0, 118, 161, 0.18);
+  border-color: #005a7a;
+  background: #b8dced;
+  box-shadow: 0 0 0 4px rgba(0, 90, 122, 0.15);
 }
 
-/* When files are present, align items to the top-left */
+/* When files are present, align items to the top-left and enable scroll */
 .dropzone--has-files {
   align-items: flex-start;
   justify-content: flex-start;
   cursor: default;
   padding: clamp(0.85rem, 1.4vw, 1.25rem);
+  max-height: clamp(16rem, 42vh, 28rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar — ITU blue theme */
+.dropzone--has-files::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropzone--has-files::-webkit-scrollbar-track {
+  background: rgba(0, 118, 161, 0.08);
+  border-radius: 99rem;
+}
+
+.dropzone--has-files::-webkit-scrollbar-thumb {
+  background: #0076A1;
+  border-radius: 99rem;
+}
+
+.dropzone--has-files::-webkit-scrollbar-thumb:hover {
+  background: #005a7a;
 }
 
 /* ── Empty state ── */
@@ -154,35 +173,38 @@
 }
 
 .dropzone__icon-wrap {
-  color: #aebdc3;
+  color: #000000;
   transition: color 0.2s ease;
   margin-bottom: clamp(0.2rem, 0.5vh, 0.4rem);
-}
-
-.dropzone:hover .dropzone__icon-wrap,
-.dropzone--drag-over .dropzone__icon-wrap {
-  color: #0076a1;
 }
 
 .dropzone__hint-primary {
   margin: 0;
   font-size: clamp(0.8rem, 1.1vw, 1rem);
   font-weight: 600;
-  color: #3d5962;
+  color: #000000;
   text-align: center;
 }
 
 .dropzone__hint-secondary {
   margin: 0;
   font-size: clamp(0.68rem, 0.9vw, 0.82rem);
-  color: #9dafb5;
+  color: #000000;
+  font-weight: 600;
   text-align: center;
 }
 
 .dropzone__browse-link {
-  color: #0076a1;
+  color: #0076A1;
   text-decoration: underline;
   font-weight: 500;
+}
+
+.dropzone__hint-limit {
+  margin: 0;
+  font-size: clamp(0.68rem, 0.9vw, 0.82rem);
+  color: #AEBDC3;
+  text-align: center;
 }
 
 /* ── File entries container ── */
@@ -341,26 +363,28 @@
 /* ── Download button ── */
 .file-card__download {
   align-self: flex-start;
-  padding: clamp(0.3rem, 0.5vw, 0.4rem) clamp(0.75rem, 1.2vw, 1rem);
-  font-size: clamp(0.65rem, 0.82vw, 0.78rem);
-  font-weight: 600;
-  font-family: inherit;
-  color: white;
-  background: #004d6b;
-  border: 0;
-  border-radius: clamp(0.3rem, 0.45vw, 0.4rem);
+  padding: 0.45rem 1.1rem;
+  font-size: 14px;
+  line-height: 17px;
+  font-weight: 500;
+  font-family: 'Gibson', inherit;
+  letter-spacing: -0.42px;
+  color: #FFFFFF;
+  background: #0174A3;
+  border: 1px solid #0076A1;
+  border-radius: 22px;
   cursor: pointer;
   transition: background 0.18s ease, box-shadow 0.18s ease;
   white-space: nowrap;
 }
 
 .file-card__download:hover {
-  background: #003a52;
-  box-shadow: 0 2px 8px rgba(0, 77, 107, 0.25);
+  background: #015f87;
+  box-shadow: 0 2px 8px rgba(1, 116, 163, 0.3);
 }
 
 .file-card__download:active {
-  background: #002d40;
+  background: #014d6e;
 }
 
 .file-card__download:focus-visible {
@@ -423,12 +447,6 @@
   font-size: clamp(0.68rem, 1.0vw, 1.02rem);
 }
 
-.field__select {
-  margin-top: 0.4375rem;
-  margin-bottom: 0.4375rem;
-  margin-left: 0.4375rem;
-  margin-right: 0.4375rem;
-}
 
 .field__select app-carbon-icon {
   position: absolute;
