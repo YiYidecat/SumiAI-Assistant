@@ -19,8 +19,8 @@
  * Main content area — clamp margin-top + width: min()
  * ============================================================ */
 .landing__content {
-  width: min(100%, 34.5rem);
-  margin-top: clamp(8.5rem, 26vh, 30.125rem);
+  width: min(100%, 43.125rem);
+  margin-top: clamp(8.5rem, 30vh, 30.125rem);
   max-height: 100%;
 }
 

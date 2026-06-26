@@ -33,7 +33,7 @@
 
 /* ── Workspace container ── */
 .translate__workspace {
-  width: min(100%, 34.5rem);
+  width: min(100%, 43.125rem);
   margin-top: clamp(8.5rem, 30vh, 30.125rem);
   display: flex;
   flex-direction: column;

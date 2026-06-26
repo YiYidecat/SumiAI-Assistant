@@ -209,7 +209,7 @@
 
 /* clamp padding + font-size + line-height; letter-spacing; (border/rounded/cursor/color in Tailwind HTML) */
 .feedback-tag {
-  padding: clamp(0.22rem, 0.35vh, 0.3rem) clamp(0.65rem, 1.1vw, 0.9rem);
+  padding: clamp(0.38rem, 0.65vh, 0.68rem) clamp(0.65rem, 1.1vw, 0.9rem);
   font-size: clamp(0.7rem, 0.825vw, 0.875rem);
   line-height: clamp(1rem, 1.2vw, 1rem);
   letter-spacing: -0.03em;

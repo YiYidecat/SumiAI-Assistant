@@ -79,13 +79,14 @@
 
 /* ── Bottom bar — clamp padding only ── */
 .pp-docs__bottom-bar {
-  padding: 0 clamp(1.25rem, 3vw, 3rem) clamp(1rem, 2.5vh, 1.5rem);
+  padding: 0 clamp(1.05rem, 1.25vw, 1.5rem) clamp(1rem, 2.5vh, 1.5rem);
 }
 
 /* ── Search — clamp min-height and initial box-shadow ── */
 .pp-docs__search {
   min-height: clamp(3.5rem, 8vh, 3.875rem);
   box-shadow: 0 0.1875rem 0.5rem #00BAFF1F;
+  border: 0.03125rem solid #AEBDC380;
 }
 
 /* ── Send ── */

@@ -1,140 +1,104 @@
 # ITU AI Platform - Angular Frontend
 
-一个基于 Angular 的 ITU AI 对话平台，提供现代化的聊天界面和文档处理功能。
+This is a modern, responsive Angular-based frontend client for the ITU AI Platform, featuring chat interfaces, document editing tools, translation workspaces, and document agents.
 
-## 项目特性
+## Core Features
 
-- 🎯 静态首页实现，基于 ITU AI 设计稿
-- ⚡ 使用 Angular 18（最新稳定版）
-- 🎨 Tailwind CSS 集成，采用 shadcn/ui 设计风格
-- 🗂️ 清晰的组件化架构，便于后续扩展
-- 📦 服务和类型定义分离，便于未来接入真实后端
-- 🚀 支持 SSE 流式响应（已预留服务接口）
+- **AI Agent (Chat Interface)**:
+  - **Chat Landing Page**: Provides quick sample query cards, context settings, and chat history access.
+  - **Chat Conversation Page**: Implements a chat interface supporting simulated streaming Server-Sent Events (SSE) responses with smooth automatic scroll-to-bottom and auto-resizing textareas.
+- **Translate Workspace**:
+  - Implements a file translation dropzone supporting drag-and-drop.
+  - Handles a robust 3-state upload state machine (Empty dropzone -> Parallel upload progress bars -> Ready-to-download translated file cards) with interactive state transitions.
+- **Editing Tool**:
+  - Provides a dedicated workspace for document writing and text editing.
+- **PP Documents Agent**:
+  - Specialized conversational assistant for policy and project documents.
+- **Error & Wildcard Routing**:
+  - Includes a dedicated standalone error page displaying an offline/unplug layout, precision-positioned relative to desktop and mobile screens.
 
-## 项目结构
+## Technical Architecture & Tech Stack
 
-```
+- **Framework**: Angular 18 (utilizing Standalone components, Standalone routing, and Reactive Signals).
+- **Styling**: Tailwind CSS + Custom CSS for responsive layouts (using `clamp()`, fine-bordered custom design systems, and alpha hex box shadows).
+- **Design Language**: Integrates elements from Carbon Components and ITU AI design specs, featuring custom typography (Gibson).
+- **Icons & Visuals**: Employs Carbon Icons (`@carbon/icons`) for clean SVG rendering.
+
+## Project Structure
+
+```text
 src/
 ├── app/
 │   ├── components/
-│   │   ├── sidebar/              # 左侧导航栏
-│   │   ├── chat-landing/         # 聊天首页
-│   │   └── ui/                   # 基础 UI 组件
+│   │   ├── app-shell/            # Root layout shell with responsive sidebar & mobile header
+│   │   ├── sidebar/              # Navigation sidebar with brand header & history logs
+│   │   ├── pages/
+│   │   │   ├── chat-landing/     # Chat start portal
+│   │   │   ├── chat-conversation/# Interactive chat stream page
+│   │   │   ├── translate/        # File translation dashboard
+│   │   │   ├── editing-tool/     # Document editing workspace
+│   │   │   ├── pp-documents-agent/# Policy documents assistant
+│   │   │   ├── disclaimer/       # Wrapper page for error views
+│   │   │   └── error-page/       # Standalone error page with unplug design
+│   │   └── ui/                   # Reusable components (e.g. file badges, carbon icon components)
+│   ├── models/                   # Core TypeScript types & data contracts
 │   ├── services/
-│   │   └── chat-mock.service.ts  # 聊天 Mock 服务
-│   ├── types/
-│   │   └── stream.types.ts       # TypeScript 类型定义
-│   ├── app.component.ts          # 主应用组件
-│   └── app.routes.ts             # 路由配置
-├── main.ts                        # 应用入口
-├── index.html                     # HTML 模板
-└── styles.css                     # 全局样式
+│   │   ├── chat-api.service.ts   # Abstract API boundary for chat operations
+│   │   ├── chat-mock.service.ts  # In-memory streaming simulator (SSE)
+│   │   └── notification.service.ts# Global notification manager
+│   ├── app.component.ts          # Main bootstrap component
+│   └── app.routes.ts             # Application routing mapping
+├── main.ts                        # Client application entry point
+├── index.html                     # HTML root template
+└── styles.css                     # Global tailwind styles & styles overrides
 ```
 
-## 安装和运行
+## Getting Started
 
-### 前置要求
-- Node.js >= 18.0.0
-- npm >= 9.0.0
+### Prerequisites
 
-### 安装依赖
+- **Node.js**: `>= 18.0.0`
+- **npm**: `>= 9.0.0`
+
+### Installation
+
+Clone the repository and install dependencies:
+
 ```bash
 npm install
 ```
 
-### 开发模式运行
+### Running Locally
+
+To start the local development server:
+
 ```bash
 npm start
-# 或
+# or
 ng serve
 ```
 
-应用将在 `http://localhost:4200` 启动。
+The application will be accessible at `http://localhost:4200`.
 
-### 生产构建
+### Production Build
+
+To compile the application for production:
+
 ```bash
 npm run build
-# 或
+# or
 ng build
 ```
 
-构建输出将在 `dist/pp26` 目录。
+The build outputs will be generated in the `dist/` directory.
 
-## 使用的技术栈
+## Backend Integration & Configuration
 
-- **框架**: Angular 18
-- **样式**: Tailwind CSS + PostCSS
-- **图标**: lucide-angular
-- **状态管理**: Angular Signals
-- **路由**: Angular Router
-- **表单**: Angular Forms
+This project is built with API injection boundaries to swap local mock data with real backend APIs.
 
-## 页面结构
-
-### 首页布局
-- **左侧 Sidebar**
-  - 品牌 Logo（ITU AI）
-  - 导航菜单（AI Agent、Editing Tool、Resolution & Decisions mapping、Translate）
-  - 底部链接和工具按钮
-
-- **主区域**
-  - 标题：Ask ITU AI what you are looking for?
-  - 搜索框（含加号、输入框、麦克风、发送按钮）
-  - 示例查询 Pills
-
-## 后续扩展计划
-
-1. **聊天功能**
-   - 接入真实后端 API
-   - 实现 SSE 流式响应处理
-   - 消息历史管理
-
-2. **编辑工具**
-   - 文档编辑界面
-   - 实时协作功能
-
-3. **分辨率和决策映射**
-   - 决策树可视化
-   - 历史追踪
-
-4. **翻译功能**
-   - 多语言支持
-   - 动态翻译界面
-
-## 开发指南
-
-### 添加新组件
-
-```typescript
-// 创建 standalone 组件
-@Component({
-  selector: 'app-my-component',
-  standalone: true,
-  imports: [CommonModule],
-  template: `...`,
-  styles: []
-})
-export class MyComponent {}
-```
-
-### 添加新服务
-
-```typescript
-// 创用依赖注入
-@Injectable({
-  providedIn: 'root'
-})
-export class MyService {
-  // 服务代码
-}
-```
-
-### 修改样式
-
-- 全局样式：修改 `src/styles.css`
-- Tailwind 配置：修改 `tailwind.config.js`
-- 组件样式：使用 `styles` 数组或 `styleUrl`
+- **Environment Variables**: Copy `.env.example` to `.env` and fill in required keys. Note that `.env` is ignored by version control to protect credentials.
+- **API Realignment**: For a detailed guide on replacing the mock services with real backend endpoints (including POST stream parsing and configuring the Angular local dev proxy `proxy.conf.json`), please refer to the [INTEGRATION_GUIDE.md](file:///c:/Workspace/PP26/INTEGRATION_GUIDE.md).
 
 ## License
 
-MIT
+This project is licensed under the MIT License.
