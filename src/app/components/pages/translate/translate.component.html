@@ -141,7 +141,7 @@
   </section>
 
   <!-- ══ Right sidebar ════════════════════════════════════════════════════════ -->
-  <aside class="right-side flex flex-col h-full min-w-0 bg-[rgba(217,237,245,0.4)] border-l border-itu-light" aria-label="Translate side panel">
+  <aside class="right-side flex flex-col h-full min-w-0 bg-[rgba(217,237,245,0.4)] border-l border-itu-light" [class.right-side--open]="sidebarService.isOpen()" (click)="$event.stopPropagation()" aria-label="Translate side panel">
     <div class="right-side__tabs flex border-b border-[#cbe1ea]" role="tablist" aria-label="Translate panel tabs">
       <button
         type="button"

@@ -10,23 +10,36 @@
     height: 100dvh;
   }
 
-  /* Show mobile header on small screens */
+  /* Show mobile header on small screens with exact 70px height */
   .app-shell__mobile-header {
     display: flex;
+    height: 4.375rem; /* 70px */
   }
+}
+
+/* ITU AI Mobile logo styling - Gibson 24px */
+.app-shell__mobile-ITU {
+  font-family: 'Gibson', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.8rem; /* 24px */
+  font-weight: 800;
+  color: #004d6b;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 /* Gradient text — cannot be expressed with Tailwind */
 .app-shell__mobile-AI {
-  font-size: 1.125rem;
+  font-family: 'Gibson', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.8rem; /* 24px */
   font-weight: 800;
   background: linear-gradient(90deg, #004d6b 0%, #009cd5 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   color: transparent;
-  letter-spacing: -0.025em;
-  margin-left: -8px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-left: 0.25rem; /* Ensure clear spacing to prevent overlapping */
 }
 
 @media (prefers-reduced-motion: reduce) {

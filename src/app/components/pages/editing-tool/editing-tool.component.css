@@ -334,27 +334,25 @@
  * Mobile responsive (≤768px)
  * ============================================================ */
 @media (max-width: 768px) {
-  /* Collapse to single column; right panel stacks below */
-  :host {
-    height: auto;
-    min-height: calc(100dvh - 3.25rem); /* subtract mobile header */
-    overflow-y: auto;
-  }
-
   .editing-tool-layout {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    height: auto;
+    height: 100%;
   }
 
   .editing-tool {
     padding: clamp(0.75rem, 3vw, 1.25rem) clamp(0.75rem, 4vw, 1.25rem);
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
   }
 
-  /* Workspace: less top margin on mobile */
+  /* Workspace: centered on mobile (no top margin needed) */
   .editing-tool__workspace {
     width: 100%;
-    margin-top: clamp(2rem, 6vh, 3.5rem);
+    margin-top: 0;
   }
 
   /* Title: smaller on mobile */
@@ -368,12 +366,28 @@
     min-height: clamp(4.5rem, 14vw, 6rem);
   }
 
-  /* Right-side panel: appears below main content, loses border-left */
+  /* Right-side panel: slides in from right on mobile */
   .right-side {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 200;
+    width: min(80vw, 18rem);
+    height: 100dvh;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    will-change: transform;
     border-left: 0;
-    border-top: 0.0625rem solid #d9edf5;
+    border-radius: 1.125rem 0 0 1.125rem;
+    backdrop-filter: blur(1rem);
+    -webkit-backdrop-filter: blur(1rem);
+    background: rgba(217, 237, 245, 0.92);
+    box-shadow: -0.5rem 0 2rem hsl(var(--shadow-color) / 0.18);
+    overflow-y: auto;
     padding: clamp(1rem, 3vw, 1.5rem) clamp(0.75rem, 4vw, 1.25rem);
-    height: auto;
-    min-height: 0;
+  }
+
+  .right-side.right-side--open {
+    transform: translateX(0);
   }
 }

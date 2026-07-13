@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, signal, ViewChild } from '@angular/core';
+import { Component, ElementRef, inject, signal, ViewChild, OnInit, OnDestroy } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
@@ -6,6 +6,7 @@ import { IconModule, IconService } from 'carbon-components-angular';
 import ArrowsHorizontal16 from '@carbon/icons/es/arrows--horizontal/16';
 import CloudUpload32 from '@carbon/icons/es/cloud--upload/32';
 import Close16 from '@carbon/icons/es/close/16';
+import { RightSidebarService } from '../../../services/right-sidebar.service';
 
 type TranslateTab = 'settings' | 'history';
 
@@ -24,14 +25,24 @@ interface FileEntry {
   styleUrl: './translate.component.css',
   imports: [CarbonIconComponent, IconModule, DecimalPipe],
 })
-export class TranslateComponent {
+export class TranslateComponent implements OnInit, OnDestroy {
   @ViewChild('fileInput') private fileInputRef!: ElementRef<HTMLInputElement>;
 
   private readonly landingContent = inject(LandingContentService);
   private readonly iconService = inject(IconService);
+  readonly sidebarService = inject(RightSidebarService);
 
   constructor() {
     this.iconService.registerAll([ArrowsHorizontal16, CloudUpload32, Close16]);
+  }
+
+  ngOnInit(): void {
+    this.sidebarService.setHasSidebar(true);
+  }
+
+  ngOnDestroy(): void {
+    this.sidebarService.setHasSidebar(false);
+    this.sidebarService.setOpen(false);
   }
 
   protected readonly content = this.landingContent.getTranslateContent();

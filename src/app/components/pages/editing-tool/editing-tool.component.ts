@@ -1,10 +1,11 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, inject, signal, computed, OnInit, OnDestroy } from '@angular/core';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
 import { FileBadgeComponent } from '../../ui/file-badge/file-badge.component';
 import { AutoResizeDirective } from '../../../directives/auto-resize.directive';
 import { NotificationService } from '../../../services/notification.service';
+import { RightSidebarService } from '../../../services/right-sidebar.service';
 
 type EditingToolTab = 'settings' | 'history';
 
@@ -15,9 +16,10 @@ type EditingToolTab = 'settings' | 'history';
   styleUrl: './editing-tool.component.css',
   imports: [CarbonIconComponent, FileDropzoneComponent, FileBadgeComponent, AutoResizeDirective],
 })
-export class EditingToolComponent {
+export class EditingToolComponent implements OnInit, OnDestroy {
   private readonly landingContent = inject(LandingContentService);
   private readonly notificationService = inject(NotificationService);
+  readonly sidebarService = inject(RightSidebarService);
 
   content = this.landingContent.getEditingToolContent();
   activeTab: EditingToolTab = 'settings';
@@ -28,6 +30,15 @@ export class EditingToolComponent {
   protected readonly inputText = signal<string>('');
   protected readonly inputCount = computed(() => this.inputText().length);
   protected readonly droppedFiles = signal<File[]>([]);
+
+  ngOnInit(): void {
+    this.sidebarService.setHasSidebar(true);
+  }
+
+  ngOnDestroy(): void {
+    this.sidebarService.setHasSidebar(false);
+    this.sidebarService.setOpen(false);
+  }
 
   onInput(event: Event): void {
     const target = event.target as HTMLTextAreaElement;

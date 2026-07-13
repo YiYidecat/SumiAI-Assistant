@@ -4,21 +4,37 @@
 
     <!-- Mobile top bar: only visible on small screens -->
     <header
-      class="hidden app-shell__mobile-header items-center gap-3 h-13 px-4 bg-[rgba(217,237,245,0.9)] backdrop-blur-sm border-b border-[rgba(174,189,195,0.4)] shrink-0 z-10"
+      class="hidden app-shell__mobile-header items-center justify-between px-4 bg-[rgba(217,237,245,0.9)] backdrop-blur-sm border-b border-[rgba(174,189,195,0.4)] shrink-0 z-10 relative"
       aria-label="Mobile navigation"
     >
       <button
         type="button"
-        class="flex flex-col justify-center gap-[5px] w-9 h-9 p-1.5 bg-transparent border-0 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-[rgba(174,189,195,0.3)] focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
+        class="w-[2.75rem] h-[2.75rem] bg-transparent border-0 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-[rgba(174,189,195,0.3)] flex items-center justify-center focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
         aria-label="Open navigation menu"
         (click)="openSidebar()"
       >
-        <span class="block h-0.5 bg-itu-dark rounded-pill transition-transform duration-200"></span>
-        <span class="block h-0.5 bg-itu-dark rounded-pill transition-transform duration-200"></span>
-        <span class="block h-0.5 bg-itu-dark rounded-pill transition-transform duration-200"></span>
+        <img src="assets/menu.svg" alt="Menu" class="w-[1.8rem] h-[1.8rem] object-contain">
       </button>
-      <span class="text-lg font-extrabold text-itu-navy tracking-tight">ITU</span>
-      <span class="app-shell__mobile-AI">AI</span>
+
+      <!-- Center Logo -->
+      <div class="flex items-center justify-center absolute left-1/2 -translate-x-1/2 pointer-events-none select-none">
+        <span class="app-shell__mobile-ITU">ITU</span>
+        <span class="app-shell__mobile-AI">AI</span>
+      </div>
+
+      <!-- Right Toggle Panel Button -->
+      <div class="w-[2.75rem] h-[2.75rem] flex items-center justify-center">
+        @if (rightSidebarService.hasSidebar()) {
+          <button
+            type="button"
+            class="w-[2.75rem] h-[2.75rem] bg-transparent border-0 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-[rgba(174,189,195,0.3)] flex items-center justify-center focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
+            aria-label="Toggle settings panel"
+            (click)="toggleRightSidebar()"
+          >
+            <img src="assets/open-panel--right.svg" alt="Toggle Panel" class="w-[1.8rem] h-[1.8rem] object-contain">
+          </button>
+        }
+      </div>
     </header>
 
     <main class="relative min-w-0 min-h-0 flex-1 flex flex-col overflow-hidden" (click)="closeSidebarOnMainClick()">
