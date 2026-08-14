@@ -10,7 +10,8 @@ import {
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { ChatMockService } from '../../../services/chat-mock.service';
+import { ChatRealApiService } from '../../../services/chat-real-api.service';
+import { AuthService } from '../../../services/auth.service';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { NotificationService } from '../../../services/notification.service';
 import { ChatMessage, ChatSession, ExampleQuery } from '../../../models';
@@ -20,6 +21,7 @@ import { FileBadgeComponent } from '../../ui/file-badge/file-badge.component';
 import { AutoResizeDirective } from '../../../directives/auto-resize.directive';
 import { MarkdownPipe } from '../../../pipes/markdown.pipe';
 import { IconModule, IconService } from 'carbon-components-angular';
+import { ConversationHistoryPanelComponent } from '../../ui/conversation-history-panel/conversation-history-panel.component';
 import Add16 from '@carbon/icons/es/add/16';
 import Microphone16 from '@carbon/icons/es/microphone/16';
 import ChevronSortDown16 from '@carbon/icons/es/chevron--sort--down/16';
@@ -46,6 +48,7 @@ interface DisplayMessage {
     AutoResizeDirective,
     IconModule,
     MarkdownPipe,
+    ConversationHistoryPanelComponent,
   ],
   templateUrl: './chat-conversation.component.html',
   styleUrl: './chat-conversation.component.css',
@@ -53,7 +56,8 @@ interface DisplayMessage {
 export class ChatConversationComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly chatMock = inject(ChatMockService);
+  private readonly chatApi = inject(ChatRealApiService);
+  private readonly auth = inject(AuthService);
   private readonly landingContent = inject(LandingContentService);
   private readonly notificationService = inject(NotificationService);
   private readonly iconService = inject(IconService);
@@ -72,26 +76,46 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   droppedFiles = signal<File[]>([]);
 
   private streamSub?: Subscription;
+  private routeSub?: Subscription;
 
   constructor() {
     this.iconService.registerAll([Add16, Microphone16, ChevronSortDown16, Copy16, ThumbsDown16, ThumbsUp16]);
   }
 
   ngOnInit(): void {
-    const sessionId = this.route.snapshot.paramMap.get('sessionId') ?? '';
-    this.session = this.chatMock.getSession(sessionId) ?? null;
+    this.routeSub = this.route.paramMap.subscribe(params => {
+      const sessionId = params.get('sessionId') ?? '';
+      if (!sessionId) return;
 
-    // Guard: redirect to landing if session doesn't exist
-    if (!this.session) {
-      void this.router.navigate(['/ai-agent']);
-      return;
-    }
+      // Cancel any active streaming subscription when switching sessions
+      this.streamSub?.unsubscribe();
+      this.isStreaming.set(false);
+
+      // Try local cache first (fast path after just creating a session)
+      const cached = this.chatApi.getSession(sessionId);
+      if (cached) {
+        this._initFromSession(cached);
+      } else {
+        // Fetch from backend (e.g. user navigated directly or refreshed page)
+        this.chatApi.getSessionFromBackend(sessionId).then(session => {
+          if (!session) {
+            void this.router.navigate(['/ai-agent']);
+            return;
+          }
+          this._initFromSession(session);
+        });
+      }
+    });
+  }
+
+  private _initFromSession(session: ChatSession): void {
+    this.session = session;
 
     // Load example queries for the right panel
     this.exampleQueries = this.landingContent.getChatLandingContent().exampleQueries;
 
     // Restore existing messages from session (e.g. after navigating back)
-    const existing: DisplayMessage[] = this.session.messages.map(m => ({
+    const existing: DisplayMessage[] = session.messages.map(m => ({
       id: m.id,
       type: m.type,
       content: m.content,
@@ -99,20 +123,16 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
     }));
     this.messages.set(existing);
 
-    // If this is a brand-new session, the first question arrives via router state
-    const nav = this.router.getCurrentNavigation();
-    const firstQuestion: string =
-      (nav?.extras?.state?.['firstQuestion'] as string | undefined) ??
-      (history.state?.['firstQuestion'] as string | undefined) ??
-      '';
-
-    if (firstQuestion && this.session.messages.length === 0) {
+    // First question arrives via queryParams (set by pp-documents-agent onSend)
+    const firstQuestion = this.route.snapshot.queryParamMap.get('initialMessage') ?? '';
+    if (firstQuestion && session.messages.length === 0) {
       this.sendMessage(firstQuestion);
     }
   }
 
   ngOnDestroy(): void {
     this.streamSub?.unsubscribe();
+    this.routeSub?.unsubscribe();
   }
 
   onSend(): void {
@@ -140,6 +160,29 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   onFileDrop(files: File[]) {
     if (files.length > 0) {
       this.droppedFiles.update(current => [...current, ...files]);
+      this.uploadSelectedFiles(files);
+    }
+  }
+
+  onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      const files = Array.from(input.files);
+      this.droppedFiles.update(current => [...current, ...files]);
+      this.uploadSelectedFiles(files);
+      input.value = ''; // Reset file input selection
+    }
+  }
+
+  private async uploadSelectedFiles(files: File[]) {
+    if (!this.session?.id) return;
+    for (const file of files) {
+      try {
+        await this.chatApi.uploadFile(this.session.id, file);
+        this.notificationService.show('success', `File "${file.name}" uploaded successfully`);
+      } catch (err: any) {
+        this.notificationService.show('error', `Failed to upload "${file.name}": ${err.message || 'Unknown error'}`);
+      }
     }
   }
 
@@ -212,7 +255,7 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
     this.isStreaming.set(true);
     this.scrollToBottom();
 
-    this.streamSub = this.chatMock.sendMessage(this.session.id, content).subscribe({
+    this.streamSub = this.chatApi.sendMessage(this.session.id, content).subscribe({
       next: (response) => {
         if (!response.done) {
           // Append chunk to the streaming assistant message
@@ -224,6 +267,21 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
             )
           );
           this.scrollToBottom();
+        } else if (response.error) {
+          // Check for 401 — token expired, force logout
+          if (response.error.includes('401') || response.error.includes('Unauthorized')) {
+            this.notificationService.show('error', 'Session expired. Please sign in again.');
+            this.auth.logout();
+            return;
+          }
+          this.messages.update(msgs =>
+            msgs.map(m =>
+              m.id === assistantId
+                ? { ...m, content: 'Sorry, something went wrong. Please try again.', streaming: false }
+                : m
+            )
+          );
+          this.isStreaming.set(false);
         } else {
           // Streaming complete — clear the streaming flag
           this.messages.update(msgs =>
@@ -236,6 +294,12 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
         }
       },
       error: (err: any) => {
+        // 401 from HttpClient (createSession etc.) — token expired
+        if (err?.status === 401) {
+          this.notificationService.show('error', 'Session expired. Please sign in again.');
+          this.auth.logout();
+          return;
+        }
         this.notificationService.show('error', 'Failed to send message: ' + (err.message || 'Unknown error'));
         this.messages.update(msgs =>
           msgs.map(m =>

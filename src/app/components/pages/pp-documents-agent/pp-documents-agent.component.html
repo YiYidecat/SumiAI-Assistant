@@ -75,7 +75,8 @@
     }
 
     <div class="flex w-full items-end gap-2">
-      <button type="button" class="pp-docs__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#91aab2] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc]" aria-label="Add content">
+      <input #fileInput type="file" accept=".pdf,.txt" class="hidden" (change)="onFileSelected($event)" multiple />
+      <button type="button" class="pp-docs__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#91aab2] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc]" aria-label="Add content" (click)="fileInput.click()">
         <svg ibmIcon="add" size="16" style="display: block; width: 18px; height: 18px; color: #000000;"></svg>
       </button>
 
@@ -103,5 +104,11 @@
     </div>
   </form>
 </div>
+
+    <!-- ── Right panel: conversation history ── -->
+    <app-conversation-history-panel
+      class="history-col"
+      aria-label="Conversation history"
+    />
   </div>
 </app-file-dropzone>

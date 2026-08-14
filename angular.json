@@ -57,7 +57,8 @@
               "buildTarget": "pp26:build:production"
             },
             "development": {
-              "buildTarget": "pp26:build:development"
+              "buildTarget": "pp26:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

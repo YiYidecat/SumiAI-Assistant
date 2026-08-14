@@ -1,0 +1,211 @@
+"""会话与消息端点 — 包含 SSE 流式响应"""
+
+import json
+import logging
+import uuid
+
+from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.responses import StreamingResponse
+from sqlalchemy.ext.asyncio import AsyncSession
+from langchain_core.messages import HumanMessage
+
+from app.dependencies import get_db, get_current_user
+from app.db import crud
+from app.db.models import User
+from app.schemas.chat import (
+    CreateSessionRequest,
+    SendMessageRequest,
+    SessionResponse,
+    MessageResponse,
+    StreamChunk,
+)
+from app.schemas.common import SuccessResponse
+from app.agent.graph import get_agent_graph
+
+router = APIRouter(prefix="/pp-docs", tags=["PP Documents Agent"])
+
+
+def _session_to_response(session) -> SessionResponse:
+    """将 ORM 会话模型转换为 API 响应模型"""
+    return SessionResponse(
+        id=str(session.id),
+        title=session.title,
+        messages=[
+            MessageResponse(
+                id=str(msg.id),
+                content=msg.content,
+                type=msg.type,
+                timestamp=msg.created_at,
+            )
+            for msg in session.messages
+        ],
+        createdAt=session.created_at,
+        updatedAt=session.updated_at,
+    )
+
+
+@router.post("/sessions", response_model=SessionResponse, status_code=status.HTTP_201_CREATED)
+async def create_session(
+    request: CreateSessionRequest,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """
+    创建新的聊天会话
+    
+    使用用户的第一个问题的前60个字符作为会话标题
+    """
+    title = request.first_question[:60]
+    session = await crud.create_session(db, current_user.id, title)
+    return _session_to_response(session)
+
+
+@router.get("/sessions", response_model=list[SessionResponse])
+async def get_all_sessions(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """获取当前用户的所有会话（按更新时间倒序）"""
+    sessions = await crud.get_all_sessions(db, current_user.id)
+    return [_session_to_response(s) for s in sessions]
+
+
+@router.get("/sessions/{session_id}", response_model=SessionResponse)
+async def get_session(
+    session_id: str,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """获取指定会话的详细信息（包含消息历史）"""
+    session = await crud.get_session(db, session_id, current_user.id)
+    if not session:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="会话不存在",
+        )
+    return _session_to_response(session)
+
+
+@router.delete("/sessions/{session_id}", response_model=SuccessResponse)
+async def delete_session(
+    session_id: str,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """删除指定会话及其所有消息"""
+    deleted = await crud.delete_session(db, session_id, current_user.id)
+    if not deleted:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="会话不存在",
+        )
+    return SuccessResponse(message="会话已删除")
+
+
+@router.post("/sessions/{session_id}/messages/stream")
+async def send_message_stream(
+    session_id: str,
+    request: SendMessageRequest,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """
+    发送消息并以 SSE 流式方式返回 Agent 回答
+    
+    - 保存用户消息到数据库
+    - 调用 LangGraph Agent 处理
+    - 使用 astream_events 逐 token 推送
+    - 最终保存完整的 assistant 回答到数据库
+    """
+    # 验证会话存在且属于当前用户
+    session = await crud.get_session(db, session_id, current_user.id)
+    if not session:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="会话不存在",
+        )
+
+    # 保存用户消息
+    await crud.create_message(db, session.id, request.content, "user")
+    await crud.update_session_timestamp(db, session.id)
+
+    # 生成消息 ID
+    msg_id = str(uuid.uuid4())
+
+    # 从 Redis 读取本 session 的已上传文件列表
+    redis_key = f"session:{session_id}:files"
+    files_context = []
+    try:
+        from redis.asyncio import Redis
+        r = Redis.from_url(get_settings().redis_url, decode_responses=True)
+        raw_files = await r.get(redis_key)
+        if raw_files:
+            files_context = json.loads(raw_files)
+        await r.close()
+    except Exception:
+        pass
+
+    async def event_generator():
+        """SSE 事件生成器 — 流式输出 Agent 回答"""
+        graph = get_agent_graph()
+        full_response = ""
+
+        try:
+            # 准备 Agent 输入
+            agent_input = {
+                "messages": [HumanMessage(content=request.content)],
+                "category": request.category,
+                "retrieved_docs": [],
+                "uploaded_files": files_context,
+            }
+
+            # 使用 astream_events 获取流式输出
+            async for event in graph.astream_events(
+                agent_input,
+                version="v2",
+            ):
+                # 只处理 LLM 生成节点的 token 流
+                if (
+                    event["event"] == "on_chat_model_stream"
+                    and event["metadata"].get("langgraph_node") in ("generate_rag", "generate_direct")
+                ):
+                    chunk_content = event["data"]["chunk"].content
+                    if chunk_content:
+                        full_response += chunk_content
+                        chunk = StreamChunk(
+                            id=msg_id,
+                            content=chunk_content,
+                            done=False,
+                        )
+                        yield f"data: {chunk.model_dump_json()}\n\n"
+
+            # 发送结束标记
+            end_chunk = StreamChunk(id=msg_id, content="", done=True)
+            yield f"data: {end_chunk.model_dump_json()}\n\n"
+
+            # 保存完整的 assistant 回复到数据库
+            if full_response:
+                await crud.create_message(db, session.id, full_response, "assistant")
+
+        except Exception as e:
+            # Log the full traceback to the uvicorn console for debugging
+            logging.getLogger(__name__).exception(
+                "[chat stream] agent error for session %s", session_id
+            )
+            error_chunk = StreamChunk(
+                id=msg_id,
+                content="",
+                done=True,
+                error=str(e),
+            )
+            yield f"data: {error_chunk.model_dump_json()}\n\n"
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )

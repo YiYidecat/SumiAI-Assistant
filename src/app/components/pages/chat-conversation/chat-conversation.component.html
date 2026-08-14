@@ -113,7 +113,8 @@
           }
 
           <div class="flex w-full items-end gap-2">
-            <button type="button" class="conversation__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#91aab2] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Add content" [disabled]="isStreaming()">
+            <input #fileInput type="file" accept=".pdf,.txt" class="hidden" (change)="onFileSelected($event)" multiple />
+            <button type="button" class="conversation__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#91aab2] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Add content" [disabled]="isStreaming()" (click)="fileInput.click()">
               <svg ibmIcon="add" size="16" style="display:block;width:18px;height:18px;color:#000000;"></svg>
             </button>
 
@@ -152,24 +153,12 @@
 
     </div><!-- /.conversation__main-col -->
 
-    <!-- ── Right-side Examples panel ── -->
-    <!-- <aside class="conversation__examples-panel col-start-2 flex flex-col overflow-y-auto" aria-label="Example queries">
-      <p class="conversation__examples-panel-title m-0 text-itu-caption font-semibold">Example queries</p>
-      <div class="conversation__examples-panel-list flex flex-col items-start gap-2.5">
-        @for (query of exampleQueries; track query.id) {
-        <button
-          type="button"
-          class="example-pill-panel inline-flex items-center gap-2 py-2 px-[0.875rem] text-itu-mid font-gibson font-medium bg-[rgba(255,255,255,0.25)] border border-dashed border-itu-mid rounded-[1.25rem] cursor-pointer text-left transition-all duration-200 tracking-[-0.03rem] hover:bg-[rgba(255,255,255,0.9)] hover:border-[hsl(var(--primary)/0.5)] hover:shadow-sm disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
-          [disabled]="isStreaming()"
-          (click)="selectExample(query)"
-        >
-          <span>{{ query.text }}</span>
-          <svg ibmIcon="chevron--sort--down" size="16"
-            style="display:block;width:16px;height:16px;transform:rotate(-90deg);"></svg>
-        </button>
-        }
-      </div>
-    </aside> -->
+    <!-- ── Right-side History panel ── -->
+    <app-conversation-history-panel
+      class="col-start-2 flex flex-col min-h-0 overflow-hidden"
+      [currentSessionId]="session?.id"
+      aria-label="Conversation history"
+    />
 
   </div><!-- /.conversation__body -->
 

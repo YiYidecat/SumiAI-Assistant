@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AppNavigationService } from '../../services/app-navigation.service';
 import { NotificationService } from '../../services/notification.service';
+import { AuthService } from '../../services/auth.service';
 import { IconModule, IconService } from 'carbon-components-angular';
 import ChatBot16 from '@carbon/icons/es/chat-bot/16';
 import RequestQuote16 from '@carbon/icons/es/request-quote/16';
@@ -11,6 +12,7 @@ import IbmWatsonLanguageTranslator16 from '@carbon/icons/es/ibm-watson--language
 import Launch16 from '@carbon/icons/es/launch/16';
 import Contrast16 from '@carbon/icons/es/contrast/16';
 import TextSmallCaps16 from '@carbon/icons/es/text--small-caps/16';
+import Logout16 from '@carbon/icons/es/logout/16';
 
 interface FeedbackTag {
   id: string;
@@ -40,6 +42,19 @@ export class SidebarComponent {
   private readonly navigation = inject(AppNavigationService);
   private readonly iconService = inject(IconService);
   private readonly notificationService = inject(NotificationService);
+  readonly auth = inject(AuthService);
+
+  /** Display name: prefer userInfo.username, fallback to decoding token sub */
+  readonly displayName = computed(() => {
+    const info = this.auth.userInfo();
+    if (info?.username) return info.username;
+    // Fallback: read username stored in localStorage during login
+    const raw = localStorage.getItem('itu_user_info');
+    try { return raw ? JSON.parse(raw)?.username ?? 'User' : 'User'; } catch { return 'User'; }
+  });
+
+  /** First letter of display name, uppercased, for the avatar circle */
+  readonly avatarInitial = computed(() => this.displayName().charAt(0).toUpperCase());
 
   /** Whether the mobile drawer is open */
   readonly isMobileOpen = signal(false);
@@ -75,6 +90,7 @@ export class SidebarComponent {
       Launch16,
       Contrast16,
       TextSmallCaps16,
+      Logout16,
     ]);
   }
 

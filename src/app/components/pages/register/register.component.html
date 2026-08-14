@@ -1,0 +1,52 @@
+<div class="auth-page">
+  <div class="auth-card">
+
+    <!-- Branding -->
+    <div class="auth-header">
+      <div class="auth-logo">
+        <span class="auth-logo__itu">ITU </span><span class="auth-logo__ai">AI</span>
+      </div>
+      <h1 class="auth-title">Create your account</h1>
+      <p class="auth-subtitle">Join the ITU AI Platform to get started</p>
+    </div>
+
+    <!-- Form -->
+    <form class="auth-form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="auth-field">
+        <label class="auth-label" for="register-username">Username</label>
+        <input id="register-username" class="auth-input" type="text" name="username" placeholder="Choose a username"
+          autocomplete="username" [ngModel]="username()" (ngModelChange)="username.set($event)" />
+      </div>
+
+      <div class="auth-field">
+        <label class="auth-label" for="register-email">Email address</label>
+        <input id="register-email" class="auth-input" type="email" name="email" placeholder="your@email.com" autocomplete="email"
+          [ngModel]="email()" (ngModelChange)="email.set($event)" />
+      </div>
+
+      <div class="auth-field">
+        <label class="auth-label" for="register-password">Password</label>
+        <input id="register-password" class="auth-input" type="password" name="password" placeholder="Min. 6 characters"
+          autocomplete="new-password" [ngModel]="password()" (ngModelChange)="password.set($event)" />
+      </div>
+
+      @if (errorMsg()) {
+      <p class="auth-error" role="alert">{{ errorMsg() }}</p>
+      }
+      @if (successMsg()) {
+      <p class="auth-success" role="status">{{ successMsg() }}</p>
+      }
+
+      <button id="register-submit-btn" class="auth-btn" type="submit">
+        Create Account
+      </button>
+    </form>
+
+    <!-- Footer -->
+    <p class="auth-footer">
+      Already have an account?
+      <a routerLink="/login" class="auth-link">Sign in</a>
+    </p>
+
+  </div>
+</div>

@@ -77,6 +77,24 @@
     </nav>
   }
 
+  <!-- ── User Card (shown when logged in) ─────────────────────────────── -->
+  @if (auth.isLoggedIn()) {
+    <div class="sidebar__user-card">
+      <div class="sidebar__user-avatar" aria-hidden="true">{{ avatarInitial() }}</div>
+      <span class="sidebar__user-name" [title]="displayName()">{{ displayName() }}</span>
+      <button
+        id="sidebar-logout-btn"
+        type="button"
+        class="sidebar__logout-btn"
+        aria-label="Sign out"
+        title="Sign out"
+        (click)="auth.logout()"
+      >
+        <svg ibmIcon="logout" size="16" style="display:block;width:16px;height:16px;"></svg>
+      </button>
+    </div>
+  }
+
   <footer class="sidebar__footer flex items-end justify-between gap-3">
     <div class="sidebar__footer-links flex items-center">
       <a
