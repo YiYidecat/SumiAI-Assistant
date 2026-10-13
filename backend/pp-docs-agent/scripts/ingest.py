@@ -21,7 +21,6 @@ import pdfplumber
 import requests
 from bs4 import BeautifulSoup
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_openai import OpenAIEmbeddings
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct
 
@@ -31,6 +30,7 @@ project_root = script_dir.parent
 sys.path.insert(0, str(project_root))
 
 from app.config import get_settings
+from app.rag.embeddings import get_embeddings
 
 settings = get_settings()
 
@@ -38,7 +38,6 @@ settings = get_settings()
 DATA_DIR = project_root / "data" / "raw"
 CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 200
-EMBEDDING_DIMENSION = 1536  # text-embedding-3-small
 BATCH_SIZE = 50  # Qdrant 批量写入大小
 
 # ITU PP-22 公开网页 URLs（替代 Contributions PDF）
@@ -285,10 +284,7 @@ def generate_embeddings(chunks: list[dict]) -> list[list[float]]:
     print("[EMB] 生成 Embedding 向量")
     print("=" * 60)
     
-    embeddings_model = OpenAIEmbeddings(
-        model=settings.openai_embedding_model,
-        openai_api_key=settings.openai_api_key,
-    )
+    embeddings_model = get_embeddings()
     
     texts = [chunk["text"] for chunk in chunks]
     
@@ -312,18 +308,21 @@ def upload_to_qdrant(chunks: list[dict], embeddings: list[list[float]]) -> None:
     
     client = QdrantClient(host=settings.qdrant_host, port=settings.qdrant_port)
     collection_name = settings.qdrant_collection
-    
+
+    # 向量维度从实际 embedding 结果推断（与模型绑定，禁止硬编码）
+    embedding_dimension = len(embeddings[0])
+
     # 检查并创建/重建 Collection
     collections = [c.name for c in client.get_collections().collections]
     if collection_name in collections:
         print(f"  [DEL] 删除已有的 Collection: {collection_name}")
         client.delete_collection(collection_name)
-    
-    print(f"  [BOX] 创建 Collection: {collection_name}")
+
+    print(f"  [BOX] 创建 Collection: {collection_name}（维度: {embedding_dimension}）")
     client.create_collection(
         collection_name=collection_name,
         vectors_config=VectorParams(
-            size=EMBEDDING_DIMENSION,
+            size=embedding_dimension,
             distance=Distance.COSINE,
         ),
     )
@@ -367,7 +366,7 @@ def main():
     print("[START] ITU PP Documents Agent — 数据清洗与入库")
     print(f"   数据目录: {DATA_DIR}")
     print(f"   Qdrant:   {settings.qdrant_host}:{settings.qdrant_port}")
-    print(f"   Embedding: {settings.openai_embedding_model}")
+    print(f"   Embedding: {settings.embedding_model}（本地）")
     
     # 1. 提取各类文档
     all_documents = []

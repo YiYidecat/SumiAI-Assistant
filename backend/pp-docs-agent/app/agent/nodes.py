@@ -14,15 +14,26 @@ from app.rag.prompts import (
 
 settings = get_settings()
 
+# 模块级缓存单例：ChatOpenAI 无状态，graph 内只读复用
+_llm: ChatOpenAI | None = None
+
 
 def get_llm() -> ChatOpenAI:
-    """获取 LLM 实例"""
-    return ChatOpenAI(
-        model=settings.openai_chat_model,
-        openai_api_key=settings.openai_api_key,
-        temperature=0.3,
-        streaming=True,
-    )
+    """获取 LLM 实例单例（Kimi，OpenAI 兼容接口）"""
+    global _llm
+    if _llm is None:
+        if not settings.kimi_api_key:
+            raise RuntimeError(
+                "KIMI_API_KEY 未配置，请在 .env 中设置后重启服务"
+            )
+        _llm = ChatOpenAI(
+            model=settings.kimi_chat_model,
+            api_key=settings.kimi_api_key,
+            base_url=settings.kimi_base_url,
+            temperature=0.3,
+            streaming=True,
+        )
+    return _llm
 
 
 import re
@@ -108,13 +119,11 @@ async def generate_rag_node(state: AgentState) -> dict:
     
     # 构建带上下文的 System Prompt
     system_prompt = RAG_SYSTEM_PROMPT.replace("{context}", context)
-    
-    # 获取用户消息
-    last_message = state["messages"][-1]
-    
+
+    # 传入完整多轮历史（末条为当前用户消息），保证多轮记忆
     response = await llm.ainvoke([
         SystemMessage(content=system_prompt),
-        HumanMessage(content=last_message.content),
+        *state["messages"],
     ])
     
     return {"messages": [response]}
@@ -125,7 +134,6 @@ async def generate_direct_node(state: AgentState) -> dict:
     直接生成节点：包含会话上传文件（如有），回答用户的通用问题
     """
     llm = get_llm()
-    last_message = state["messages"][-1]
     uploaded_files = state.get("uploaded_files", [])
     
     system_content = DIRECT_SYSTEM_PROMPT
@@ -137,7 +145,7 @@ async def generate_direct_node(state: AgentState) -> dict:
 
     response = await llm.ainvoke([
         SystemMessage(content=system_content),
-        HumanMessage(content=last_message.content),
+        *state["messages"],
     ])
     
     return {"messages": [response]}

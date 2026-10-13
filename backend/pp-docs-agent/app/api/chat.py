@@ -6,11 +6,12 @@ import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.responses import StreamingResponse
+from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
 
 from app.config import get_settings
-from app.dependencies import get_db, get_current_user
+from app.dependencies import get_db, get_current_user, get_redis
 from app.db import crud
 from app.db.models import User
 from app.schemas.chat import (
@@ -25,6 +26,51 @@ from app.schemas.common import SuccessResponse
 from app.agent.graph import get_agent_graph
 
 router = APIRouter(prefix="/pp-docs", tags=["PP Documents Agent"])
+
+logger = logging.getLogger(__name__)
+settings = get_settings()
+
+
+async def load_files_context(redis: Redis, session_id: str) -> list:
+    """从 Redis 读取本会话已上传文件列表；失败时降级为空并记录 warning"""
+    try:
+        raw_files = await redis.get(f"session:{session_id}:files")
+        return json.loads(raw_files) if raw_files else []
+    except Exception:
+        logger.warning("redis read failed", exc_info=True)
+        return []
+
+
+def build_message_history(
+    history: list,
+    current_content: str,
+    max_turns: int,
+    max_chars: int,
+) -> list[BaseMessage]:
+    """将数据库历史消息组装为 LangChain 消息序列（含当前消息）
+
+    截断策略（防爆 context）：
+    - 保留最近 max_turns 轮（2 * max_turns 条）+ 会话首条用户消息
+    - 单条消息按字符截断到 max_chars
+    """
+    def truncate(content: str) -> str:
+        return content[:max_chars] if len(content) > max_chars else content
+
+    window = list(history[-2 * max_turns:]) if max_turns > 0 else []
+
+    # 首条用户消息若不在窗口内则保留在开头（维持会话主题）
+    first_user = next((m for m in history if m.type == "user"), None)
+    selected = []
+    if first_user is not None and not any(m is first_user for m in window):
+        selected.append(first_user)
+    selected.extend(window)
+
+    messages: list[BaseMessage] = []
+    for m in selected:
+        cls = HumanMessage if m.type == "user" else AIMessage
+        messages.append(cls(content=truncate(m.content)))
+    messages.append(HumanMessage(content=truncate(current_content)))
+    return messages
 
 
 def _session_to_response(session) -> SessionResponse:
@@ -110,6 +156,7 @@ async def send_message_stream(
     request: SendMessageRequest,
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    redis: Redis = Depends(get_redis),
 ):
     """
     发送消息并以 SSE 流式方式返回 Agent 回答
@@ -127,25 +174,25 @@ async def send_message_stream(
             detail="会话不存在",
         )
 
-    # 保存用户消息
-    await crud.create_message(db, session.id, request.content, "user")
+    # 保存用户消息（先写库，再组装历史，避免遗漏与重复）
+    saved_message = await crud.create_message(db, session.id, request.content, "user")
     await crud.update_session_timestamp(db, session.id)
+
+    # 加载历史消息（排除刚写入的当前消息，避免重复）
+    history_rows = await crud.get_session_messages(db, session.id, current_user.id)
+    history_rows = [m for m in history_rows if m.id != saved_message.id]
+    agent_messages = build_message_history(
+        history_rows,
+        request.content,
+        max_turns=settings.max_history_turns,
+        max_chars=settings.max_message_chars,
+    )
 
     # 生成消息 ID
     msg_id = str(uuid.uuid4())
 
-    # 从 Redis 读取本 session 的已上传文件列表
-    redis_key = f"session:{session_id}:files"
-    files_context = []
-    try:
-        from redis.asyncio import Redis
-        r = Redis.from_url(get_settings().redis_url, decode_responses=True)
-        raw_files = await r.get(redis_key)
-        if raw_files:
-            files_context = json.loads(raw_files)
-        await r.close()
-    except Exception:
-        pass
+    # 从 Redis 读取本 session 的已上传文件列表（失败降级为空）
+    files_context = await load_files_context(redis, session_id)
 
     async def event_generator():
         """SSE 事件生成器 — 流式输出 Agent 回答"""
@@ -154,9 +201,9 @@ async def send_message_stream(
         retrieved_sources: list[SourceDocument] = []
 
         try:
-            # 准备 Agent 输入
+            # 准备 Agent 输入（含多轮历史消息）
             agent_input = {
-                "messages": [HumanMessage(content=request.content)],
+                "messages": agent_messages,
                 "category": request.category,
                 "retrieved_docs": [],
                 "uploaded_files": files_context,

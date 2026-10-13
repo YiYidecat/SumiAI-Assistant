@@ -17,6 +17,8 @@
 | **向量数据库** | Qdrant (qdrant-client ≥1.12.0) | 向量相似度搜索 (`query_points` API) |
 | **会话与缓存** | Redis 7 (redis-py ≥5.0) | 会话文件缓存 (`session:{id}:files`) 与 TTL 管理 |
 | **AI / Agent 编排** | LangChain (≥0.3.0) & LangGraph (≥0.4.0) | StateGraph 工作流编排、LLM 节点控制 |
+| **LLM** | Kimi（Moonshot AI，OpenAI 兼容接口） | 默认 `kimi-k2-0905-preview`，经 `base_url` 接入 |
+| **Embedding** | sentence-transformers / BAAI/bge-m3 | 本地推理（Moonshot 无 Embedding API），数据不出网 |
 | **文档解析** | pdfplumber | PDF 纯文本提取与解析 |
 
 ---
@@ -48,7 +50,7 @@ backend/pp-docs-agent/
 │   │   ├── models.py           # User, ChatSession, Message 模型
 │   │   └── crud.py             # 异步 CRUD 查询 (create_session, get_session, create_message)
 │   ├── rag/                    # 检索增强生成层
-│   │   ├── embeddings.py       # OpenAI Embeddings 包装器
+│   │   ├── embeddings.py       # 本地 BGE-M3 Embeddings（sentence-transformers 单例）
 │   │   ├── retriever.py        # Qdrant 向量检索器 (支持 category 过滤)
 │   │   └── prompts.py          # 系统提示词模板 (Router, RAG, Direct)
 │   └── schemas/                # Pydantic DTO 数据契约
@@ -93,10 +95,13 @@ pip install -r requirements.txt
 ```
 
 ### 3. 配置环境变量 `.env`
-复制配置模板并填入你的 OpenAI API Key 及数据库连接串：
+复制配置模板并填入你的 Kimi（Moonshot）API Key 及数据库连接串：
 ```bash
 cp .env.example .env
 ```
+> LLM 已切换为 Kimi（`KIMI_API_KEY`）；Embedding 为本地 BGE-M3，首次运行需下载模型（约 2GB），
+> 国内网络建议先设置 `HF_ENDPOINT=https://hf-mirror.com`。
+> 注意：Embedding 模型变更后必须删除旧 Qdrant collection 并重新执行 `python -m scripts.ingest`。
 
 ### 4. 初始化数据库
 ```bash
@@ -125,3 +130,27 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
 - [ADR 0002: 结构感知条款切片与面包屑元数据注入](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0002-structured-chunking-and-breadcrumbs.md)
 - [ADR 0003: LangGraph 工作流引导的 ToolCalling Agent 复合架构](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0003-workflow-guided-tool-calling-agent.md)
 - [ADR 0004: Ragas 自动化质量评估套件与黄金数据集](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0004-rag-evaluation-with-ragas-and-golden-dataset.md)
+
+---
+
+## 📈 工程进展（逐轮记录）
+
+### 第 0 轮：基线建立（2026-10-13）
+- 基线 commit 固化既有变更（路由解析加固、SSE sources 支持、RAG prompt KeyError 修复）。
+- 新建 `benchmarks/` 与 `scripts/checks/` 目录，供后续评测轮次使用。
+
+### 第 1 轮：正确性与安全修复 + 模型国产化切换（2026-10-13）
+- **API 切换（OpenAI → Kimi）**：`config.py` 以 `kimi_api_key` / `kimi_base_url` / `kimi_chat_model`
+  替换原 `openai_*` 配置，默认模型 `kimi-k2-0905-preview`；`nodes.py` 的 `ChatOpenAI` 经
+  `base_url` 指向 Moonshot 兼容接口。
+- **Embedding 本地化**：Moonshot 无 Embedding API，`app/rag/embeddings.py` 改为本地
+  BGE-M3（sentence-transformers，模块级单例 + 异步线程封装）；`scripts/ingest.py` 的向量
+  维度改为从实际 embedding 结果推断，不再硬编码 1536。⚠️ 旧 collection（1536 维）必须重建并重索引。
+- **R1.1 多轮记忆**：`crud.get_session_messages` 按时间升序取历史；`chat.py` 新增
+  `build_message_history`（最近 `max_history_turns` 轮 + 会话首条用户消息 + 单条
+  `max_message_chars` 截断），generate 节点改为传入完整消息序列。
+- **R1.2 JWT fail-fast**：`Settings.validate_jwt_secret` 在生产模式下对默认/过短密钥拒绝启动，dev 模式仅警告。
+- **R1.3 Redis 复用**：`dependencies.get_redis` 应用级单例（`decode_responses=True`），
+  lifespan 关闭；`chat.py` 删除裸 `except: pass`，失败降级为空并打 warning。
+- **R1.4 LLM 单例**：`nodes.get_llm()` 模块级缓存复用。
+- 新增 `tests/test_chat_history.py`（历史组装 / Redis 降级 / JWT 校验三组）。

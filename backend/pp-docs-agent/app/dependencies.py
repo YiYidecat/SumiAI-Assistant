@@ -4,8 +4,10 @@ from typing import AsyncGenerator
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
+from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import get_settings
 from app.db.database import get_db_session
 from app.auth.jwt_handler import verify_token
 from app.db import crud
@@ -13,6 +15,33 @@ from app.db.models import User
 
 # OAuth2 scheme - 从请求头 Authorization: Bearer <token> 提取 token
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
+
+# 应用级 Redis 单例（Async Redis，连接池内置复用）
+_redis_client: Redis | None = None
+
+
+def get_redis_client() -> Redis:
+    """获取应用级 Redis 单例（避免每请求新建连接）"""
+    global _redis_client
+    if _redis_client is None:
+        _redis_client = Redis.from_url(
+            get_settings().redis_url,
+            decode_responses=True,
+        )
+    return _redis_client
+
+
+async def get_redis() -> Redis:
+    """FastAPI 依赖：注入共享 Redis 客户端"""
+    return get_redis_client()
+
+
+async def close_redis() -> None:
+    """关闭 Redis 连接（应用 lifespan 退出时调用）"""
+    global _redis_client
+    if _redis_client is not None:
+        await _redis_client.aclose()
+        _redis_client = None
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:

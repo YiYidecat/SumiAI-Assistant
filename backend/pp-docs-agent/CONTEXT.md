@@ -95,7 +95,7 @@ backend/pp-docs-agent/
 │   │   ├── models.py        # User, ChatSession, Message ORM models
 │   │   └── crud.py          # Async CRUD queries (user, session, messages)
 │   ├── rag/                 # Retrieval Augmented Generation Infrastructure
-│   │   ├── embeddings.py    # OpenAI Embeddings wrapper
+│   │   ├── embeddings.py    # Local BGE-M3 embeddings (sentence-transformers singleton)
 │   │   ├── retriever.py     # Qdrant vector search wrapper (`query_points`)
 │   │   └── prompts.py       # System prompts for Router, RAG, and Direct nodes
 │   └── ingest.py            # PDF dataset parser & Qdrant vector store builder

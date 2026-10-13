@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.api.router import api_router
 from app.db.database import init_db, close_db
+from app.dependencies import close_redis
 
 settings = get_settings()
 
@@ -19,9 +20,10 @@ async def lifespan(app: FastAPI):
     await init_db()
     print("[OK] 数据库初始化完成")
     yield
-    # 关闭：清理数据库连接
+    # 关闭：清理数据库与 Redis 连接
     await close_db()
-    print("[CLOSED] 数据库连接已关闭")
+    await close_redis()
+    print("[CLOSED] 数据库与 Redis 连接已关闭")
 
 
 app = FastAPI(

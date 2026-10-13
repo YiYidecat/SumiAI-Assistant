@@ -30,6 +30,11 @@ requests>=2.32.0,<3.0.0
 # === Config ===
 pydantic-settings>=2.7.0,<3.0.0
 
+# === Local Embedding（API 切换：OpenAI → Kimi 后，向量模型落地本地 BGE-M3）===
+# 注意：Windows 下建议先装 CPU 版 torch 减小体积：
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+sentence-transformers>=3.0.0,<5.0.0
+
 # === Redis (for LangGraph checkpointer) ===
 redis>=5.0.0,<6.0.0
 

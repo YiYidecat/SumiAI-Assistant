@@ -28,6 +28,13 @@ yarn-error.log*
 .env.local
 .env.*.local
 
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
 # Dependencies
 package-lock.json
 yarn.lock

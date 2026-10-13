@@ -119,6 +119,22 @@ async def update_session_timestamp(
 
 # ===== 消息操作 =====
 
+async def get_session_messages(
+    db: AsyncSession, session_id: uuid.UUID, user_id: uuid.UUID
+) -> list[Message]:
+    """获取会话的全部消息（按创建时间升序），验证所属用户"""
+    result = await db.execute(
+        select(Message)
+        .join(ChatSession, Message.session_id == ChatSession.id)
+        .where(
+            Message.session_id == session_id,
+            ChatSession.user_id == user_id,
+        )
+        .order_by(Message.created_at.asc())
+    )
+    return list(result.scalars().all())
+
+
 async def create_message(
     db: AsyncSession, session_id: uuid.UUID, content: str, msg_type: str
 ) -> Message:
