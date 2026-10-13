@@ -147,8 +147,23 @@ backend/pp-docs-agent/
 
 ---
 
-## 7. Roadmap & Future Improvements
+## 7. Architectural Decision Records (ADRs)
 
-- [ ] **Refresh Token Strategy**: Implement dual-token architecture (Access Token 60min + Refresh Token 7 days with DB/Redis rotation).
+Key architectural decisions made for the production-ready evolution of `pp-docs-agent`:
+
+- [ADR 0001: Hybrid Search & Re-ranking](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0001-hybrid-search-and-reranking.md) — Two-stage retrieval (Dense + BM25 RRF fusion -> BGE-Reranker) to eliminate losses on ITU document/resolution numbers.
+- [ADR 0002: Structured Section Chunking & Breadcrumbs](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0002-structured-chunking-and-breadcrumbs.md) — Heading-aware section splitting with breadcrumb path headers (`[Context Path: ...]`) injected into every chunk.
+- [ADR 0003: Workflow-guided ToolCalling Agent](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0003-workflow-guided-tool-calling-agent.md) — LangGraph StateGraph orchestration combined with bounded LLM Function/Tool Calling nodes.
+- [ADR 0004: Ragas Evaluation & Golden Dataset](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0004-rag-evaluation-with-ragas-and-golden-dataset.md) — Quantitative RAG metrics (Faithfulness, Answer Relevance, Context Recall/Precision) with a 50+ item ITU Golden Dataset.
+
+---
+
+## 8. Roadmap & Enterprise Production Steps
+
+- [x] **ADR 0001**: Hybrid Search (Dense + BM25) + Re-ranking Architecture
+- [x] **ADR 0002**: Heading-aware Chunking & Breadcrumb Metadata Header Injection
+- [x] **ADR 0003**: LangGraph StateGraph + ToolCalling Agent Architecture
+- [x] **ADR 0004**: Ragas Automated Quality Metrics & Golden Dataset Strategy
+- [ ] **Refresh Token Strategy**: Dual-token architecture (Access Token 60min + Refresh Token 7 days with DB/Redis rotation).
 - [ ] **Redis LangGraph Checkpointer**: Integrate `langgraph-checkpoint-redis` for state checkpointing across multi-turn agent graphs.
-- [ ] **Docker Containerization**: Finalize `Dockerfile` and `docker-compose.yml` packaging PostgreSQL, Redis, Qdrant, and FastAPI into unified containers.
+- [ ] **Docker Containerization**: Finalize `docker-compose.yml` packaging PostgreSQL, Redis, Qdrant, and FastAPI into unified production deployment.

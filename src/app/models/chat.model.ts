@@ -2,11 +2,20 @@
  * Chat domain models - Pure business entities without UI concerns
  */
 
+export interface SourceDocument {
+  doc_title: string;
+  category?: string;
+  source_file?: string;
+  chunk_index?: number;
+  score?: number;
+}
+
 export interface ChatMessage {
   id: string;
   content: string;
   timestamp: Date;
   type: 'user' | 'assistant';
+  sources?: SourceDocument[];
 }
 
 // Alias for streaming context
@@ -25,4 +34,5 @@ export interface StreamResponse {
   content: string;
   done: boolean;
   error?: string;
+  sources?: SourceDocument[];
 }

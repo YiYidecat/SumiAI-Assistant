@@ -9,6 +9,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 from langchain_core.messages import HumanMessage
 
+from app.config import get_settings
 from app.dependencies import get_db, get_current_user
 from app.db import crud
 from app.db.models import User
@@ -18,6 +19,7 @@ from app.schemas.chat import (
     SessionResponse,
     MessageResponse,
     StreamChunk,
+    SourceDocument,
 )
 from app.schemas.common import SuccessResponse
 from app.agent.graph import get_agent_graph
@@ -149,6 +151,7 @@ async def send_message_stream(
         """SSE 事件生成器 — 流式输出 Agent 回答"""
         graph = get_agent_graph()
         full_response = ""
+        retrieved_sources: list[SourceDocument] = []
 
         try:
             # 准备 Agent 输入
@@ -164,6 +167,28 @@ async def send_message_stream(
                 agent_input,
                 version="v2",
             ):
+                # 捕获检索节点产出的文档片段元数据
+                if (
+                    event["event"] == "on_chain_end"
+                    and event.get("metadata", {}).get("langgraph_node") == "retrieve"
+                ):
+                    output_data = event.get("data", {}).get("output") or {}
+                    raw_docs = output_data.get("retrieved_docs", [])
+                    seen_keys = set()
+                    for doc in raw_docs:
+                        key = (doc.get("doc_title"), doc.get("source_file"), doc.get("chunk_index"))
+                        if key not in seen_keys and doc.get("doc_title"):
+                            seen_keys.add(key)
+                            retrieved_sources.append(
+                                SourceDocument(
+                                    doc_title=doc.get("doc_title", ""),
+                                    category=doc.get("category", ""),
+                                    source_file=doc.get("source_file", ""),
+                                    chunk_index=doc.get("chunk_index", 0),
+                                    score=round(doc.get("score", 0.0), 3) if doc.get("score") is not None else None,
+                                )
+                            )
+
                 # 只处理 LLM 生成节点的 token 流
                 if (
                     event["event"] == "on_chat_model_stream"
@@ -179,8 +204,13 @@ async def send_message_stream(
                         )
                         yield f"data: {chunk.model_dump_json()}\n\n"
 
-            # 发送结束标记
-            end_chunk = StreamChunk(id=msg_id, content="", done=True)
+            # 发送结束标记（附带引用的 sources 列表）
+            end_chunk = StreamChunk(
+                id=msg_id,
+                content="",
+                done=True,
+                sources=retrieved_sources if retrieved_sources else None,
+            )
             yield f"data: {end_chunk.model_dump_json()}\n\n"
 
             # 保存完整的 assistant 回复到数据库

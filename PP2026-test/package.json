@@ -1,0 +1,20 @@
+{
+  "name": "ppassistant-e2e-tests",
+  "version": "1.0.0",
+  "description": "Automated E2E testing suite for ITU PPAssistant (PP-26)",
+  "private": true,
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:ui": "npx playwright test --ui",
+    "report": "npx playwright show-report",
+    "export-auth": "npx ts-node scripts/export-auth-state.ts",
+    "generate-docs": "npx ts-node scripts/generate-report.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "docx": "^9.2.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.0"
+  }
+}

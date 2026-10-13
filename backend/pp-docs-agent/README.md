@@ -1,124 +1,127 @@
-# PP Documents Agent - ITU AI Platform Backend
+# PP Documents Agent — ITU AI Platform Backend
 
-> ITU AI 平台后端微服务 - PP 文档智能问答 Agent
+> **ITU 全权代表大会（PP-22）文档智能问答 Agent 后端微服务**
 
-基于 LangGraph 的 RAG（检索增强生成）智能问答系统，专为 ITU PP 大会文档设计。支持文档上传、自动解析、语义检索和多轮对话问答。
-
----
-
-## 技术栈
-
-| 层级 | 技术 |
-|------|------|
-| Web 框架 | FastAPI |
-| AI 编排 | LangGraph + LangChain |
-| LLM | OpenAI GPT-4o-mini |
-| 向量数据库 | Qdrant |
-| 关系数据库 | PostgreSQL 16 (asyncpg) |
-| ORM | SQLAlchemy 2.0 (async) |
-| 缓存/检查点 | Redis 7 |
-| 认证 | JWT (python-jose) |
-| 文档解析 | pdfplumber / BeautifulSoup4 |
+基于 **FastAPI + LangGraph + Qdrant + PostgreSQL + Redis** 构建的混合 RAG（检索增强生成）系统。提供用户认证鉴权、多会话历史持久化、文档在线上传解析缓存、SSE 实时流式响应与 RAG 引用文献溯源。
 
 ---
 
-## 快速开始
+## 📌 技术栈与组件
 
-### 1. 启动基础设施服务
+| 层级 | 技术 / 库 | 说明 |
+| :--- | :--- | :--- |
+| **运行环境** | Python 3.10+ / 3.14, Uvicorn | 高性能 Async ASGI Web 服务 |
+| **Web 框架** | FastAPI (≥0.115.0) | OpenAPI 交互文档、Pydantic DTO 校验、CORS |
+| **认证与安全** | PyJWT (≥2.9.0), bcrypt | Bearer JWT 令牌验证、密码 Salt 哈希 |
+| **关系数据库** | PostgreSQL 16 + SQLAlchemy 2.0 (asyncpg) | 异步 ORM 操作，UUID 主键，`selectinload` 预防懒加载崩溃 |
+| **向量数据库** | Qdrant (qdrant-client ≥1.12.0) | 向量相似度搜索 (`query_points` API) |
+| **会话与缓存** | Redis 7 (redis-py ≥5.0) | 会话文件缓存 (`session:{id}:files`) 与 TTL 管理 |
+| **AI / Agent 编排** | LangChain (≥0.3.0) & LangGraph (≥0.4.0) | StateGraph 工作流编排、LLM 节点控制 |
+| **文档解析** | pdfplumber | PDF 纯文本提取与解析 |
 
+---
+
+## 🛠️ 后端文件目录架构
+
+```text
+backend/pp-docs-agent/
+├── app/
+│   ├── main.py                 # FastAPI 应用入口与中间件注册
+│   ├── config.py               # Pydantic BaseSettings 环境变量加载单例
+│   ├── dependencies.py         # Request 依赖注入 (get_db, get_current_user)
+│   ├── agent/                  # LangGraph Agent 推理引擎
+│   │   ├── state.py            # AgentState TypedDict 定义
+│   │   ├── nodes.py            # 节点函数 (router_node, retrieve_node, generate_rag_node, generate_direct_node)
+│   │   └── graph.py            # StateGraph 状态图编译单例
+│   ├── api/                    # REST 与 SSE 路由端点
+│   │   ├── router.py           # 路由汇总入口
+│   │   ├── auth.py             # /auth/register, /auth/login, /auth/me
+│   │   ├── chat.py             # /pp-docs/sessions (CRUD 及 /stream SSE 流)
+│   │   ├── files.py            # /pp-docs/sessions/{id}/files 文件上传解析与 Redis 缓存
+│   │   └── health.py           # /health 系统健康度检查
+│   ├── auth/                   # 认证鉴权核心逻辑
+│   │   ├── jwt_handler.py      # PyJWT 编码与解码
+│   │   ├── password.py         # bcrypt 密码校验与哈希
+│   │   └── schemas.py          # 认证 DTOs
+│   ├── db/                     # 关系数据库持久化
+│   │   ├── database.py         # SQLAlchemy 异步 Engine 与 Session Maker
+│   │   ├── models.py           # User, ChatSession, Message 模型
+│   │   └── crud.py             # 异步 CRUD 查询 (create_session, get_session, create_message)
+│   ├── rag/                    # 检索增强生成层
+│   │   ├── embeddings.py       # OpenAI Embeddings 包装器
+│   │   ├── retriever.py        # Qdrant 向量检索器 (支持 category 过滤)
+│   │   └── prompts.py          # 系统提示词模板 (Router, RAG, Direct)
+│   └── schemas/                # Pydantic DTO 数据契约
+│       ├── chat.py             # ChatRequest, StreamChunk, SourceDocument
+│       └── common.py           # Standard SuccessResponse
+├── docs/adr/                   # 4 大企业级架构决策记录 (ADR 0001–0004)
+├── tests/                      # Pytest 单元与行为测试用例 (21 passed)
+│   ├── test_agent_nodes.py     # Agent 节点、Prompt 花括号防崩溃、Router 正则提取测试
+│   ├── test_retriever.py       # Qdrant 检索与分类过滤测试
+│   └── test_chat_sources.py    # RAG 引用源 SourceDocument 序列化测试
+├── scripts/
+│   ├── ingest.py               # 离线 PDF/HTML 向量提取入库脚本
+│   └── init_db.py              # PostgreSQL 建表脚本
+├── requirements.txt            # Python 依赖包配置
+└── README.md                   # 本说明文档
+```
+
+---
+
+## 🚀 快速启动与迁移部署指南
+
+### 1. 启动 Docker 基础设施
+确保根目录下的 `docker-compose.yml` 已启动：
 ```bash
-# 在项目根目录下启动 Qdrant、PostgreSQL、Redis
+# 在项目根目录下执行
 docker compose up -d
 ```
 
-### 2. 安装 Python 依赖
-
+### 2. 创建 Python 虚拟环境并安装依赖
 ```bash
 cd backend/pp-docs-agent
 
-# 创建虚拟环境（推荐）
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# Linux/macOS
-source .venv/bin/activate
+# 创建虚拟环境
+python -m venv venv
+
+# 激活虚拟环境 (Windows PowerShell)
+.\venv\Scripts\activate
+# (Linux/macOS: source venv/bin/activate)
 
 # 安装依赖
 pip install -r requirements.txt
 ```
 
-### 3. 配置环境变量
-
+### 3. 配置环境变量 `.env`
+复制配置模板并填入你的 OpenAI API Key 及数据库连接串：
 ```bash
-# 复制环境变量模板
 cp .env.example .env
-
-# 编辑 .env 文件，填入你的 OpenAI API Key 等配置
 ```
 
 ### 4. 初始化数据库
-
 ```bash
-# 运行数据库迁移
-alembic upgrade head
+python -m scripts.init_db
 ```
 
-### 5. 启动服务
-
+### 5. 执行 TDD 测试用例 (回归测试)
+运行自动化测试套件确保所有节点正常运行：
 ```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
-
-or
-
-cd C:\Workspace\PP26\backend\pp-docs-agent
-$env:PYTHONIOENCODING='utf-8'
-.\venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
-
+python -m pytest tests/ -v
 ```
 
----
-
-## API 文档
-
-启动服务后，访问自动生成的交互式 API 文档：
-
+### 6. 启动后端服务
+```bash
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
+```
+访问自动生成的 OpenAPI 交互文档：
 - **Swagger UI**: [http://localhost:8001/docs](http://localhost:8001/docs)
-- **ReDoc**: [http://localhost:8001/redoc](http://localhost:8001/redoc)
 
 ---
 
-## 项目结构
+## 🏛️ 架构决策记录 (ADRs)
 
-```
-backend/pp-docs-agent/
-├── app/
-│   ├── main.py                 # FastAPI 应用入口
-│   ├── config.py               # Pydantic Settings 配置
-│   ├── api/
-│   │   └── v1/
-│   │       ├── chat.py         # 对话问答接口
-│   │       ├── documents.py    # 文档上传/管理接口
-│   │       └── auth.py         # 认证接口
-│   ├── models/
-│   │   ├── document.py         # 文档 ORM 模型
-│   │   └── user.py             # 用户 ORM 模型
-│   ├── schemas/
-│   │   ├── chat.py             # 对话请求/响应 Schema
-│   │   └── document.py         # 文档请求/响应 Schema
-│   ├── services/
-│   │   ├── ingestion.py        # 文档解析与向量化服务
-│   │   └── retrieval.py        # 语义检索服务
-│   ├── agent/
-│   │   ├── graph.py            # LangGraph 工作流定义
-│   │   ├── nodes.py            # 图节点（检索、生成、路由）
-│   │   └── state.py            # Agent 状态定义
-│   └── db/
-│       ├── session.py          # 异步数据库会话
-│       └── base.py             # SQLAlchemy Base
-├── alembic/                    # 数据库迁移
-├── tests/                      # 测试
-├── requirements.txt
-├── .env.example
-└── README.md
-```
-
+后端重构与落地路线遵循以下 ADR 指导规范：
+- [ADR 0001: 混合检索与重排序](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0001-hybrid-search-and-reranking.md)
+- [ADR 0002: 结构感知条款切片与面包屑元数据注入](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0002-structured-chunking-and-breadcrumbs.md)
+- [ADR 0003: LangGraph 工作流引导的 ToolCalling Agent 复合架构](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0003-workflow-guided-tool-calling-agent.md)
+- [ADR 0004: Ragas 自动化质量评估套件与黄金数据集](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0004-rag-evaluation-with-ragas-and-golden-dataset.md)

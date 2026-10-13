@@ -14,7 +14,7 @@ import { ChatRealApiService } from '../../../services/chat-real-api.service';
 import { AuthService } from '../../../services/auth.service';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { NotificationService } from '../../../services/notification.service';
-import { ChatMessage, ChatSession, ExampleQuery } from '../../../models';
+import { ChatMessage, ChatSession, ExampleQuery, SourceDocument } from '../../../models';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
 import { FileBadgeComponent } from '../../ui/file-badge/file-badge.component';
@@ -35,6 +35,7 @@ interface DisplayMessage {
   type: 'user' | 'assistant';
   content: string;
   streaming: boolean;
+  sources?: SourceDocument[];
 }
 
 @Component({
@@ -120,6 +121,7 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
       type: m.type,
       content: m.content,
       streaming: false,
+      sources: m.sources,
     }));
     this.messages.set(existing);
 
@@ -283,10 +285,16 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
           );
           this.isStreaming.set(false);
         } else {
-          // Streaming complete — clear the streaming flag
+          // Streaming complete — clear the streaming flag and store sources
           this.messages.update(msgs =>
             msgs.map(m =>
-              m.id === assistantId ? { ...m, streaming: false } : m
+              m.id === assistantId
+                ? {
+                    ...m,
+                    streaming: false,
+                    sources: response.sources || m.sources,
+                  }
+                : m
             )
           );
           this.isStreaming.set(false);

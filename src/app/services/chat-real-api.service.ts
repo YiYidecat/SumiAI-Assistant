@@ -20,6 +20,7 @@ interface BackendMessage {
   content: string;
   type: 'user' | 'assistant';
   timestamp: string;
+  sources?: any[];
 }
 
 /**
@@ -212,6 +213,7 @@ export class ChatRealApiService extends ChatApiService {
       content:   m.content,
       type:      m.type,
       timestamp: new Date(m.timestamp),
+      sources:   m.sources,
     };
   }
 }

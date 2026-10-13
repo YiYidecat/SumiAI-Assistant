@@ -25,6 +25,22 @@ def get_llm() -> ChatOpenAI:
     )
 
 
+import re
+
+
+def parse_router_decision(raw_text: str) -> str:
+    """
+    清洗并提取 Router LLM 的分类结果 ('retrieve' 或 'direct')。
+    若存在前后缀、标点符号或代码块，进行正则匹配；无法识别时安全降级为 'retrieve'。
+    """
+    text = raw_text.strip().lower()
+    if re.search(r"\bdirect\b", text):
+        return "direct"
+    if re.search(r"\bretrieve\b", text):
+        return "retrieve"
+    return "retrieve"
+
+
 async def router_node(state: AgentState) -> dict:
     """
     路由节点：判断用户意图——是否需要检索 ITU 文档
@@ -42,7 +58,7 @@ async def router_node(state: AgentState) -> dict:
     ])
     
     # 解析路由决策
-    decision = response.content.strip().lower()
+    decision = parse_router_decision(str(response.content))
     
     return {"route_decision": decision}
 
@@ -91,7 +107,7 @@ async def generate_rag_node(state: AgentState) -> dict:
     context = "\n\n---\n\n".join(context_parts) if context_parts else "No relevant documents found."
     
     # 构建带上下文的 System Prompt
-    system_prompt = RAG_SYSTEM_PROMPT.format(context=context)
+    system_prompt = RAG_SYSTEM_PROMPT.replace("{context}", context)
     
     # 获取用户消息
     last_message = state["messages"][-1]
