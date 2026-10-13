@@ -28,12 +28,14 @@ yarn-error.log*
 .env.local
 .env.*.local
 
-# Python
+# === Python ===
 .venv/
 venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+# 本地 Embedding 模型（ModelScope/HF 下载，不入库）
+backend/pp-docs-agent/models/
 
 # Dependencies
 package-lock.json
