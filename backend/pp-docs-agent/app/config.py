@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     # Kimi（Moonshot AI，OpenAI 兼容接口）
     kimi_api_key: str = ""
     kimi_base_url: str = "https://api.moonshot.cn/v1"
-    kimi_chat_model: str = "kimi-k2-0905-preview"
+    kimi_chat_model: str = "kimi-k2.6"
 
     # Embedding（本地 BGE-M3；Moonshot 不提供 Embedding API）
     embedding_model: str = "BAAI/bge-m3"

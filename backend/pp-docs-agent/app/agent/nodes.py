@@ -30,7 +30,7 @@ def get_llm() -> ChatOpenAI:
             model=settings.kimi_chat_model,
             api_key=settings.kimi_api_key,
             base_url=settings.kimi_base_url,
-            temperature=0.3,
+            # 注意：kimi-k2.6 等推理模型仅允许 temperature=1，故不显式指定
             streaming=True,
         )
     return _llm

@@ -17,7 +17,7 @@
 | **向量数据库** | Qdrant (qdrant-client ≥1.12.0) | 向量相似度搜索 (`query_points` API) |
 | **会话与缓存** | Redis 7 (redis-py ≥5.0) | 会话文件缓存 (`session:{id}:files`) 与 TTL 管理 |
 | **AI / Agent 编排** | LangChain (≥0.3.0) & LangGraph (≥0.4.0) | StateGraph 工作流编排、LLM 节点控制 |
-| **LLM** | Kimi（Moonshot AI，OpenAI 兼容接口） | 默认 `kimi-k2-0905-preview`，经 `base_url` 接入 |
+| **LLM** | Kimi（Moonshot AI，OpenAI 兼容接口） | 默认 `kimi-k2.6`，经 `base_url` 接入 |
 | **Embedding** | sentence-transformers / BAAI/bge-m3 | 本地推理（Moonshot 无 Embedding API），数据不出网 |
 | **文档解析** | pdfplumber | PDF 纯文本提取与解析 |
 
@@ -87,7 +87,7 @@ cd backend/pp-docs-agent
 python -m venv venv
 
 # 激活虚拟环境 (Windows PowerShell)
-.\venv\Scripts\activate
+.\.venv\Scripts\activate
 # (Linux/macOS: source venv/bin/activate)
 
 # 安装依赖
@@ -141,7 +141,7 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
 
 ### 第 1 轮：正确性与安全修复 + 模型国产化切换（2026-10-13）
 - **API 切换（OpenAI → Kimi）**：`config.py` 以 `kimi_api_key` / `kimi_base_url` / `kimi_chat_model`
-  替换原 `openai_*` 配置，默认模型 `kimi-k2-0905-preview`；`nodes.py` 的 `ChatOpenAI` 经
+  替换原 `openai_*` 配置，默认模型 `kimi-k2.6`；`nodes.py` 的 `ChatOpenAI` 经
   `base_url` 指向 Moonshot 兼容接口。
 - **Embedding 本地化**：Moonshot 无 Embedding API，`app/rag/embeddings.py` 改为本地
   BGE-M3（sentence-transformers，模块级单例 + 异步线程封装）；`scripts/ingest.py` 的向量
