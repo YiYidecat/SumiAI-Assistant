@@ -16,12 +16,25 @@ class TestRAGSources:
             source_file="PP22_Resolution_130.pdf",
             chunk_index=2,
             score=0.912,
+            section_path="RESOLUTION 130 (REV. BUCHAREST, 2022) > resolves > 2",
+            heading_level=3,
+            page=278,
         )
         assert doc.doc_title == "Resolution 130 (Rev. Bucharest, 2022)"
         assert doc.category == "resolutions"
         assert doc.source_file == "PP22_Resolution_130.pdf"
         assert doc.chunk_index == 2
         assert doc.score == 0.912
+        assert doc.section_path == "RESOLUTION 130 (REV. BUCHAREST, 2022) > resolves > 2"
+        assert doc.heading_level == 3
+        assert doc.page == 278
+
+    def test_source_document_new_fields_default(self):
+        """测试旧数据缺省新字段时的默认值（向后兼容）"""
+        doc = SourceDocument(doc_title="Legacy chunk")
+        assert doc.section_path == ""
+        assert doc.heading_level == 0
+        assert doc.page is None
 
     def test_stream_chunk_with_sources(self):
         """测试 StreamChunk 在结束时携带 sources 数据"""

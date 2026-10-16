@@ -233,6 +233,9 @@ async def send_message_stream(
                                     source_file=doc.get("source_file", ""),
                                     chunk_index=doc.get("chunk_index", 0),
                                     score=round(doc.get("score", 0.0), 3) if doc.get("score") is not None else None,
+                                    section_path=doc.get("section_path", ""),
+                                    heading_level=doc.get("heading_level", 0),
+                                    page=doc.get("page"),
                                 )
                             )
 

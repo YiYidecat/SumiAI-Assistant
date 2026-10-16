@@ -22,6 +22,9 @@ class SourceDocument(BaseModel):
     source_file: str = Field(default="", description="源文件名")
     chunk_index: int = Field(default=0, description="片段索引")
     score: float | None = Field(default=None, description="匹配相似度得分")
+    section_path: str = Field(default="", description="结构化切片路径（面包屑），如 RESOLUTION 130 > resolves > 2")
+    heading_level: int = Field(default=0, description="标题层级")
+    page: int | None = Field(default=None, description="源文件页码")
 
 
 class MessageResponse(BaseModel):

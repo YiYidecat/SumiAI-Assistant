@@ -1,5 +1,7 @@
 """Qdrant 向量检索器 - 从向量数据库中检索相关文档片段"""
 
+import logging
+
 from qdrant_client import QdrantClient
 from qdrant_client.models import Filter, FieldCondition, MatchValue
 
@@ -7,6 +9,7 @@ from app.config import get_settings
 from app.rag.embeddings import get_embeddings
 
 settings = get_settings()
+logger = logging.getLogger(__name__)
 
 
 class QdrantRetriever:
@@ -19,6 +22,29 @@ class QdrantRetriever:
         )
         self.embeddings = get_embeddings()
         self.collection_name = settings.qdrant_collection
+        self._warn_on_embedding_mismatch()
+
+    def _warn_on_embedding_mismatch(self) -> None:
+        """collection 的 embedding 模型与当前配置不一致时告警（换模型必须重建 collection）"""
+        try:
+            points, _ = self.client.scroll(
+                collection_name=self.collection_name,
+                limit=1,
+                with_payload=True,
+                with_vectors=False,
+            )
+        except Exception:
+            return  # collection 不存在或为空时跳过
+        if not points:
+            return
+        indexed_model = (points[0].payload or {}).get("embedding_model")
+        if indexed_model and indexed_model != settings.embedding_model:
+            logger.warning(
+                "Qdrant collection 的 embedding 模型 [%s] 与当前配置 [%s] 不一致！"
+                "换模型必须删除 collection 并全量 re-ingest（python -m scripts.ingest --full-rebuild）",
+                indexed_model,
+                settings.embedding_model,
+            )
 
     async def retrieve(
         self,
@@ -73,6 +99,9 @@ class QdrantRetriever:
                 "source_file": result.payload.get("source_file", ""),
                 "chunk_index": result.payload.get("chunk_index", 0),
                 "score": result.score,
+                "section_path": result.payload.get("section_path"),
+                "heading_level": result.payload.get("heading_level"),
+                "page": result.payload.get("page"),
             }
             documents.append(doc)
 

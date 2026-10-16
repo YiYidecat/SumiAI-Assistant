@@ -12,12 +12,22 @@ Kimi（Moonshot）不提供 Embedding API，因此向量模型提前按交接文
 
 import asyncio
 import os
+import warnings
 
 from langchain_core.embeddings import Embeddings
 
 from app.config import get_settings
 
 settings = get_settings()
+
+# 已知模型的向量维度（维度与模型绑定，换模型必须重建 collection 并重索引）
+EMBEDDING_DIMENSIONS_MAP = {
+    "BAAI/bge-m3": 1024,
+    "bge-m3": 1024,  # 本地目录形式的别名（models/bge-m3）
+    "text-embedding-3-small": 1536,
+    "text-embedding-3-large": 3072,
+    "text-embedding-ada-002": 1536,
+}
 
 
 class LocalBGEEmbeddings(Embeddings):
@@ -53,6 +63,30 @@ def resolve_model_path(model_name: str) -> str:
     if os.path.isdir(model_name):
         return model_name
     return model_name
+
+
+def get_embedding_dimension(
+    model_name: str, sample_embedding: list[float] | None = None
+) -> int:
+    """获取模型向量维度：映射表优先，未知模型从实际结果推断（并告警）"""
+    normalized = model_name.replace("\\", "/").rstrip("/")
+    if normalized in EMBEDDING_DIMENSIONS_MAP:
+        return EMBEDDING_DIMENSIONS_MAP[normalized]
+    base = os.path.basename(normalized)
+    if base in EMBEDDING_DIMENSIONS_MAP:
+        return EMBEDDING_DIMENSIONS_MAP[base]
+    if sample_embedding is not None:
+        warnings.warn(
+            f"Embedding 模型 {model_name} 不在维度映射表中，"
+            f"从实际结果推断维度为 {len(sample_embedding)}；"
+            "请将已知模型补入 EMBEDDING_DIMENSIONS_MAP",
+            UserWarning,
+            stacklevel=2,
+        )
+        return len(sample_embedding)
+    raise ValueError(
+        f"未知 embedding 模型 {model_name} 且未提供 sample_embedding，无法确定维度"
+    )
 
 
 def get_embeddings() -> Embeddings:
