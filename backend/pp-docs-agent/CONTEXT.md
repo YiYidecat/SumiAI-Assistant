@@ -169,10 +169,10 @@ Key architectural decisions made for the production-ready evolution of `pp-docs-
 ## 8. Roadmap & Enterprise Production Steps
 
 Implementation status (updated 2026-10):
+- [x] **ADR 0001**: Implemented — R3 hybrid retrieval (dense + app-layer BM25 → RRF → BGE-Reranker dual-backend with graceful degradation).
 - [x] **ADR 0002**: Implemented — `scripts/chunker.py` structured chunking + breadcrumb metadata + manifest data baseline (R2, 2026-10-15).
-- [ ] **ADR 0001**: Accepted, not yet implemented — planned for R3 (hybrid dense+BM25, RRF, BGE-Reranker).
 - [ ] **ADR 0003**: Accepted, not yet implemented (ToolCalling agent rework).
-- [ ] **ADR 0004**: Accepted, not yet implemented (Ragas eval + golden dataset, R4).
+- [ ] **ADR 0004**: Accepted, not yet implemented (Ragas eval + golden dataset, R4 — next).
 - [ ] **Refresh Token Strategy**: Dual-token architecture (Access Token 60min + Refresh Token 7 days with DB/Redis rotation).
 - [ ] **Redis LangGraph Checkpointer**: Integrate `langgraph-checkpoint-redis` for state checkpointing across multi-turn agent graphs.
 - [ ] **Docker Containerization**: Finalize `docker-compose.yml` packaging PostgreSQL, Redis, Qdrant, and FastAPI into unified production deployment.

@@ -65,7 +65,7 @@ npm install && npm start        # http://localhost:4200
 
 ## 📌 当前状态（2026-10）
 
-- **后端**：R0 基线 ✅ / R1 正确性与安全 ✅ / Kimi + 本地 BGE-M3 切换 ✅ / R2 结构感知切片 ✅（ADR 0002 落地，3986 chunks 带面包屑元数据，manifest 基线可回归，已验证并提交 `77d6ecb`）。
-- **前端**：已接入真实后端（`ChatRealApiService` + JWT 登录/注册）；聊天组件统一经 `ChatApiService` 接缝注入，chat-landing 假会话与 category 过滤链路已修复（`0042436`）。
-- **测试**：后端 pytest 84 全绿；E2E 见 `PP2026-test/`；前端暂无单元测试运行器。
-- **下一步**：R3 混合检索 + RRF + 重排序（ADR 0001），任务摘要见 HANDOFF §4。
+- **后端**：R0 基线 ✅ / R1 正确性与安全 ✅ / Kimi + 本地 BGE-M3 切换 ✅ / R2 结构感知切片 ✅（ADR 0002）/ R3 混合检索 + RRF + 精排 ✅（ADR 0001，稠密+BM25 双路召回，BGE-Reranker CPU 精排，117 测试全绿）。
+- **前端**：已接入真实后端（`ChatRealApiService` + JWT 登录/注册）；聊天组件统一经 `ChatApiService` 接缝注入，chat-landing 假会话与 category 过滤链路已修复。
+- **测试**：后端 pytest 117 全绿；E2E 见 `PP2026-test/`；前端暂无单元测试运行器。
+- **下一步**：R4 Ragas 自动化评测 + 黄金数据集（ADR 0004），任务见 HANDOFF §4。
