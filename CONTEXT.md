@@ -1,115 +1,127 @@
-# Project Context - ITU AI Platform Frontend
+# Project Context — ITU AI Platform (PP26V2.0)
 
-This document provides a high-level architectural overview, business module description, and development workflow summary for the ITU AI Platform frontend. It serves as the primary entry point for new developers and AI agents to quickly understand the project structure and data flows.
+This document is the project-level domain glossary and architecture map. It is read automatically by the `/project-memory` skill at the start of every session — **keep it in sync with the code**. The live progress tracker is `HANDOFF_当前进度_2026-10-15.md`; this file describes stable architecture, not session state.
 
 ---
 
 ## 1. Project Overview & Architecture
 
-The **ITU AI Platform Frontend** is a modern, responsive web application built using **Angular 18 (Standalone Components, Signals, and Standalone Routing)**. 
+The **ITU AI Platform** is a full-stack application for the ITU Plenipotentiary Conference (PP-22/PP-26) document intelligence assistant:
 
-### Key Technical Specs:
-- **Core Framework**: Angular 18 (fully decoupled from old NgModule styles).
-- **Styling**: Tailwind CSS + Custom CSS (for fluid clamp sizing and custom shadow presets).
-- **Design Tokens & Fonts**: Uses custom colors (e.g., `itu-navy`, `itu-blue`, `itu-mid`) and targets the **Gibson** typography.
-- **UI Components**: Integrates elements from IBM Carbon Components Angular.
+- **Frontend**: Angular 18 (Standalone Components, Signals, standalone routing), Tailwind CSS v3 + Carbon Components, in `src/`.
+- **Backend**: FastAPI + LangGraph + Qdrant + PostgreSQL + Redis, in `backend/pp-docs-agent/`.
+- **History**: the project began as a frontend-only prototype driven by `ChatMockService` (in-memory mock SSE). After `pp-docs-agent` was built, the frontend switched to the real backend API. Any doc still describing the mock as "active" is outdated.
+
+### Key Technical Specs
+- **Core Framework**: Angular 18, fully standalone (no NgModules).
+- **Styling**: Tailwind CSS v3 + custom CSS (`clamp()` sizing, custom shadows), ITU brand tokens (`itu-navy`, `itu-blue`, `itu-mid`), Gibson typography.
+- **UI Components**: IBM Carbon Components Angular + `@carbon/icons`.
+- **LLM**: Kimi (Moonshot OpenAI-compatible API), default model `kimi-k2.6`.
+- **Embedding**: local BGE-M3 (1024-dim) via sentence-transformers, model cached under `backend/pp-docs-agent/models/bge-m3`.
 
 ---
 
-## 2. Directory Layout & Key Entrypoints
+## 2. Directory Layout & Key Entrypoints (verified 2026-10)
 
 ```text
 src/
+├── main.ts                          # Bootstrap: routes, HttpClient + authInterceptor,
+│                                    #   DI binding { provide: ChatApiService, useExisting: ChatRealApiService }
 ├── app/
+│   ├── app.routes.ts                # All routes (see §3); lazy-loaded via loadComponent
+│   ├── guards/auth.guard.ts         # Protects pp-documents-agent routes (JWT check)
+│   ├── interceptors/auth.interceptor.ts  # Attaches Bearer token (localStorage key: itu_access_token)
+│   ├── directives/auto-resize.directive.ts
+│   ├── pipes/markdown.pipe.ts       # marked + DOMPurify
 │   ├── components/
-│   │   ├── app-shell/            # Root shell layout with responsive sidebar & mobile header
-│   │   ├── sidebar/              # Navigation bar + Feedback panel
-│   │   ├── pages/                # Page route components
-│   │   │   ├── chat-landing/     # Chat start portal
-│   │   │   ├── chat-conversation/# Live chat room with streaming view
-│   │   │   ├── translate/        # File translation dashboard
-│   │   │   ├── editing-tool/     # Text editing workspace
-│   │   │   ├── pp-documents-agent/# Policy documents assistant bot
-│   │   │   ├── disclaimer/       # Disclaimer shell (delegates to Error Page)
-│   │   │   └── error-page/       # Standalone 404/Error view (Unplug design)
-│   │   └── ui/                   # Shared UI primitives (File badges, icons)
-│   ├── models/                   # TypeScript interfaces (ChatSession, Message, StreamResponse)
-│   ├── services/
-│   │   ├── chat-api.service.ts   # Abstract API boundary for chat operations
-│   │   ├── chat-mock.service.ts  # In-memory streaming mock service (SSE simulator)
-│   │   └── notification.service.ts# Global notification/toast dispatcher
-│   ├── app.component.ts          # Main bootstrap component
-│   └── app.routes.ts             # Application routing mapping
+│   │   ├── app-shell/               # Root shell: responsive sidebar + mobile header
+│   │   ├── sidebar/                 # Navigation + history panel + accessibility buttons
+│   │   ├── pages/
+│   │   │   ├── chat-landing/        # /ai-agent — PP Info Desk landing
+│   │   │   ├── chat-conversation/   # Streaming chat room (shared by both agents)
+│   │   │   ├── login/  register/    # JWT auth pages
+│   │   │   ├── translate/  editing-tool/
+│   │   │   ├── pp-documents-agent/  # Category-filtered RAG entry
+│   │   │   ├── disclaimer/  error-page/  # ** wildcard → Unplug 404 design
+│   │   └── ui/                      # carbon-icon, file-badge, file-dropzone,
+│   │                                #   conversation-history-panel, button, input
+│   ├── models/                      # chat.model.ts, content.model.ts, navigation.model.ts, index.ts
+│   ├── services/                    # chat-api.service.ts (抽象 token，全部组件统一注入),
+│   │                                #   chat-real-api.service.ts (生效 adapter), chat-mock.service.ts (dev 回退),
+│   │                                #   auth.service.ts, landing-content.service.ts,
+│   │                                #   app-navigation.service.ts, notification.service.ts,
+│   │                                #   right-sidebar.service.ts
+│   └── types/
 ```
+
+Backend layout: see `backend/pp-docs-agent/README.md` (agent/ api/ auth/ db/ rag/ schemas/, plus `scripts/ingest.py`, `scripts/chunker.py`, `scripts/checks/verify_baseline.py`).
 
 ---
 
-## 3. Core Page Modules & Business Logic
+## 3. Routes
 
-1. **AI Agent (Chat Workspace)**:
-   - **Route**: `/ai-agent` & `/ai-agent/chat/:sessionId`
-   - **Logic**: Handles user chat sessions. The conversation window supports streaming responses (simulated word-by-word SSE) with auto-resizing textareas and auto scroll-to-bottom behaviors.
-2. **Translate Workspace**:
-   - **Route**: `/translate`
-   - **Logic**: A file translation workspace featuring a drag-and-drop dropzone, a 3-state upload state machine (Empty -> Parallel uploading progress indicators -> Ready-to-download translated cards), and settings to toggle Translation Engines.
-3. **Editing Tool**:
-   - **Route**: `/editing-tool`
-   - **Logic**: A document editing workspace with controls to configure analysis depth, output languages, and custom editing instructions.
-4. **PP Documents Agent**:
-   - **Route**: `/pp-documents-agent`
-   - **Logic**: Specialized conversational assistant focusing on policy documents with custom question templates.
-5. **Wildcard & Error Boundary**:
-   - **Route**: `/disclaimer` & `**`
-   - **Logic**: Renders the standalone `ErrorPageComponent` depicting an offline "Unplug" state, positioned responsively for desktop (percentage offsets) and mobile (centered layout).
+| Path | Page | Guard |
+|---|---|---|
+| `/login`, `/register` | LoginComponent, RegisterComponent | — |
+| `/ai-agent` | ChatLandingComponent | — |
+| `/ai-agent/chat/:sessionId` | ChatConversationComponent | — |
+| `/pp-documents-agent` (+ `/chat/:sessionId`) | PpDocumentsAgent / ChatConversation | authGuard |
+| `/editing-tool`, `/translate` | EditingToolComponent, TranslateComponent | — |
+| `/disclaimer`, `**` | DisclaimerComponent, ErrorPageComponent | — |
 
 ---
 
 ## 4. Data Flow & Backend Integration Boundary
 
-The frontend is strictly decoupled from the concrete backend data fetching implementations:
-- **`ChatApiService` (Abstract)**: Acts as the data boundary for all chat features. View components inject this token.
-- **`ChatMockService` (Development Mock)**: Currently active in the dependency injection container. Persists chat data in-memory and simulates streaming chunk responses.
-- **`RightSidebarService` (Shared State)**: Manages cross-component communication between `AppShell` and routed children to coordinate mobile sidebar toggle actions.
-- **Backend Integration**: 
-  - Backend developers can swap the mock service with a real HTTP service (implementing `ChatApiService` using GET-based `EventSource` or POST-based `fetch` + `ReadableStream` readers) as detailed in `INTEGRATION_GUIDE.md`.
-  - Development proxy config (`proxy.conf.json`) is supported to bypass CORS by routing `/api/*` to the local backend.
+- **`ChatApiService` (abstract token)**: the data boundary for all chat features. Bound in `src/main.ts` to **`ChatRealApiService`** — the real backend adapter (REST via HttpClient for sessions, `fetch` + ReadableStream for POST SSE). All chat consumers (chat-landing, chat-conversation, pp-documents-agent, conversation-history-panel) inject this token; the contract includes the async variants (`createSessionAsync`, `getSessionFromBackend`, `loadAllSessionsFromBackend`, `uploadFile`) implemented by both adapters.
+  - To revert to mock for local UI work: in `main.ts` swap `useExisting: ChatRealApiService` → `ChatMockService`.
+- **Live API contract** (`/api/v1/pp-docs`, proxied to `localhost:8001`):
+  - `POST /sessions` `{first_question}` → session; `GET /sessions`, `GET /sessions/{id}`, `DELETE /sessions/{id}`
+  - `POST /sessions/{id}/messages/stream` `{content, category?}` → SSE, `data: {id, content, done, error?}` chunks; final chunk carries RAG `sources` (cited documents with breadcrumb metadata)
+  - `POST /sessions/{id}/files` (multipart upload)
+  - Auth: `POST /auth/register`, `POST /auth/login` → JWT; `authInterceptor` attaches it to all HttpClient calls. Note: the SSE `fetch()` bypasses interceptors and reads the token from `localStorage` directly.
+- **ChatMockService**: dormant in-memory implementation, kept as a dev fallback / future test double.
+- **Integration details**: `INTEGRATION_GUIDE.md` (SSE contract), `proxy.conf.json` (`/api` → `http://localhost:8001`).
 
 ---
 
 ## 5. Key Layout & Positioning Specifications
 
-To maintain layout integrity across various devices and browser scales, the following specs are implemented:
+To maintain layout integrity across devices and browser scales:
 
 ### A. Wildcard Error Page (`ErrorPageComponent`)
-- **Desktop Sizing (`min-width: 769px`)**: 
-  - Centered vertically, with the container's center line positioned at `61%` from the right edge of the viewport (accounting for the `23.8%` wide sidebar).
-  - Calculated formula: `38.875rem (icon right offset) + (5.68rem icon width / 2) = 41.715rem` center offset on reference `1440px` screen.
-  - Implemented via: `right: 61%; transform: translate(50%, -50%); top: 50%;`.
-- **Mobile Sizing (`max-width: 768px`)**: 
-  - Centers horizontally (`left: 50%; transform: translate(-50%, -50%); right: auto;`).
-  - Limits container width to `22rem` with smaller font and icon sizes.
+- **Desktop (`min-width: 769px`)**: container center at `61%` from the right edge (accounts for the `23.8%` sidebar). `right: 61%; transform: translate(50%, -50%); top: 50%;`.
+- **Mobile (`max-width: 768px`)**: horizontal centering (`left: 50%; translate(-50%, -50%)`), width capped at `22rem`.
 
 ### B. Workspace Width (`EditingToolComponent`)
-- **Width Rule**: `width: min(100%, 43.125rem);` inside `.editing-tool__workspace`.
-- **Why `43.125rem`?**: Scaled up by `1.25` from original `34.5rem` to ensure that under standard `100%` browser zoom, the workspace occupies the same relative screen width and proportion as it does under `125%` zoom.
+- `width: min(100%, 43.125rem)` inside `.editing-tool__workspace` — scaled 1.25× from `34.5rem` so 100% zoom matches the 125%-zoom reference proportions.
 
 ### C. Mobile Settings/History Drawers (`EditingTool` & `Translate`)
-- **Drawer Behavior**: On viewports `<= 768px`, the right side panel is pulled out of the layout flow (`position: fixed`) and hidden off-screen (`transform: translateX(100%)`).
-- **Toggle Action**: The header button (`open-panel--right.svg`) in `AppShell` triggers the shared `RightSidebarService` to slide the panel in (`translateX(0)`), matching the drawer animation and visual design (blur backdrop, glassmorphism card style) of the left navigation sidebar.
-- **Auto-dismiss**: Swiping or clicking the main workspace area automatically retracts the active drawer.
+- Viewports `<= 768px`: right panel is `position: fixed`, off-screen (`translateX(100%)`), toggled via `RightSidebarService` (shared with the AppShell header button), auto-dismisses on backdrop click/swipe.
 
 ---
 
 ## 6. Development & Run Commands
 
 ### Prerequisites
-- Node.js `>= 18.0.0`
-- npm `>= 9.0.0`
+- Node.js `>= 18`, npm `>= 9`; Python `>= 3.10` (backend venv); Docker Desktop (postgres/redis/qdrant).
 
 ### Commands
-- **Install Dependencies**: `npm install`
-- **Start Local Server**: `npm start` (Runs on `http://localhost:4200`)
-- **Production Build**: `npm run build` (Outputs compile assets to `dist/`)
-- **Environment Setup**: Copy `.env.example` to `.env` (stores environment configurations locally).
+- **Frontend**: `npm install` → `npm start` (port 4200, proxies `/api` → 8001).
+- **Backend** (from `backend/pp-docs-agent`, use the project `.venv`):
+  - Infra: `docker start itu-qdrant itu-postgres itu-redis` (see HANDOFF §2 for the docker-compose gotcha).
+  - Tests: `.venv/Scripts/python -m pytest tests/ -v`
+  - Serve: `PYTHONUTF8=1 HF_HUB_OFFLINE=1 .venv/Scripts/python -m uvicorn app.main:app --port 8001`
+- **Backend docs**: `backend/pp-docs-agent/README.md` (runbook + ADR index), `HANDOFF_当前进度_2026-10-15.md` (live progress + environment gotchas).
 
-For complete API integration, proxy configurations, and streaming response alignment guidelines, refer to the **[INTEGRATION_GUIDE.md](file:///c:/Workspace/PP26/INTEGRATION_GUIDE.md)**.
+---
+
+## 7. Domain Glossary
+
+| Term | Meaning |
+|---|---|
+| **Chunk** | A retrieval unit produced by `scripts/chunker.py` (SectionAwareChunker) — carries `section_path`, `heading_level`, `page`, breadcrumb prefix `[Context Path: ITU PP-22 > …]`. |
+| **Manifest** | `data/processed/manifest.json` — versioned data baseline for corpus–index drift checks (`scripts/checks/verify_baseline.py`). |
+| **SourceDocument** | A cited reference attached to the final SSE chunk; rendered as "References & Cited Documents" cards in chat. |
+| **ChatApiService** | Abstract DI token for all chat data access. Active adapter: `ChatRealApiService`. |
+| **Category filter** | Optional `category` field (resolutions / contributions / constitution / convention) passed to the stream endpoint; backend filters Qdrant payload. Wired end-to-end: pp-documents-agent sends it per session via queryParams, chat-conversation applies it to every message in that conversation. Known edge: sessions reopened from the history panel lose the filter (full-library retrieval). |

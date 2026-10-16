@@ -57,13 +57,23 @@ backend/pp-docs-agent/
 │       ├── chat.py             # ChatRequest, StreamChunk, SourceDocument
 │       └── common.py           # Standard SuccessResponse
 ├── docs/adr/                   # 4 大企业级架构决策记录 (ADR 0001–0004)
-├── tests/                      # Pytest 单元与行为测试用例 (21 passed)
-│   ├── test_agent_nodes.py     # Agent 节点、Prompt 花括号防崩溃、Router 正则提取测试
-│   ├── test_retriever.py       # Qdrant 检索与分类过滤测试
-│   └── test_chat_sources.py    # RAG 引用源 SourceDocument 序列化测试
+├── benchmarks/                 # 评测脚本目录 (R4 使用)
+├── tests/                      # Pytest 单元与行为测试套件 (R2 收尾时 82 passed)
+│   ├── test_agent_nodes.py     # Agent 节点、Prompt 花括号防崩溃、Router 正则提取
+│   ├── test_chat_history.py    # 多轮历史组装、Redis 降级、JWT 密钥校验
+│   ├── test_chat_sources.py    # RAG 引用源 SourceDocument 序列化
+│   ├── test_retriever.py       # Qdrant 检索与分类过滤
+│   ├── test_chunker.py         # 结构感知分块器（14）
+│   ├── test_ingest_ids.py      # 稳定 ID / 增量 upsert / 孤儿清理（15）
+│   ├── test_baseline.py        # manifest 数据基线校验（8）
+│   └── test_embedding_dimension.py # 维度映射与推断（9）
 ├── scripts/
-│   ├── ingest.py               # 离线 PDF/HTML 向量提取入库脚本
-│   └── init_db.py              # PostgreSQL 建表脚本
+│   ├── ingest.py               # 离线 PDF 向量提取入库脚本（结构感知，支持 --full-rebuild）
+│   ├── chunker.py              # SectionAwareChunker 结构感知分块器（ADR 0002）
+│   ├── init_db.py              # PostgreSQL 建表脚本
+│   └── checks/
+│       └── verify_baseline.py  # corpus–index 对齐检查（漂移 exit 1）
+├── data/processed/manifest.json# 数据基线（chunk 快照 + ingest_version）
 ├── requirements.txt            # Python 依赖包配置
 └── README.md                   # 本说明文档
 ```
@@ -126,10 +136,10 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
 ## 🏛️ 架构决策记录 (ADRs)
 
 后端重构与落地路线遵循以下 ADR 指导规范：
-- [ADR 0001: 混合检索与重排序](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0001-hybrid-search-and-reranking.md)
-- [ADR 0002: 结构感知条款切片与面包屑元数据注入](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0002-structured-chunking-and-breadcrumbs.md)
-- [ADR 0003: LangGraph 工作流引导的 ToolCalling Agent 复合架构](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0003-workflow-guided-tool-calling-agent.md)
-- [ADR 0004: Ragas 自动化质量评估套件与黄金数据集](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0004-rag-evaluation-with-ragas-and-golden-dataset.md)
+- [ADR 0001: 混合检索与重排序](docs/adr/0001-hybrid-search-and-reranking.md)
+- [ADR 0002: 结构感知条款切片与面包屑元数据注入](docs/adr/0002-structured-chunking-and-breadcrumbs.md)
+- [ADR 0003: LangGraph 工作流引导的 ToolCalling Agent 复合架构](docs/adr/0003-workflow-guided-tool-calling-agent.md)
+- [ADR 0004: Ragas 自动化质量评估套件与黄金数据集](docs/adr/0004-rag-evaluation-with-ragas-and-golden-dataset.md)
 
 ---
 
@@ -154,3 +164,24 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
   lifespan 关闭；`chat.py` 删除裸 `except: pass`，失败降级为空并打 warning。
 - **R1.4 LLM 单例**：`nodes.get_llm()` 模块级缓存复用。
 - 新增 `tests/test_chat_history.py`（历史组装 / Redis 降级 / JWT 校验三组）。
+
+### 第 2 轮：结构感知切片与元数据体系（ADR 0002 落地，2026-10-15）
+- **R2.1 结构感知分块器**（`scripts/chunker.py`）：按文档类别识别标题层级——
+  Resolutions 识别 `RESOLUTION n`（H1）、条款行 `1 to continue...`（数字+空格+小写）
+  与决议动词行（recalling/resolves/instructs...）；Constitution/Convention 识别
+  独立成行的 `CHAPTER`/`ARTICLE`。每 chunk 注入面包屑
+  `[Context Path: ITU PP-22 > {section_path}]` 并携带 `section_path` /
+  `heading_level` / `page` 元数据。标题命中 <2 自动回退滑窗并告警。
+- **真实 PDF 适配**：目录页过滤（单页 H1 ≥4 + 目录行导符/页码签名双重识别）；
+  条款/ARTICLE 为语义原子不参与小章合并；Basic Texts 面包屑补 doc_title 前缀；
+  Convention 起点按折行标题页探测（封面行内提及不误判）。
+- **R2.2 稳定 ID 与增量更新**：`point_id = hash(source_file::chunk_index::content_hash)`，
+  upsert + 旧 point 快照 + 孤儿清理；`--full-rebuild` 显式全量重建；
+  payload 新增 `section_path`/`heading_level`/`page`/`embedding_model`/`ingest_version`。
+- **R2.3 维度配置化**：`EMBEDDING_DIMENSIONS_MAP`（bge-m3=1024 等），未知模型从实际
+  结果推断并告警；检索端启动时检查 collection 模型与配置一致性，不一致打醒目 WARNING。
+- **R2.4 数据基线**：ingest 落盘 `data/processed/manifest.json`；
+  新增 `scripts/checks/verify_baseline.py`（重新提取分块与基线逐 chunk 比对，
+  漂移时 exit 1）。官方 DOCX 源暂无，记 TODO。
+- 测试：新增 `test_chunker.py`（14）、`test_ingest_ids.py`（15）、
+  `test_baseline.py`（8）、`test_embedding_dimension.py`（9），合计 **82 passed**。

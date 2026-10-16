@@ -22,7 +22,7 @@
 | **Database Migration** | Alembic | DB schema migration management |
 | **Vector Database** | Qdrant (client ≥1.12.0) | Vector similarity search (`query_points` API) |
 | **Session Cache & Memory** | Redis (redis-py ≥5.0) | Session file storage & transient data cache |
-| **AI / Agent Framework** | LangChain (≥0.3.0) & LangGraph (≥0.4.0) | StateGraph execution, Open-AI Chat models |
+| **AI / Agent Framework** | LangChain (≥0.3.0) & LangGraph (≥0.4.0) | StateGraph execution; LLM = Kimi (Moonshot OpenAI-compatible, default `kimi-k2.6`) |
 | **Document Ingestion** | pdfplumber | Pure-Python PDF text extraction |
 
 ---
@@ -98,7 +98,15 @@ backend/pp-docs-agent/
 │   │   ├── embeddings.py    # Local BGE-M3 embeddings (sentence-transformers singleton)
 │   │   ├── retriever.py     # Qdrant vector search wrapper (`query_points`)
 │   │   └── prompts.py       # System prompts for Router, RAG, and Direct nodes
-│   └── ingest.py            # PDF dataset parser & Qdrant vector store builder
+│   └── schemas/             # Pydantic DTOs
+│       ├── chat.py          # ChatRequest, StreamChunk, SourceDocument
+│       └── common.py        # Standard SuccessResponse
+├── scripts/
+│   ├── ingest.py            # PDF dataset parser & Qdrant vector store builder
+│   ├── chunker.py           # SectionAwareChunker (structured chunking, ADR 0002)
+│   ├── init_db.py           # PostgreSQL table initializer
+│   └── checks/verify_baseline.py  # corpus–index drift check
+├── tests/                   # pytest suite (82 passed at R2 sign-off)
 ├── requirements.txt         # Python dependencies
 ├── .env                     # Local environment configurations (API keys, DSNs)
 └── CONTEXT.md               # Context & Architecture documentation (this file)
@@ -151,19 +159,22 @@ backend/pp-docs-agent/
 
 Key architectural decisions made for the production-ready evolution of `pp-docs-agent`:
 
-- [ADR 0001: Hybrid Search & Re-ranking](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0001-hybrid-search-and-reranking.md) — Two-stage retrieval (Dense + BM25 RRF fusion -> BGE-Reranker) to eliminate losses on ITU document/resolution numbers.
-- [ADR 0002: Structured Section Chunking & Breadcrumbs](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0002-structured-chunking-and-breadcrumbs.md) — Heading-aware section splitting with breadcrumb path headers (`[Context Path: ...]`) injected into every chunk.
-- [ADR 0003: Workflow-guided ToolCalling Agent](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0003-workflow-guided-tool-calling-agent.md) — LangGraph StateGraph orchestration combined with bounded LLM Function/Tool Calling nodes.
-- [ADR 0004: Ragas Evaluation & Golden Dataset](file:///c:/Workspace/PP26/backend/pp-docs-agent/docs/adr/0004-rag-evaluation-with-ragas-and-golden-dataset.md) — Quantitative RAG metrics (Faithfulness, Answer Relevance, Context Recall/Precision) with a 50+ item ITU Golden Dataset.
+- [ADR 0001: Hybrid Search & Re-ranking](docs/adr/0001-hybrid-search-and-reranking.md) — Two-stage retrieval (Dense + BM25 RRF fusion -> BGE-Reranker) to eliminate losses on ITU document/resolution numbers.
+- [ADR 0002: Structured Section Chunking & Breadcrumbs](docs/adr/0002-structured-chunking-and-breadcrumbs.md) — Heading-aware section splitting with breadcrumb path headers (`[Context Path: ...]`) injected into every chunk.
+- [ADR 0003: Workflow-guided ToolCalling Agent](docs/adr/0003-workflow-guided-tool-calling-agent.md) — LangGraph StateGraph orchestration combined with bounded LLM Function/Tool Calling nodes.
+- [ADR 0004: Ragas Evaluation & Golden Dataset](docs/adr/0004-rag-evaluation-with-ragas-and-golden-dataset.md) — Quantitative RAG metrics (Faithfulness, Answer Relevance, Context Recall/Precision) with a 50+ item ITU Golden Dataset.
 
 ---
 
 ## 8. Roadmap & Enterprise Production Steps
 
-- [x] **ADR 0001**: Hybrid Search (Dense + BM25) + Re-ranking Architecture
-- [x] **ADR 0002**: Heading-aware Chunking & Breadcrumb Metadata Header Injection
-- [x] **ADR 0003**: LangGraph StateGraph + ToolCalling Agent Architecture
-- [x] **ADR 0004**: Ragas Automated Quality Metrics & Golden Dataset Strategy
+Implementation status (updated 2026-10):
+- [x] **ADR 0002**: Implemented — `scripts/chunker.py` structured chunking + breadcrumb metadata + manifest data baseline (R2, 2026-10-15).
+- [ ] **ADR 0001**: Accepted, not yet implemented — planned for R3 (hybrid dense+BM25, RRF, BGE-Reranker).
+- [ ] **ADR 0003**: Accepted, not yet implemented (ToolCalling agent rework).
+- [ ] **ADR 0004**: Accepted, not yet implemented (Ragas eval + golden dataset, R4).
 - [ ] **Refresh Token Strategy**: Dual-token architecture (Access Token 60min + Refresh Token 7 days with DB/Redis rotation).
 - [ ] **Redis LangGraph Checkpointer**: Integrate `langgraph-checkpoint-redis` for state checkpointing across multi-turn agent graphs.
 - [ ] **Docker Containerization**: Finalize `docker-compose.yml` packaging PostgreSQL, Redis, Qdrant, and FastAPI into unified production deployment.
+
+> 逐轮任务分解与进度坐标见根目录 `HANDOFF_当前进度_2026-10-15.md`（唯一活进度文档）。
