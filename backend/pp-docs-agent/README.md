@@ -58,7 +58,7 @@ backend/pp-docs-agent/
 │       └── common.py           # Standard SuccessResponse
 ├── docs/adr/                   # 4 大企业级架构决策记录 (ADR 0001–0004)
 ├── benchmarks/                 # 评测脚本目录 (R4 使用)
-├── tests/                      # Pytest 单元与行为测试套件 (R2 收尾时 82 passed)
+├── tests/                      # Pytest 单元与行为测试套件 (R2 收尾时 84 passed)
 │   ├── test_agent_nodes.py     # Agent 节点、Prompt 花括号防崩溃、Router 正则提取
 │   ├── test_chat_history.py    # 多轮历史组装、Redis 降级、JWT 密钥校验
 │   ├── test_chat_sources.py    # RAG 引用源 SourceDocument 序列化
@@ -184,4 +184,9 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
   新增 `scripts/checks/verify_baseline.py`（重新提取分块与基线逐 chunk 比对，
   漂移时 exit 1）。官方 DOCX 源暂无，记 TODO。
 - 测试：新增 `test_chunker.py`（14）、`test_ingest_ids.py`（15）、
-  `test_baseline.py`（8）、`test_embedding_dimension.py`（9），合计 **82 passed**。
+  `test_baseline.py`（8）、`test_embedding_dimension.py`（9），合计 **84 passed**。
+- **收尾验证（2026-10-15，commit `77d6ecb`）**：10 chunk 抽查（面包屑/条款边界/
+  页码全部合理）；`verify_baseline` exit 0；端到端注册→登录→category 过滤流式
+  提问通过。验证中发现并修复一处补漏：`SourceDocument` schema 未暴露 R2 新增的
+  `section_path`/`heading_level`/`page`，SSE sources 丢失新字段——已在
+  `app/schemas/chat.py` 与 `app/api/chat.py` 补齐（含向后兼容默认值）。

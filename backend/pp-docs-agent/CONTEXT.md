@@ -106,7 +106,7 @@ backend/pp-docs-agent/
 │   ├── chunker.py           # SectionAwareChunker (structured chunking, ADR 0002)
 │   ├── init_db.py           # PostgreSQL table initializer
 │   └── checks/verify_baseline.py  # corpus–index drift check
-├── tests/                   # pytest suite (82 passed at R2 sign-off)
+├── tests/                   # pytest suite (84 passed at R2 sign-off)
 ├── requirements.txt         # Python dependencies
 ├── .env                     # Local environment configurations (API keys, DSNs)
 └── CONTEXT.md               # Context & Architecture documentation (this file)

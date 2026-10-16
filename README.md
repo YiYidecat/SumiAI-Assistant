@@ -34,7 +34,7 @@ PP26V2.0/
 ├── backend/pp-docs-agent/      # 后端 FastAPI + LangGraph 微服务（见后端 README）
 │   ├── app/                    # agent/ api/ auth/ db/ rag/ schemas/
 │   ├── scripts/                # ingest.py  chunker.py  init_db.py  checks/
-│   ├── tests/                  # pytest 套件（R2 收尾时 82 passed）
+│   ├── tests/                  # pytest 套件（R2 收尾时 84 passed）
 │   ├── docs/adr/               # ADR 0001–0004
 │   └── data/processed/         # manifest.json 数据基线
 ├── PP2026-test/                # Playwright E2E 测试与报告
@@ -65,7 +65,7 @@ npm install && npm start        # http://localhost:4200
 
 ## 📌 当前状态（2026-10）
 
-- **后端**：R0 基线 ✅ / R1 正确性与安全 ✅ / Kimi + 本地 BGE-M3 切换 ✅ / R2 结构感知切片 ✅（ADR 0002 落地，3986 chunks 带面包屑元数据，manifest 基线可回归）。
-- **前端**：已接入真实后端（`ChatRealApiService` + JWT 登录/注册），不再是 mock 驱动。
-- **测试**：后端 pytest 全绿；E2E 见 `PP2026-test/`；前端暂无单元测试运行器。
+- **后端**：R0 基线 ✅ / R1 正确性与安全 ✅ / Kimi + 本地 BGE-M3 切换 ✅ / R2 结构感知切片 ✅（ADR 0002 落地，3986 chunks 带面包屑元数据，manifest 基线可回归，已验证并提交 `77d6ecb`）。
+- **前端**：已接入真实后端（`ChatRealApiService` + JWT 登录/注册）；聊天组件统一经 `ChatApiService` 接缝注入，chat-landing 假会话与 category 过滤链路已修复（`0042436`）。
+- **测试**：后端 pytest 84 全绿；E2E 见 `PP2026-test/`；前端暂无单元测试运行器。
 - **下一步**：R3 混合检索 + RRF + 重排序（ADR 0001），任务摘要见 HANDOFF §4。
