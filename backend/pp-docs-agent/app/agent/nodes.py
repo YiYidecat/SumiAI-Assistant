@@ -5,7 +5,8 @@ from langchain_openai import ChatOpenAI
 
 from app.config import get_settings
 from app.agent.state import AgentState
-from app.rag.retriever import get_retriever
+from app.rag.hybrid_retriever import get_hybrid_retriever
+from app.rag.query_rewriter import rewrite_query
 from app.rag.prompts import (
     RAG_SYSTEM_PROMPT,
     ROUTER_SYSTEM_PROMPT,
@@ -76,21 +77,23 @@ async def router_node(state: AgentState) -> dict:
 
 async def retrieve_node(state: AgentState) -> dict:
     """
-    检索节点：从 Qdrant 中检索与用户问题最相关的文档片段
+    检索节点：混合检索（稠密 + BM25 → RRF 融合 → 精排，ADR 0001）
     """
-    retriever = get_retriever()
-    
+    hybrid = get_hybrid_retriever()
+
+    # 按配置挂载 query 改写器（稠密路用语义 query，稀疏路仍用原始 query）
+    if settings.enable_query_rewrite:
+        hybrid.set_rewriter(lambda q: rewrite_query(q, get_llm()))
+
     # 获取最后一条用户消息
     last_message = state["messages"][-1]
     category = state.get("category")
-    
-    # 执行向量检索
-    docs = await retriever.retrieve(
-        query=last_message.content,
+
+    docs = await hybrid.retrieve(
+        user_query=last_message.content,
         category=category,
-        top_k=5,
     )
-    
+
     return {"retrieved_docs": docs}
 
 

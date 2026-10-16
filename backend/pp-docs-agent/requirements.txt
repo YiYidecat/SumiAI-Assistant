@@ -35,6 +35,10 @@ pydantic-settings>=2.7.0,<3.0.0
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
 sentence-transformers>=3.0.0,<5.0.0
 
+# === Hybrid Search (ADR 0001)：应用层 BM25 稀疏检索 ===
+# rank-bm25：纯 Python 无权重文件，BM25Okapi 用于决议编号/术语精确命中
+rank-bm25>=0.2.2,<1.0.0
+
 # === Redis (for LangGraph checkpointer) ===
 redis>=5.0.0,<6.0.0
 

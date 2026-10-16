@@ -53,7 +53,7 @@ class TestRetrieveNode:
 
     @pytest.mark.asyncio
     async def test_retrieve_node_invokes_retriever(self):
-        """测试 retrieve_node 正确提取末条用户消息并调用检索器"""
+        """测试 retrieve_node 正确提取末条用户消息并调用混合检索器（R3）"""
         mock_retriever = MagicMock()
         mock_docs = [
             {
@@ -77,13 +77,12 @@ class TestRetrieveNode:
             "uploaded_files": [],
         }
 
-        with patch("app.agent.nodes.get_retriever", return_value=mock_retriever):
+        with patch("app.agent.nodes.get_hybrid_retriever", return_value=mock_retriever):
             result = await retrieve_node(state)
 
             mock_retriever.retrieve.assert_awaited_once_with(
-                query="Tell me about cybersecurity in Res 130",
+                user_query="Tell me about cybersecurity in Res 130",
                 category="resolutions",
-                top_k=5,
             )
             assert result["retrieved_docs"] == mock_docs
 

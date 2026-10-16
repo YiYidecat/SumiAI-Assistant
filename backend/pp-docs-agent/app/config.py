@@ -47,6 +47,19 @@ class Settings(BaseSettings):
     max_history_turns: int = 10
     max_message_chars: int = 4000
 
+    # 混合检索与重排序（ADR 0001）
+    hybrid_dense_top_k: int = 20        # 稠密路召回数
+    hybrid_sparse_top_k: int = 20       # BM25 路召回数
+    rrf_k: int = 60                     # RRF 融合平滑因子
+    rerank_top_k: int = 10              # 送入 cross-encoder 精排的候选数
+    final_top_k: int = 5                # 精排后送给 LLM 的文档数
+    rerank_max_chars: int = 512         # 精排评分时的文本截断（CPU 推理延迟控制）
+    rerank_backend: str = "local"       # local (sentence-transformers CPU) / vllm / none
+    rerank_model: str = "BAAI/bge-reranker-v2-m3"
+    vllm_rerank_url: str = ""           # 部署环境 vLLM rerank 服务地址
+    enable_query_rewrite: bool = True
+    query_rewrite_timeout: float = 3.0  # 改写超时（秒），超时降级原始 query
+
     # 运行环境（dev 之外且 debug=false 视为生产模式）
     app_env: str = "dev"
     debug: bool = False

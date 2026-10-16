@@ -190,3 +190,20 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
   提问通过。验证中发现并修复一处补漏：`SourceDocument` schema 未暴露 R2 新增的
   `section_path`/`heading_level`/`page`，SSE sources 丢失新字段——已在
   `app/schemas/chat.py` 与 `app/api/chat.py` 补齐（含向后兼容默认值）。
+
+### 第 3 轮：混合检索 + RRF + 重排序（ADR 0001 落地，2026-10-15）
+- **双路召回**（`app/rag/hybrid_retriever.py`）：稠密 top-20（Qdrant 向量）+
+  应用层 BM25 top-20（`rank-bm25`，语料 = Qdrant 全量 scroll 缓存，ingest 后可
+  `refresh_corpus()` 刷新）→ **RRF k=60** 融合（`app/rag/rrf.py`）。
+- **查询职责分离**（`app/rag/query_rewriter.py`）：稠密路用 LLM 语义改写 query，
+  BM25 稀疏路强制使用用户原始 query；改写 3s 超时/异常降级原始 query。
+- **精排**（`app/rag/reranker.py`）：`RerankerClient` 双后端 local（sentence-
+  transformers CrossEncoder，CPU）/ vllm（部署环境）/ none；逐级降级不丢文档。
+  本地模型经 ModelScope 下载至 `models/bge-reranker-v2-m3`（已 gitignore）。
+- **retrieve_node 接入**：graph 检索节点改走 `get_hybrid_retriever()`，
+  top-10 候选精排后取 top-5 喂给 LLM（`config.py` 新增 R3 参数组可调）。
+- 测试：新增 `test_rrf`(7) / `test_hybrid_retriever`(11) / `test_reranker`(11) /
+  `test_query_rewriter`(6)，`test_agent_nodes` 适配新接口，合计 **117 passed**。
+- 延迟实测（`benchmarks/latency_probe.py`，CPU）：dense ~170ms + BM25 ~20ms +
+  精排 ~2.1s（10 候选×512 字符截断），合计 P50 ≈ 2.3s；端到端"网络安全相关决议"
+  冒烟命中 Resolution 130 ✓。
