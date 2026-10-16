@@ -8,7 +8,7 @@ import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.comp
 import { FileBadgeComponent } from '../../ui/file-badge/file-badge.component';
 import { AutoResizeDirective } from '../../../directives/auto-resize.directive';
 import { IconModule, IconService } from 'carbon-components-angular';
-import { ChatRealApiService } from '../../../services/chat-real-api.service';
+import { ChatApiService } from '../../../services/chat-api.service';
 import { ConversationHistoryPanelComponent } from '../../ui/conversation-history-panel/conversation-history-panel.component';
 import Add16 from '@carbon/icons/es/add/16';
 import Microphone16 from '@carbon/icons/es/microphone/16';
@@ -24,7 +24,7 @@ export class PpDocumentsAgentComponent {
   private readonly landingContent = inject(LandingContentService);
   private readonly iconService    = inject(IconService);
   private readonly router         = inject(Router);
-  private readonly chatApi        = inject(ChatRealApiService);
+  private readonly chatApi        = inject(ChatApiService);
 
   constructor() {
     this.iconService.registerAll([Add16, Microphone16]);

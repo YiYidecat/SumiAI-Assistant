@@ -28,10 +28,10 @@ interface BackendMessage {
  * Connects to the FastAPI pp-docs-agent via Angular HttpClient (REST)
  * and native fetch + ReadableStream (POST-body SSE streaming).
  *
- * To activate: in main.ts, replace
+ * ACTIVE implementation of ChatApiService (bound in main.ts).
+ *
+ * To revert to the in-memory mock for local UI work, swap the binding in main.ts:
  *   { provide: ChatApiService, useExisting: ChatMockService }
- * with
- *   { provide: ChatApiService, useExisting: ChatRealApiService }
  */
 @Injectable({ providedIn: 'root' })
 export class ChatRealApiService extends ChatApiService {

@@ -176,6 +176,20 @@ function greet() {
   }
 
   /**
+   * Mock has no backend — resolves from the in-memory store (or null).
+   */
+  getSessionFromBackend(sessionId: string): Promise<ChatSession | null> {
+    return Promise.resolve(this.chatSessions.get(sessionId) ?? null);
+  }
+
+  /**
+   * Async variant of createSession (the mock ID is definitive immediately).
+   */
+  createSessionAsync(firstQuestion: string): Promise<ChatSession> {
+    return Promise.resolve(this.createSession(firstQuestion));
+  }
+
+  /**
    * Get all sessions (for future sidebar history)
    */
   getAllSessions(): ChatSession[] {
@@ -183,10 +197,24 @@ function greet() {
   }
 
   /**
+   * Mock has no backend — resolves from the in-memory store.
+   */
+  loadAllSessionsFromBackend(): Promise<ChatSession[]> {
+    return Promise.resolve(this.getAllSessions());
+  }
+
+  /**
    * Delete a session
    */
   deleteSession(sessionId: string): void {
     this.chatSessions.delete(sessionId);
+  }
+
+  /**
+   * No-op in mock mode (files are never uploaded anywhere).
+   */
+  uploadFile(_sessionId: string, _file: File): Promise<void> {
+    return Promise.resolve();
   }
 
   /**

@@ -10,7 +10,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { ChatRealApiService } from '../../../services/chat-real-api.service';
+import { ChatApiService } from '../../../services/chat-api.service';
 import { AuthService } from '../../../services/auth.service';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { NotificationService } from '../../../services/notification.service';
@@ -57,7 +57,7 @@ interface DisplayMessage {
 export class ChatConversationComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly chatApi = inject(ChatRealApiService);
+  private readonly chatApi = inject(ChatApiService);
   private readonly auth = inject(AuthService);
   private readonly landingContent = inject(LandingContentService);
   private readonly notificationService = inject(NotificationService);
@@ -70,6 +70,13 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   messages = signal<DisplayMessage[]>([]);
   inputQuery = signal<string>('');
   isStreaming = signal<boolean>(false);
+
+  /**
+   * Optional document category filter for this conversation (set by
+   * pp-documents-agent via queryParams). Applies to every message sent
+   * in this conversation; empty string = full-library retrieval.
+   */
+  private category = '';
 
   exampleQueries: ExampleQuery[] = [];
 
@@ -87,6 +94,10 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
     this.routeSub = this.route.paramMap.subscribe(params => {
       const sessionId = params.get('sessionId') ?? '';
       if (!sessionId) return;
+
+      // Capture the category filter for this conversation (pp-documents-agent
+      // passes it via queryParams; absent = full-library retrieval)
+      this.category = this.route.snapshot.queryParamMap.get('category') ?? '';
 
       // Cancel any active streaming subscription when switching sessions
       this.streamSub?.unsubscribe();
@@ -257,7 +268,7 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
     this.isStreaming.set(true);
     this.scrollToBottom();
 
-    this.streamSub = this.chatApi.sendMessage(this.session.id, content).subscribe({
+    this.streamSub = this.chatApi.sendMessage(this.session.id, content, this.category || undefined).subscribe({
       next: (response) => {
         if (!response.done) {
           // Append chunk to the streaming assistant message

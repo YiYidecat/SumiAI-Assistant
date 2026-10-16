@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LandingContentService } from '../../../services/landing-content.service';
-import { ChatMockService } from '../../../services/chat-mock.service';
+import { ChatApiService } from '../../../services/chat-api.service';
 import { ExampleQuery } from '../../../models';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
@@ -22,7 +22,7 @@ import ChevronSortDown16 from '@carbon/icons/es/chevron--sort--down/16';
 })
 export class ChatLandingComponent {
   private readonly landingContent = inject(LandingContentService);
-  private readonly chatMock = inject(ChatMockService);
+  private readonly chatApi = inject(ChatApiService);
   private readonly iconService = inject(IconService);
   private readonly router = inject(Router);
 
@@ -33,16 +33,29 @@ export class ChatLandingComponent {
   searchQuery = signal<string>('');
   content = this.landingContent.getChatLandingContent();
 
+  /** Whether a session creation call is in-flight */
+  readonly isSending = signal(false);
+
   onSend(): void {
     const query = this.searchQuery().trim();
-    if (!query) return;
+    if (!query || this.isSending()) return;
 
-    // Create a new session and navigate to the conversation page
-    const session = this.chatMock.createSession(query);
-    // Pass the first question via state so the conversation page can send it immediately
-    void this.router.navigate(['/ai-agent/chat', session.id], {
-      state: { firstQuestion: query },
-    });
+    this.isSending.set(true);
+
+    // Create the session on the real backend, then navigate with its real ID.
+    // The first question is passed via queryParams — the conversation page
+    // reads `initialMessage` and sends it automatically.
+    this.chatApi
+      .createSessionAsync(query)
+      .then(session => {
+        void this.router.navigate(['/ai-agent/chat', session.id], {
+          queryParams: { initialMessage: query },
+        });
+      })
+      .catch(err => {
+        console.error('[ChatLanding] Failed to create session:', err);
+        this.isSending.set(false);
+      });
   }
 
   droppedFiles = signal<File[]>([]);

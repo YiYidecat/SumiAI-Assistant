@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { ChatRealApiService } from '../../../services/chat-real-api.service';
+import { ChatApiService } from '../../../services/chat-api.service';
 import { ChatSession } from '../../../models';
 
 @Component({
@@ -19,7 +19,7 @@ import { ChatSession } from '../../../models';
   styleUrl: './conversation-history-panel.component.css',
 })
 export class ConversationHistoryPanelComponent implements OnInit {
-  private readonly chatApi = inject(ChatRealApiService);
+  private readonly chatApi = inject(ChatApiService);
   private readonly router  = inject(Router);
 
   /** ID of the session currently open — highlighted in the list */
