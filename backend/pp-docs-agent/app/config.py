@@ -60,6 +60,12 @@ class Settings(BaseSettings):
     enable_query_rewrite: bool = True
     query_rewrite_timeout: float = 3.0  # 改写超时（秒），超时降级原始 query
 
+    # LLM-as-a-Judge（ADR 0004）：judge 应与生成模型错开；
+    # 留空则同 vendor 不同角色（本地仅有 Kimi API 的妥协）
+    judge_model: str = ""
+    judge_api_key: str = ""
+    judge_base_url: str = ""
+
     # 运行环境（dev 之外且 debug=false 视为生产模式）
     app_env: str = "dev"
     debug: bool = False

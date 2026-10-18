@@ -1,0 +1,374 @@
+{
+  "n_queries": 36,
+  "elapsed_s": 1945.3,
+  "splits": {
+    "holdout": {
+      "n": 36,
+      "faithfulness": 4.935,
+      "relevance": 4.903,
+      "completeness": 4.323
+    }
+  },
+  "details": [
+    {
+      "id": "gd-037",
+      "split": "holdout",
+      "question": "What is the name of the annual day that paragraph 2 encourages observing through telecommunication/ICT activities related to accessibility?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-038",
+      "split": "holdout",
+      "question": "In which city was the 2022 revision of Resolution 48 adopted?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-039",
+      "split": "holdout",
+      "question": "Which city is mentioned in the designation of the revised resolution in the excerpt?",
+      "scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 1
+      }
+    },
+    {
+      "id": "gd-040",
+      "split": "holdout",
+      "question": "What is the number of the ITU resolution revised in Bucharest, 2022, as indicated in the excerpt?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 1
+      }
+    },
+    {
+      "id": "gd-041",
+      "split": "holdout",
+      "question": "What does clause 4 of Resolution 180 (Rev. Bucharest, 2022) resolve concerning IPv6 deployment?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-042",
+      "split": "holdout",
+      "question": "What does the recalling section of Resolution 179 (Rev. Bucharest, 2022) recall regarding international child protection instruments and State obligations?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-043",
+      "split": "holdout",
+      "question": "What does clause 14 of Resolution 25 (Rev. Bucharest, 2022) resolve regarding human and financial resources in regional and area offices?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-044",
+      "split": "holdout",
+      "question": "What does clause 11 of Resolution 179 (Rev. Bucharest, 2022) resolve regarding the role of communities and civil-society organizations in child online protection?",
+      "scores": {
+        "faithfulness": null,
+        "relevance": null,
+        "completeness": null
+      }
+    },
+    {
+      "id": "gd-045",
+      "split": "holdout",
+      "question": "Which international organizations does the ITU cooperate with on EMF exposure guidelines under Resolution 176, and what is its role in raising awareness among the membership and the public?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-046",
+      "split": "holdout",
+      "question": "How does the ITU Young ICT Policy Leaders initiative support youth participation in ITU conferences?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-047",
+      "split": "holdout",
+      "question": "What does Resolution 135 identify as necessary for ITU to advance the 2030 Agenda for Sustainable Development and better support developing countries?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 4,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-048",
+      "split": "holdout",
+      "question": "Under Resolution 135, to whom and how often must a report on implementation be submitted, and what should it cover?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-049",
+      "split": "holdout",
+      "question": "What is the title of Article 47 in Chapter VII of the ITU Constitution (2023 Edition)?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-050",
+      "split": "holdout",
+      "question": "What is the title of Article 49 in Chapter VIII of the ITU Constitution (2023 Edition)?",
+      "scores": {
+        "faithfulness": null,
+        "relevance": null,
+        "completeness": null
+      }
+    },
+    {
+      "id": "gd-051",
+      "split": "holdout",
+      "question": "What document reference number appears alongside the provisions on world telecommunication standardization assemblies in this excerpt?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-052",
+      "split": "holdout",
+      "question": "Which article of the ITU Constitution is referenced in paragraph 37 concerning services exempted from the obligations imposed on Member States?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-053",
+      "split": "holdout",
+      "question": "What does Article 7 of the ITU Constitution establish about the structure of the Union?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-054",
+      "split": "holdout",
+      "question": "What does this section establish regarding the defraying of regional conference expenses and the choice of class of contribution for Union expenses?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 2
+      }
+    },
+    {
+      "id": "gd-055",
+      "split": "holdout",
+      "question": "What does this article establish regarding the General Rules of conferences, assemblies and meetings of the Union?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 4,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-056",
+      "split": "holdout",
+      "question": "What does Article 39 of the ITU Constitution stipulate regarding Member States' obligations concerning infringements?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-057",
+      "split": "holdout",
+      "question": "What does Article 36 of the ITU Constitution state regarding Member State responsibility to users of international telecommunication services for damages?",
+      "scores": {
+        "faithfulness": null,
+        "relevance": null,
+        "completeness": null
+      }
+    },
+    {
+      "id": "gd-058",
+      "split": "holdout",
+      "question": "In which document are the functions of the Director of the Radiocommunication Bureau specified?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-059",
+      "split": "holdout",
+      "question": "What are the stated purposes of the Union under Article 1 of the ITU Constitution?",
+      "scores": {
+        "faithfulness": 4,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-060",
+      "split": "holdout",
+      "question": "How does a non-signatory Member State accede to the ITU Constitution and Convention, and when does the accession become effective?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-061",
+      "split": "holdout",
+      "question": "According to this excerpt, which article of the Constitution contains the relevant language provisions referred to in Nos. 494 and 495?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-062",
+      "split": "holdout",
+      "question": "Under which number of this Convention is the financial operating report prepared by the Secretary-General?",
+      "scores": {
+        "faithfulness": null,
+        "relevance": null,
+        "completeness": null
+      }
+    },
+    {
+      "id": "gd-063",
+      "split": "holdout",
+      "question": "Under Rule 20.5 of the ITU Convention (2023 Edition), how many speakers are allowed to oppose a motion for suspension or adjournment of a meeting?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-064",
+      "split": "holdout",
+      "question": "According to paragraph 34 of the excerpt, what is the minimum fraction of Member States that must individually address requests to the Secretary-General to convene a world conference?",
+      "scores": {
+        "faithfulness": null,
+        "relevance": null,
+        "completeness": null
+      }
+    },
+    {
+      "id": "gd-065",
+      "split": "holdout",
+      "question": "What does Article 17 of the ITU Convention (2023 Edition) stipulate regarding telecommunication development study groups and inter-sectoral coordination?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-066",
+      "split": "holdout",
+      "question": "What does this section of the ITU Convention establish regarding the election of Member States by region?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-067",
+      "split": "holdout",
+      "question": "What does Article 42 of the ITU Convention stipulate regarding the hierarchy between the Constitution, the Convention, the General Rules, and Sector working procedures?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-068",
+      "split": "holdout",
+      "question": "What does this clause stipulate regarding the Telecommunication Standardization Sector's functions?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 1
+      }
+    },
+    {
+      "id": "gd-069",
+      "split": "holdout",
+      "question": "What are the limitations on the agenda and decisions of a regional radiocommunication conference concerning instructions to the Radio Regulations Board and the Radiocommunication Bureau?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    },
+    {
+      "id": "gd-070",
+      "split": "holdout",
+      "question": "If one party fails to appoint an arbitrator within three months of notification of compulsory arbitration under Article 41, who may make the appointment?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 1
+      }
+    },
+    {
+      "id": "gd-071",
+      "split": "holdout",
+      "question": "What does Article 13 provide concerning the functions and limits of a world telecommunication standardization assembly?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 3
+      }
+    },
+    {
+      "id": "gd-072",
+      "split": "holdout",
+      "question": "Our government reserved its right to make reservations when signing the final acts. Until when may we make reservations concerning an amendment to the ITU Constitution or Convention?",
+      "scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
+      }
+    }
+  ]
+}

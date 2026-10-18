@@ -1,0 +1,1273 @@
+[
+  {
+    "id": "gd-001",
+    "split": "tune",
+    "category": "resolutions",
+    "question_type": "exact_lookup",
+    "question": "In which city and year was Resolution 208 revised, according to the excerpt?",
+    "reference_answer": "Bucharest, 2022.",
+    "gold_chunk_ids": [
+      301108929054522164
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 208 (REV. BUCHAREST, 2022) > resolves > 3"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1851,
+    "page": 392
+  },
+  {
+    "id": "gd-002",
+    "split": "tune",
+    "category": "resolutions",
+    "question_type": "exact_lookup",
+    "question": "What is the number of the resolution adopted at the Bucharest 2022 conference mentioned in the excerpt?",
+    "reference_answer": "Resolution 219.",
+    "gold_chunk_ids": [
+      1293676295660221354
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 219 (BUCHAREST, 2022) > considering"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1971,
+    "page": 417
+  },
+  {
+    "id": "gd-003",
+    "split": "tune",
+    "category": "resolutions",
+    "question_type": "exact_lookup",
+    "question": "In which city and year was the resolution in the excerpt revised?",
+    "reference_answer": "Bucharest, 2022.",
+    "gold_chunk_ids": [
+      537316421606512231
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 209 (REV. BUCHAREST, 2022) > resolves > 2"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1865,
+    "page": 395
+  },
+  {
+    "id": "gd-004",
+    "split": "tune",
+    "category": "resolutions",
+    "question_type": "exact_lookup",
+    "question": "In which city was Resolution 167 revised in 2022?",
+    "reference_answer": "Bucharest.",
+    "gold_chunk_ids": [
+      394624942445823185
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 167 (REV. BUCHAREST, 2022) > considering"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1158,
+    "page": 271
+  },
+  {
+    "id": "gd-005",
+    "split": "tune",
+    "category": "resolutions",
+    "question_type": "clause_location",
+    "question": "What does the recalling clause of Resolution 131 (Rev. Bucharest, 2022) establish regarding telecommunication/ICT statistics and development?",
+    "reference_answer": "It recalls Resolution 8 (Rev. Kigali, 2022) on collection and dissemination of information and statistics, recognizing the critical importance of ICT for development, the urgent need for national ICT plans, and the pressing need for access/usage measurements for all citizens, especially remote residents.",
+    "gold_chunk_ids": [
+      305996602535650085
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 131 (REV. BUCHAREST, 2022) > recalling"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 709,
+    "page": 180
+  },
+  {
+    "id": "gd-006",
+    "split": "tune",
+    "category": "resolutions",
+    "question_type": "clause_location",
+    "question": "What does the 'noting' clause under Resolution 77 (Rev. Bucharest, 2022) stipulate?",
+    "reference_answer": "It notes Council Decision 623 set WRC-23, RA-23 and CPM27-1 dates in Dubai, and that external auditor's reports should normally be available to the Council prior to its sessions.",
+    "gold_chunk_ids": [
+      1607907106410160658
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 77 (REV. BUCHAREST, 2022) > noting"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 419,
+    "page": 127
+  },
+  {
+    "id": "gd-007",
+    "split": "tune",
+    "category": "resolutions",
+    "question_type": "clause_location",
+    "question": "What does clause 3 under the resolves section of Resolution 204 (Rev. Bucharest, 2022) stipulate regarding digital financial inclusion?",
+    "reference_answer": "It resolves to continue efforts to support relevant stakeholders in raising awareness of digital financial inclusion.",
+    "gold_chunk_ids": [
+      727000791419865478
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 204 (REV. BUCHAREST, 2022) > resolves > 3"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1778,
+    "page": 378
+  },
+  {
+    "id": "gd-008",
+    "split": "tune",
+    "category": "resolutions",
+    "question_type": "clause_location",
+    "question": "What does Resolution 182 (Rev. Bucharest, 2022) establish or address?",
+    "reference_answer": "It establishes the role of telecommunications/information and communication technologies in regard to climate change and the protection of the environment.",
+    "gold_chunk_ids": [
+      709283129671519868
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 182 (REV. BUCHAREST, 2022)"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1420,
+    "page": 315
+  },
+  {
+    "id": "gd-009",
+    "split": "tune",
+    "category": "resolutions",
+    "question_type": "semantic",
+    "question": "Which previous Plenipotentiary and WTDC resolutions, UN instruments, and ITU Constitution provisions does Resolution 125 (Rev. Bucharest, 2022) recall?",
+    "reference_answer": "It recalls previous Resolutions 125, 99 and 32; WTDC Resolutions 18 on Palestine; the UN Charter and Universal Declaration of Human Rights; and Constitution Nos. 6 and 7 on extending telecommunication benefits and peaceful relations.",
+    "gold_chunk_ids": [
+      734624014820481368,
+      7752197491522314040,
+      8965035525460127347
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 125 (REV. BUCHAREST, 2022) > recalling"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 561,
+    "page": 157
+  },
+  {
+    "id": "gd-010",
+    "split": "tune",
+    "category": "resolutions",
+    "question_type": "semantic",
+    "question": "What does Resolution 177 resolve to do under Pillars 3 and 4 of the C&I Programme Action Plan?",
+    "reference_answer": "Under Pillars 3 and 4, it resolves to raise awareness of C&I programmes for certain IoT devices, and to provide capacity building on technical regulations and compliance testing to support developers, including SMEs and youth, in designing telecommunication/ICT equipment to access local, regional and global markets.",
+    "gold_chunk_ids": [
+      1694163949353437079,
+      3634901817086427605,
+      4192593319584405901,
+      5355755728492451375,
+      5590319797502372660,
+      8671852125548581917
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 177 (REV. BUCHAREST, 2022) > resolves > 4"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1302,
+    "page": 298
+  },
+  {
+    "id": "gd-011",
+    "split": "tune",
+    "category": "resolutions",
+    "question_type": "semantic",
+    "question": "What does Resolution 215 recognize as the role of telecommunications/ICTs in addressing the COVID-19 pandemic and future health crises?",
+    "reference_answer": "It recognizes that expanding affordable, high-quality, sustainable and inclusive telecommunications/ICT access and connectivity, ensuring access to relevant information, and advancing digital inclusion and skills are critical to mitigating the effects of the COVID-19 pandemic and future pandemics.",
+    "gold_chunk_ids": [
+      662955458579109008,
+      3110866632632518559
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 215 (BUCHAREST, 2022) > recognizing"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1907,
+    "page": 405
+  },
+  {
+    "id": "gd-012",
+    "split": "tune",
+    "category": "resolutions",
+    "question_type": "semantic",
+    "question": "Which specific organizations and funds should be brought to the attention of Resolution 139 to facilitate its implementation?",
+    "reference_answer": "UNDP, IBRD, UN-OHRLLS, the UN Chief Executives Board for Coordination, and regional and national development funds.",
+    "gold_chunk_ids": [
+      173494587659555204,
+      5484512845382518656,
+      6460819197725332972,
+      8281645936768000721,
+      8655091143047138642,
+      9098187548207891288
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 139 (REV. BUCHAREST, 2022) > resolves > 1"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 913,
+    "page": 221
+  },
+  {
+    "id": "gd-013",
+    "split": "tune",
+    "category": "constitution",
+    "question_type": "exact_lookup",
+    "question": "What is the heading of Article 5 in the provided excerpt from the ITU Constitution (2023 Edition)?",
+    "reference_answer": "Definitions.",
+    "gold_chunk_ids": [
+      2305344126997506005
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER I > ARTICLE 5"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 13,
+    "page": 39
+  },
+  {
+    "id": "gd-014",
+    "split": "tune",
+    "category": "constitution",
+    "question_type": "exact_lookup",
+    "question": "According to No. 209 of the ITU Constitution (2023 Edition), for how many years from the date of entry into force may a signatory Member State enjoy the rights conferred in Nos. 25 to 28 without having deposited an instrument of ratification?",
+    "reference_answer": "Two years.",
+    "gold_chunk_ids": [
+      1939009388656130876
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER IX > ARTICLE 52"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 90,
+    "page": 82
+  },
+  {
+    "id": "gd-015",
+    "split": "tune",
+    "category": "constitution",
+    "question_type": "exact_lookup",
+    "question": "What is the title of Article 48 in the provided excerpt from the ITU Constitution (2023 Edition)?",
+    "reference_answer": "Installations for National Defence Services",
+    "gold_chunk_ids": [
+      3835812360718163866
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER VII > ARTICLE 48"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 86,
+    "page": 79
+  },
+  {
+    "id": "gd-016",
+    "split": "tune",
+    "category": "constitution",
+    "question_type": "exact_lookup",
+    "question": "What is the paragraph number in the excerpt that states the respective duties of the radiocommunication study groups and advisory group are specified in the Convention?",
+    "reference_answer": "102.",
+    "gold_chunk_ids": [
+      2734549874826342147
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER II > ARTICLE 15"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 36,
+    "page": 53
+  },
+  {
+    "id": "gd-017",
+    "split": "tune",
+    "category": "constitution",
+    "question_type": "clause_location",
+    "question": "What does Article 46 of the ITU Constitution stipulate regarding distress calls and messages?",
+    "reference_answer": "It stipulates that radio stations must accept, with absolute priority, distress calls and messages regardless of origin, reply in the same manner, and immediately take such action as may be required.",
+    "gold_chunk_ids": [
+      1713356837230684714
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER VII > ARTICLE 46"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 84,
+    "page": 78
+  },
+  {
+    "id": "gd-018",
+    "split": "tune",
+    "category": "constitution",
+    "question_type": "clause_location",
+    "question": "What does this section of the ITU Constitution stipulate regarding the members of the Radio Regulations Board?",
+    "reference_answer": "It stipulates that Board members are elected individually from candidates proposed by Member States (one each), cannot share nationality with the Radiocommunication Bureau Director, and that equitable geographical distribution and No. 93 principles be considered; other provisions are in the Convention.",
+    "gold_chunk_ids": [
+      920529887071791041
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER I > ARTICLE 9"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 21,
+    "page": 44
+  },
+  {
+    "id": "gd-019",
+    "split": "tune",
+    "category": "constitution",
+    "question_type": "clause_location",
+    "question": "What does this clause stipulate concerning the Rules of Procedure for frequency assignment registration and the Bureau's additional duties?",
+    "reference_answer": "It stipulates that Rules of Procedure shall be used by the Director and Bureau to register frequency assignments under the Radio Regulations, developed transparently with administration comment, with unresolved matters submitted to the next world radiocommunication conference, and prescribes additional frequency assignment duties.",
+    "gold_chunk_ids": [
+      460692078207194822
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER II > ARTICLE 14"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 33,
+    "page": 51
+  },
+  {
+    "id": "gd-020",
+    "split": "tune",
+    "category": "constitution",
+    "question_type": "clause_location",
+    "question": "What right do Member States reserve concerning regional telecommunication matters under Article 43 of the ITU Constitution?",
+    "reference_answer": "Member States reserve the right to convene regional conferences, make regional arrangements, and form regional organizations to settle regional telecommunication questions, provided these do not conflict with the Constitution or Convention.",
+    "gold_chunk_ids": [
+      844949409486805220
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER VI > ARTICLE 43"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 81,
+    "page": 76
+  },
+  {
+    "id": "gd-021",
+    "split": "tune",
+    "category": "constitution",
+    "question_type": "semantic",
+    "question": "What is the membership procedure for a non-UN Member State wishing to accede to the ITU?",
+    "reference_answer": "A non-UN State must apply for ITU membership, obtain approval by two-thirds of Member States, and accede to the Constitution and Convention under Article 53. Between conferences, the Secretary-General consults members, and no reply within four months counts as abstention.",
+    "gold_chunk_ids": [
+      2670607030958880102,
+      5469312815035802661
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER I > ARTICLE 2"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 7,
+    "page": 36
+  },
+  {
+    "id": "gd-022",
+    "split": "tune",
+    "category": "constitution",
+    "question_type": "semantic",
+    "question": "What requirements must world telecommunication standardization assemblies follow when adopting resolutions and decisions?",
+    "reference_answer": "Decisions must conform to the Constitution, Convention and Administrative Regulations, and assemblies must consider financial implications while avoiding expenditure exceeding limits set by the Plenipotentiary Conference.",
+    "gold_chunk_ids": [
+      45874481098291970
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER III > ARTICLE 18"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 40,
+    "page": 55
+  },
+  {
+    "id": "gd-023",
+    "split": "tune",
+    "category": "constitution",
+    "question_type": "semantic",
+    "question": "Under Article 6, what obligations do Member States have regarding compliance with the Constitution, the Convention and the Administrative Regulations for their own telecommunication offices and for authorized operating agencies?",
+    "reference_answer": "Member States must abide by the Constitution, Convention and Administrative Regulations in their relevant offices and stations, and take necessary steps to impose observance of these provisions upon authorized operating agencies engaging in international services or capable of causing harmful interference.",
+    "gold_chunk_ids": [
+      3568179584285294184
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER I > ARTICLE 6"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 14,
+    "page": 40
+  },
+  {
+    "id": "gd-024",
+    "split": "tune",
+    "category": "constitution",
+    "question_type": "semantic",
+    "question": "In case of a discrepancy or dispute between the official language versions of an ITU document, which text prevails?",
+    "reference_answer": "The French text shall prevail.",
+    "gold_chunk_ids": [
+      2960556587865344326
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER V > ARTICLE 29"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 65,
+    "page": 70
+  },
+  {
+    "id": "gd-025",
+    "split": "tune",
+    "category": "convention",
+    "question_type": "exact_lookup",
+    "question": "Which article in the ITU Convention (2023 Edition) contains the provisions on credentials for conferences?",
+    "reference_answer": "Article 31.",
+    "gold_chunk_ids": [
+      428719445987444640
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER II > ARTICLE 31"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 121,
+    "page": 166
+  },
+  {
+    "id": "gd-026",
+    "split": "tune",
+    "category": "convention",
+    "question_type": "exact_lookup",
+    "question": "Which article of the ITU Convention (2023 Edition) contains the provisions on Telecommunication Development Study Groups?",
+    "reference_answer": "Article 17.",
+    "gold_chunk_ids": [
+      1634261116667874283
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER I > ARTICLE 17"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 87,
+    "page": 147
+  },
+  {
+    "id": "gd-027",
+    "split": "tune",
+    "category": "convention",
+    "question_type": "exact_lookup",
+    "question": "According to the context path, which article of the ITU Convention (2023 Edition) is contained in this excerpt?",
+    "reference_answer": "Article 25.",
+    "gold_chunk_ids": [
+      575172921652603130
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER II > ARTICLE 25"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 119,
+    "page": 164
+  },
+  {
+    "id": "gd-028",
+    "split": "tune",
+    "category": "convention",
+    "question_type": "exact_lookup",
+    "question": "How many speakers are permitted to oppose a motion for suspension or adjournment of a meeting before the motion is put to the vote?",
+    "reference_answer": "Two speakers.",
+    "gold_chunk_ids": [
+      182499666428356496
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER II"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 192,
+    "page": 210
+  },
+  {
+    "id": "gd-029",
+    "split": "tune",
+    "category": "convention",
+    "question_type": "clause_location",
+    "question": "What does this section of Article 3 establish regarding the convening of world and regional radiocommunication conferences?",
+    "reference_answer": "It stipulates how world and regional radiocommunication conferences are convened, including by Plenipotentiary Conference decision, previous conference or assembly recommendation approved by the Council, request of at least one-quarter of Member States, or proposal of the Council.",
+    "gold_chunk_ids": [
+      618724007025411638
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER I > ARTICLE 3"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 10,
+    "page": 104
+  },
+  {
+    "id": "gd-030",
+    "split": "tune",
+    "category": "convention",
+    "question_type": "clause_location",
+    "question": "What does this clause of Article 15 instruct the Telecommunication Standardization Sector to do concerning information received from administrations and data exchanged with Member States and Sector Members?",
+    "reference_answer": "It stipulates that the Sector shall process information from administrations for publication, and exchange, prepare, keep up to date documents and databases with Member States and Sector Members, arranging publication in the Union’s languages.",
+    "gold_chunk_ids": [
+      333263415106107247
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER I > ARTICLE 15"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 79,
+    "page": 143
+  },
+  {
+    "id": "gd-031",
+    "split": "tune",
+    "category": "convention",
+    "question_type": "clause_location",
+    "question": "What does Article 20 stipulate regarding the participation of non-Sector organizations and Associates in study groups, and the distribution of final reports?",
+    "reference_answer": "It allows Bureau Directors to invite non-Sector organizations to study specific matters, permits Associates to participate without decision-making or liaison activities, and requires final reports to be sent at least one month before the next conference session.",
+    "gold_chunk_ids": [
+      1041823734044253153
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER I > ARTICLE 20"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 111,
+    "page": 159
+  },
+  {
+    "id": "gd-032",
+    "split": "tune",
+    "category": "convention",
+    "question_type": "clause_location",
+    "question": "What does Article 37 of the ITU Convention stipulate regarding the rendering and settlement of international accounts?",
+    "reference_answer": "It stipulates that settlements of international accounts are current transactions to be effected per international obligations or Administrative Regulations, requires administrations to agree on debits and credits, and mandates statements of accounts be drawn up per Administrative Regulations.",
+    "gold_chunk_ids": [
+      863157616069955076
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER V > ARTICLE 37"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 143,
+    "page": 178
+  },
+  {
+    "id": "gd-033",
+    "split": "tune",
+    "category": "convention",
+    "question_type": "semantic",
+    "question": "What disputes does the Optional Protocol on compulsory settlement cover?",
+    "reference_answer": "Disputes relating to the ITU Constitution, the ITU Convention, and the Administrative Regulations.",
+    "gold_chunk_ids": [
+      845011164865672984,
+      4015216214851155326,
+      8640592275684201149
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER IV"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 226,
+    "page": 231
+  },
+  {
+    "id": "gd-034",
+    "split": "tune",
+    "category": "convention",
+    "question_type": "semantic",
+    "question": "Until when may my government make reservations regarding an amendment to the Constitution or Convention adopted at this plenipotentiary conference?",
+    "reference_answer": "Until its instrument of ratification, acceptance, approval of or accession to the amendment is deposited with the Secretary-General.",
+    "gold_chunk_ids": [
+      858993778597230761,
+      5018302500110989394,
+      6013448355446738168,
+      8997559648604211991
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER II > ARTICLE 32"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 129,
+    "page": 170
+  },
+  {
+    "id": "gd-035",
+    "split": "tune",
+    "category": "convention",
+    "question_type": "semantic",
+    "question": "What are the functions and limitations of the radiocommunication study groups under Article 11 of the ITU Convention?",
+    "reference_answer": "They study spectrum/orbits, radio systems, station operation and safety; prepare conference reports on technical, operational and procedural matters; and generally avoid economic questions unless comparing technical or operational alternatives.",
+    "gold_chunk_ids": [
+      1692513269023744902,
+      5226560680907661097,
+      5730256408816848408,
+      5738881718216053276,
+      6974974516977857007,
+      7672684453332644781,
+      9141695710171598592
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER I > ARTICLE 11"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 54,
+    "page": 129
+  },
+  {
+    "id": "gd-036",
+    "split": "tune",
+    "category": "convention",
+    "question_type": "semantic",
+    "question": "Can a Member State refuse private telegrams in secret language, and must it still allow such telegrams to transit its territory?",
+    "reference_answer": "Yes, a Member State may refuse private telegrams in secret language by notifying the Secretary-General, but it must let them pass in transit, except where service is suspended under Article 35 of the Constitution.",
+    "gold_chunk_ids": [
+      771706107975701275
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER V > ARTICLE 40"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 147,
+    "page": 180
+  },
+  {
+    "id": "gd-037",
+    "split": "holdout",
+    "category": "resolutions",
+    "question_type": "exact_lookup",
+    "question": "What is the name of the annual day that paragraph 2 encourages observing through telecommunication/ICT activities related to accessibility?",
+    "reference_answer": "International Day of Persons with Disabilities",
+    "gold_chunk_ids": [
+      1862775738168883257
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 175 (REV. BUCHAREST, 2022) > resolves > 2"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1249,
+    "page": 289
+  },
+  {
+    "id": "gd-038",
+    "split": "holdout",
+    "category": "resolutions",
+    "question_type": "exact_lookup",
+    "question": "In which city was the 2022 revision of Resolution 48 adopted?",
+    "reference_answer": "Bucharest.",
+    "gold_chunk_ids": [
+      1469481464369942247
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 48 (REV. BUCHAREST, 2022) > resolves > 1"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 158,
+    "page": 60
+  },
+  {
+    "id": "gd-039",
+    "split": "holdout",
+    "category": "resolutions",
+    "question_type": "exact_lookup",
+    "question": "Which city is mentioned in the designation of the revised resolution in the excerpt?",
+    "reference_answer": "Bucharest",
+    "gold_chunk_ids": [
+      158646729311435283
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 130 (REV. BUCHAREST, 2022) > resolves > 10"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 693,
+    "page": 178
+  },
+  {
+    "id": "gd-040",
+    "split": "holdout",
+    "category": "resolutions",
+    "question_type": "exact_lookup",
+    "question": "What is the number of the ITU resolution revised in Bucharest, 2022, as indicated in the excerpt?",
+    "reference_answer": "Resolution 196.",
+    "gold_chunk_ids": [
+      1396877461069338848
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 196 (REV. BUCHAREST, 2022) > resolves > 2"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1605,
+    "page": 350
+  },
+  {
+    "id": "gd-041",
+    "split": "holdout",
+    "category": "resolutions",
+    "question_type": "clause_location",
+    "question": "What does clause 4 of Resolution 180 (Rev. Bucharest, 2022) resolve concerning IPv6 deployment?",
+    "reference_answer": "It resolves to develop statistics on IPv6 deployment progress, based on information compiled regionally through collaboration with regional organizations, including RIRs.",
+    "gold_chunk_ids": [
+      1297415923795600499
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 180 (REV. BUCHAREST, 2022) > resolves > 4"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1409,
+    "page": 313
+  },
+  {
+    "id": "gd-042",
+    "split": "holdout",
+    "category": "resolutions",
+    "question_type": "clause_location",
+    "question": "What does the recalling section of Resolution 179 (Rev. Bucharest, 2022) recall regarding international child protection instruments and State obligations?",
+    "reference_answer": "It recalls the UN Convention on the Rights of the Child, relevant UN resolutions on child protection, and States Parties' obligations under Article 34 to protect children from sexual exploitation and abuse, and Article 10 of the Optional Protocol.",
+    "gold_chunk_ids": [
+      905282012645395509
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 179 (REV. BUCHAREST, 2022) > recalling"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1327,
+    "page": 302
+  },
+  {
+    "id": "gd-043",
+    "split": "holdout",
+    "category": "resolutions",
+    "question_type": "clause_location",
+    "question": "What does clause 14 of Resolution 25 (Rev. Bucharest, 2022) resolve regarding human and financial resources in regional and area offices?",
+    "reference_answer": "It resolves to strive to increase human and financial resources in regional and area offices for implementing regional initiatives, to the extent practicable, within the limits of budgetary resources.",
+    "gold_chunk_ids": [
+      1669244496253659987
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 25 (REV. BUCHAREST, 2022) > resolves > 14"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 71,
+    "page": 45
+  },
+  {
+    "id": "gd-044",
+    "split": "holdout",
+    "category": "resolutions",
+    "question_type": "clause_location",
+    "question": "What does clause 11 of Resolution 179 (Rev. Bucharest, 2022) resolve regarding the role of communities and civil-society organizations in child online protection?",
+    "reference_answer": "It resolves to involve communities and civil-society organizations in child online protection initiatives, socialization and campaigns.",
+    "gold_chunk_ids": [
+      1909486040780715358
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 179 (REV. BUCHAREST, 2022) > resolves > 11"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1383,
+    "page": 308
+  },
+  {
+    "id": "gd-045",
+    "split": "holdout",
+    "category": "resolutions",
+    "question_type": "semantic",
+    "question": "Which international organizations does the ITU cooperate with on EMF exposure guidelines under Resolution 176, and what is its role in raising awareness among the membership and the public?",
+    "reference_answer": "The ITU will continue to cooperate with WHO, ICNIRP, IEEE and other relevant organizations on EMF guidelines and limits, and will raise awareness and disseminate information to the membership and public about human exposure to EMF from radiocommunication and non-radiocommunication sources.",
+    "gold_chunk_ids": [
+      1091767635318177672,
+      2473637669080534452,
+      8650039978365664329
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 176 (REV. BUCHAREST, 2022) > considering > 3"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1264,
+    "page": 292
+  },
+  {
+    "id": "gd-046",
+    "split": "holdout",
+    "category": "resolutions",
+    "question_type": "semantic",
+    "question": "How does the ITU Young ICT Policy Leaders initiative support youth participation in ITU conferences?",
+    "reference_answer": "Launched at the Plenipotentiary Conference (Busan, 2014), it gives young professionals the opportunity to participate in ITU events and conferences through national delegations.",
+    "gold_chunk_ids": [
+      392277222854186418,
+      5749919432456350179,
+      9054129634147099286
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 198 (REV. BUCHAREST, 2022) > recognizing"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 1666,
+    "page": 360
+  },
+  {
+    "id": "gd-047",
+    "split": "holdout",
+    "category": "resolutions",
+    "question_type": "semantic",
+    "question": "What does Resolution 135 identify as necessary for ITU to advance the 2030 Agenda for Sustainable Development and better support developing countries?",
+    "reference_answer": "More widespread collaboration with other SDG sectors and deeper inter-Sector collaboration on studies, capacity building, and technical assistance for optimal resource use and project execution.",
+    "gold_chunk_ids": [
+      375406228710955923,
+      2532348850807725422,
+      6637030680335926397,
+      6689329073361489527,
+      6808315973630550956
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 135 (REV. BUCHAREST, 2022) > considering"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 799,
+    "page": 195
+  },
+  {
+    "id": "gd-048",
+    "split": "holdout",
+    "category": "resolutions",
+    "question_type": "semantic",
+    "question": "Under Resolution 135, to whom and how often must a report on implementation be submitted, and what should it cover?",
+    "reference_answer": "To the ITU Council, annually; it must cover implementation results and include any recommendations the Secretary-General deems necessary to enhance the resolution's impact.",
+    "gold_chunk_ids": [
+      1538366276381484266,
+      4086044122080732821,
+      6372086506768677022,
+      8527969649798851510
+    ],
+    "gold_section_paths": [
+      "RESOLUTION 135 (REV. BUCHAREST, 2022) > resolves > 1"
+    ],
+    "source_file": "S-CONF-ACTF-2022-PDF-ENGLISH.pdf",
+    "chunk_index": 810,
+    "page": 199
+  },
+  {
+    "id": "gd-049",
+    "split": "holdout",
+    "category": "constitution",
+    "question_type": "exact_lookup",
+    "question": "What is the title of Article 47 in Chapter VII of the ITU Constitution (2023 Edition)?",
+    "reference_answer": "False or Deceptive Distress, Urgency, Safety or Identification Signals.",
+    "gold_chunk_ids": [
+      5769979152656804308
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER VII > ARTICLE 47"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 85,
+    "page": 79
+  },
+  {
+    "id": "gd-050",
+    "split": "holdout",
+    "category": "constitution",
+    "question_type": "exact_lookup",
+    "question": "What is the title of Article 49 in Chapter VIII of the ITU Constitution (2023 Edition)?",
+    "reference_answer": "Relations With the United Nations",
+    "gold_chunk_ids": [
+      2423827297965070541
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER VIII > ARTICLE 49"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 87,
+    "page": 80
+  },
+  {
+    "id": "gd-051",
+    "split": "holdout",
+    "category": "constitution",
+    "question_type": "exact_lookup",
+    "question": "What document reference number appears alongside the provisions on world telecommunication standardization assemblies in this excerpt?",
+    "reference_answer": "PP-98.",
+    "gold_chunk_ids": [
+      45874481098291970
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER III > ARTICLE 18"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 40,
+    "page": 55
+  },
+  {
+    "id": "gd-052",
+    "split": "holdout",
+    "category": "constitution",
+    "question_type": "exact_lookup",
+    "question": "Which article of the ITU Constitution is referenced in paragraph 37 concerning services exempted from the obligations imposed on Member States?",
+    "reference_answer": "Article 48.",
+    "gold_chunk_ids": [
+      3568179584285294184
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER I > ARTICLE 6"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 14,
+    "page": 40
+  },
+  {
+    "id": "gd-053",
+    "split": "holdout",
+    "category": "constitution",
+    "question_type": "clause_location",
+    "question": "What does Article 7 of the ITU Constitution establish about the structure of the Union?",
+    "reference_answer": "It establishes that the Union comprises the Plenipotentiary Conference, the Council, world conferences on international telecommunications, the Radiocommunication Sector, the Telecommunication Standardization Sector, the Telecommunication Development Sector, and the General Secretariat.",
+    "gold_chunk_ids": [
+      3325697871864037818
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER I > ARTICLE 7"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 15,
+    "page": 40
+  },
+  {
+    "id": "gd-054",
+    "split": "holdout",
+    "category": "constitution",
+    "question_type": "clause_location",
+    "question": "What does this section establish regarding the defraying of regional conference expenses and the choice of class of contribution for Union expenses?",
+    "reference_answer": "It stipulates that regional conference expenses are borne by participating Member States and organizations according to their contribution class, and that Member States and Sector Members are free to choose their contribution class for Union expenses as per the Convention.",
+    "gold_chunk_ids": [
+      34129820432275352
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER V > ARTICLE 28"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 57,
+    "page": 66
+  },
+  {
+    "id": "gd-055",
+    "split": "holdout",
+    "category": "constitution",
+    "question_type": "clause_location",
+    "question": "What does this article establish regarding the General Rules of conferences, assemblies and meetings of the Union?",
+    "reference_answer": "It stipulates that the Plenipotentiary Conference's General Rules apply to the preparation, organization and conduct of Union conferences, assemblies and meetings and to certain elections, and that additional essential rules may be adopted provided they are compatible with the Constitution, Convention and Chapter II of those General Rules.",
+    "gold_chunk_ids": [
+      3408449460593568914
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER V > ARTICLE 32"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 68,
+    "page": 71
+  },
+  {
+    "id": "gd-056",
+    "split": "holdout",
+    "category": "constitution",
+    "question_type": "clause_location",
+    "question": "What does Article 39 of the ITU Constitution stipulate regarding Member States' obligations concerning infringements?",
+    "reference_answer": "It stipulates that Member States undertake to inform and, as appropriate, assist one another with regard to infringements of the provisions of this Constitution, the Convention, and the Administrative Regulations.",
+    "gold_chunk_ids": [
+      5662998984434595935
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER VI > ARTICLE 39"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 77,
+    "page": 75
+  },
+  {
+    "id": "gd-057",
+    "split": "holdout",
+    "category": "constitution",
+    "question_type": "semantic",
+    "question": "What does Article 36 of the ITU Constitution state regarding Member State responsibility to users of international telecommunication services for damages?",
+    "reference_answer": "Article 36 states that Member States accept no responsibility towards users of international telecommunication services, particularly as regards claims for damages.",
+    "gold_chunk_ids": [
+      4170184816766958238
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER VI > ARTICLE 36"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 73,
+    "page": 73
+  },
+  {
+    "id": "gd-058",
+    "split": "holdout",
+    "category": "constitution",
+    "question_type": "semantic",
+    "question": "In which document are the functions of the Director of the Radiocommunication Bureau specified?",
+    "reference_answer": "They are specified in the ITU Convention, as stated in Article 16 of the ITU Constitution.",
+    "gold_chunk_ids": [
+      7632749503890622182
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER II > ARTICLE 16"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 37,
+    "page": 53
+  },
+  {
+    "id": "gd-059",
+    "split": "holdout",
+    "category": "constitution",
+    "question_type": "semantic",
+    "question": "What are the stated purposes of the Union under Article 1 of the ITU Constitution?",
+    "reference_answer": "To maintain international cooperation on telecommunications; promote participation of entities and organizations; offer technical assistance and resource mobilization to developing countries; and advance technical facilities and efficient telecommunication services.",
+    "gold_chunk_ids": [
+      1137171198496760682,
+      1650239381676861080,
+      2560693587837902700,
+      5292671238200017764,
+      6615443188062196562,
+      7757098385183857338
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER I > ARTICLE 1"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 0,
+    "page": 32
+  },
+  {
+    "id": "gd-060",
+    "split": "holdout",
+    "category": "constitution",
+    "question_type": "semantic",
+    "question": "How does a non-signatory Member State accede to the ITU Constitution and Convention, and when does the accession become effective?",
+    "reference_answer": "It deposits one instrument covering both with the Secretary-General, who notifies Member States. Following entry into force under Article 58, accession is effective on the deposit date unless the instrument states otherwise.",
+    "gold_chunk_ids": [
+      8849088995549578272
+    ],
+    "gold_section_paths": [
+      "ITU Constitution (2023 Edition) > CHAPTER IX > ARTICLE 53"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 92,
+    "page": 83
+  },
+  {
+    "id": "gd-061",
+    "split": "holdout",
+    "category": "convention",
+    "question_type": "exact_lookup",
+    "question": "According to this excerpt, which article of the Constitution contains the relevant language provisions referred to in Nos. 494 and 495?",
+    "reference_answer": "Article 29",
+    "gold_chunk_ids": [
+      1133108060916202207
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER IV > ARTICLE 35"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 141,
+    "page": 177
+  },
+  {
+    "id": "gd-062",
+    "split": "holdout",
+    "category": "convention",
+    "question_type": "exact_lookup",
+    "question": "Under which number of this Convention is the financial operating report prepared by the Secretary-General?",
+    "reference_answer": "No. 101",
+    "gold_chunk_ids": [
+      16969122658662843
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER I > ARTICLE 4"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 23,
+    "page": 111
+  },
+  {
+    "id": "gd-063",
+    "split": "holdout",
+    "category": "convention",
+    "question_type": "exact_lookup",
+    "question": "Under Rule 20.5 of the ITU Convention (2023 Edition), how many speakers are allowed to oppose a motion for suspension or adjournment of a meeting?",
+    "reference_answer": "Two speakers.",
+    "gold_chunk_ids": [
+      182499666428356496
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER II"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 192,
+    "page": 210
+  },
+  {
+    "id": "gd-064",
+    "split": "holdout",
+    "category": "convention",
+    "question_type": "exact_lookup",
+    "question": "According to paragraph 34 of the excerpt, what is the minimum fraction of Member States that must individually address requests to the Secretary-General to convene a world conference?",
+    "reference_answer": "At least one-quarter.",
+    "gold_chunk_ids": [
+      618724007025411638
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER I > ARTICLE 3"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 10,
+    "page": 104
+  },
+  {
+    "id": "gd-065",
+    "split": "holdout",
+    "category": "convention",
+    "question_type": "clause_location",
+    "question": "What does Article 17 of the ITU Convention (2023 Edition) stipulate regarding telecommunication development study groups and inter-sectoral coordination?",
+    "reference_answer": "It stipulates that telecommunication development study groups address priority questions for developing countries with limited duration and specific terms, and requires the three Sectors to review work distribution continuously, avoid duplication, and adopt timely procedures for coordination.",
+    "gold_chunk_ids": [
+      1634261116667874283
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER I > ARTICLE 17"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 87,
+    "page": 147
+  },
+  {
+    "id": "gd-066",
+    "split": "holdout",
+    "category": "convention",
+    "question_type": "clause_location",
+    "question": "What does this section of the ITU Convention establish regarding the election of Member States by region?",
+    "reference_answer": "It establishes the voting procedure for regional Member State elections: delegations indicate supported states electronically or by marked ballot, defines invalid ballots, and requires the secretariat to compile regional results in descending vote order for the chairman.",
+    "gold_chunk_ids": [
+      223157365307701032
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER III"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 223,
+    "page": 229
+  },
+  {
+    "id": "gd-067",
+    "split": "holdout",
+    "category": "convention",
+    "question_type": "clause_location",
+    "question": "What does Article 42 of the ITU Convention stipulate regarding the hierarchy between the Constitution, the Convention, the General Rules, and Sector working procedures?",
+    "reference_answer": "It establishes that the Constitution and Convention prevail over the General Rules; that Sector working procedures are subordinate to the General Rules; and that the General Rules apply without prejudice to amendment provisions in Article 55 of the Constitution and Article 42 of the Convention.",
+    "gold_chunk_ids": [
+      793487321624002546
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER VI > ARTICLE 42"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 159,
+    "page": 190
+  },
+  {
+    "id": "gd-068",
+    "split": "holdout",
+    "category": "convention",
+    "question_type": "clause_location",
+    "question": "What does this clause stipulate regarding the Telecommunication Standardization Sector's functions?",
+    "reference_answer": "It stipulates the Sector's duty to consult with the General Secretariat on preparations, process information from administrations for publication, and exchange data with Member States and Sector Members while maintaining documents and databases for publication.",
+    "gold_chunk_ids": [
+      333263415106107247
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER I > ARTICLE 15"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 79,
+    "page": 143
+  },
+  {
+    "id": "gd-069",
+    "split": "holdout",
+    "category": "convention",
+    "question_type": "semantic",
+    "question": "What are the limitations on the agenda and decisions of a regional radiocommunication conference concerning instructions to the Radio Regulations Board and the Radiocommunication Bureau?",
+    "reference_answer": "The agenda may only include specific regional radiocommunication questions and instructions to the Board and Bureau for the region, provided they do not conflict with other regions' interests, and only agenda items may be discussed.",
+    "gold_chunk_ids": [
+      2319187106229111292
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER I > ARTICLE 9"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 47,
+    "page": 125
+  },
+  {
+    "id": "gd-070",
+    "split": "holdout",
+    "category": "convention",
+    "question_type": "semantic",
+    "question": "If one party fails to appoint an arbitrator within three months of notification of compulsory arbitration under Article 41, who may make the appointment?",
+    "reference_answer": "At the request of the other party, the Secretary-General shall appoint the arbitrator in accordance with Nos. 509 and 510 of the Convention.",
+    "gold_chunk_ids": [
+      2099002779191395294
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER IV > ARTICLE 1"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 228,
+    "page": 234
+  },
+  {
+    "id": "gd-071",
+    "split": "holdout",
+    "category": "convention",
+    "question_type": "semantic",
+    "question": "What does Article 13 provide concerning the functions and limits of a world telecommunication standardization assembly?",
+    "reference_answer": "It may establish study groups, allocate questions, group questions for developing countries, approve the Director’s report, decide on maintaining, terminating or establishing other groups and appoint their chairmen and vice-chairmen, establish terms of reference, and assign matters to the advisory group; such groups shall not adopt questions or recommendations.",
+    "gold_chunk_ids": [
+      534852245177669758,
+      2636495686573312930,
+      4736742758639581416,
+      7567765539703100071
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER I > ARTICLE 13"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 70,
+    "page": 138
+  },
+  {
+    "id": "gd-072",
+    "split": "holdout",
+    "category": "convention",
+    "question_type": "semantic",
+    "question": "Our government reserved its right to make reservations when signing the final acts. Until when may we make reservations concerning an amendment to the ITU Constitution or Convention?",
+    "reference_answer": "Until your instrument of ratification, acceptance, approval of or accession to the amendment is deposited with the Secretary-General.",
+    "gold_chunk_ids": [
+      858993778597230761,
+      5018302500110989394,
+      6013448355446738168,
+      8997559648604211991
+    ],
+    "gold_section_paths": [
+      "ITU Convention (2023 Edition) > CHAPTER II > ARTICLE 32"
+    ],
+    "source_file": "Constitution & Convention.en.100.pdf",
+    "chunk_index": 129,
+    "page": 170
+  }
+]

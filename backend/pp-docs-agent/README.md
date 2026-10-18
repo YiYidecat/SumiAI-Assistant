@@ -207,3 +207,25 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
 - 延迟实测（`benchmarks/latency_probe.py`，CPU）：dense ~170ms + BM25 ~20ms +
   精排 ~2.1s（10 候选×512 字符截断），合计 P50 ≈ 2.3s；端到端"网络安全相关决议"
   冒烟命中 Resolution 130 ✓。
+
+### 第 4 轮：RAG 自动化评测与黄金数据集（ADR 0004 落地，2026-10-18）
+- **黄金数据集**（`data/golden/golden_dataset.json`，72 题）：锚定生成——LLM
+  从指定 chunk 出题，gold label = Qdrant point id；分层 tune/holdout ×
+  resolutions/constitution/convention × exact_lookup/clause_location/semantic。
+  生成器 `build_golden_dataset.py`（Kimi 429 退避内置）→ 人工抽查 →
+  `freeze_golden_dataset.py` 冻结。已知局限（v1）：部分题目带生成措辞痕迹，
+  自然化列为 v2 改进项（见 ADR 0004 实施记录）。
+- **检索侧**（`retrieval_eval.py` + `metrics.py` 纯函数）：真实管道全量评测，
+  MRR/Recall@10/NDCG@10/Hit@10，分 split 报告。**基线（2026-10-18，k=10）**：
+  Holdout n=36 → Hit@10 **0.806** / Recall@10 **0.679** / MRR@10 **0.685** /
+  NDCG@10 **0.640**；Tune n=36 → Hit@10 0.694 / Recall@10 0.617 /
+  MRR@10 0.553 / NDCG@10 0.534（调参参考，对外只报 Holdout）。
+- **回答侧**（`answer_eval.py` + `judge.py`）：检索→RAG 生成→LLM-as-Judge
+  （faithfulness/relevance/completeness 各 1~5）；judge 可经
+  `JUDGE_MODEL/JUDGE_API_KEY/JUDGE_BASE_URL` 指向独立服务（本地默认同
+  vendor 不同角色）。Kimi 组织级限流 **RPM=3/并发=1**，评测串行 + 429 退避。
+  **基线（2026-10-18，holdout n=36，5 题评审超时未计分）**：faithfulness
+  **4.94** / relevance **4.90** / completeness **4.32**（满分 5）。
+- **报告**（`make_report.py`）：结果 JSON → 单文件 HTML（Holdout 主口径 +
+  逐题明细附录），产物在 `benchmarks/results/report-*.html`。
+- 测试：新增 `test_metrics`(12) / `test_judge`(12)，合计 **141 passed**。
