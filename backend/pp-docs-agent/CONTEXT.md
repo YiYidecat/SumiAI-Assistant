@@ -5,7 +5,7 @@
 `pp-docs-agent` is the backend microservice powering the **ITU AI Platform — PP Documents Agent**. It provides:
 - User authentication & authorization (JWT, bcrypt password hashing, PostgreSQL persistent user storage).
 - Multi-session chat management and persistent conversation memory in PostgreSQL.
-- Hybrid Retrieval-Augmented Generation (RAG) agent driven by **LangGraph** with dynamic intent routing (`Router Node` → `Vector Search` vs `Direct Generation`).
+- Hybrid Retrieval-Augmented Generation (RAG) agent driven by **LangGraph** with dynamic intent routing (`Router Node` → `Retrieve → Grade` self-check loop with bounded retry vs `Direct Generation`, R5).
 - Session-level file upload (PDF / TXT parsing via `pdfplumber`) cached in **Redis** for contextual LLM queries.
 - Real-time response streaming over **Server-Sent Events (SSE)**.
 
@@ -45,7 +45,7 @@
        ├──────► [ Session File Storage (app/api/files.py) ]
        │              └─ Parse PDF/TXT ──► Cache Extracted Text in Redis (session:{id}:files)
        │
-       └──────► [ LangGraph ReAct Agent Stream (app/agent/graph.py) ]
+       └──────► [ LangGraph Agent Stream (app/agent/graph.py) ]
                       │
                       ▼
                [ Router Node (LLM Intent Decision) ]
@@ -55,15 +55,23 @@
                       │                          │
                       ▼                          │
              [ Retrieve Node ]                   │
-             (Qdrant Vector DB)                  │
+             (Hybrid: Dense+BM25→RRF→Rerank)    │
                       │                          │
-                      ▼                          ▼
-             [ Generate RAG Node ]      [ Generate Direct Node ]
-             (Docs + Redis Files)       (Redis Files Context)
+                      ▼                          │
+             [ Grade Node (R5) ]                 │
+             (deterministic score threshold)     │
+                 ├─ pass ──► [ Generate RAG Node ]
+                 └─ fail ─── retry retrieve      │
+                     (max attempts)      │       │
+                                        ▼       ▼
+             [ Generate RAG Node ]  [ Generate Direct Node ]
+             (Docs + Redis Files)   (Redis Files Context)
                       │                          │
                       └────────────┬─────────────┘
                                    ▼
                        [ SSE Stream Chunk Output ]
+                       (sources from final state via
+                        astream messages+values, R5)
 ```
 
 ---
@@ -77,9 +85,10 @@ backend/pp-docs-agent/
 │   ├── config.py            # Pydantic Settings & environment variables
 │   ├── dependencies.py      # FastAPI Dependency Injections (Async DB Session, get_current_user)
 │   ├── agent/               # LangGraph Agent Core
-│   │   ├── state.py         # AgentState TypedDict definition
-│   │   ├── nodes.py         # Router, Retrieve, RAG & Direct LLM Nodes
-│   │   └── graph.py         # LangGraph StateGraph builder & singletons
+│   │   ├── state.py         # AgentState TypedDict (explicit keys: route_decision/retrieval_attempts/retrieval_grade)
+│   │   ├── grader.py        # Deterministic retrieval grader (rerank-score threshold, fail-open)
+│   │   ├── nodes.py         # Router, Retrieve, Grade, RAG & Direct LLM Nodes
+│   │   └── graph.py         # LangGraph StateGraph builder & singletons (self-check retry loop)
 │   ├── api/                 # REST & SSE Endpoint Handlers
 │   │   ├── router.py        # Master APIRouter aggregator
 │   │   ├── auth.py          # /auth/register, /auth/login, /auth/me
@@ -171,8 +180,8 @@ Key architectural decisions made for the production-ready evolution of `pp-docs-
 Implementation status (updated 2026-10):
 - [x] **ADR 0001**: Implemented — R3 hybrid retrieval (dense + app-layer BM25 → RRF → BGE-Reranker dual-backend with graceful degradation).
 - [x] **ADR 0002**: Implemented — `scripts/chunker.py` structured chunking + breadcrumb metadata + manifest data baseline (R2, 2026-10-15).
-- [ ] **ADR 0003**: Accepted, not yet implemented (ToolCalling agent rework).
-- [ ] **ADR 0004**: Accepted, not yet implemented (Ragas eval + golden dataset, R4 — next).
+- [x] **ADR 0003**: Partially implemented — R5 (2026-10-18) retrieval self-check/retry loop + explicit state governance + SSE sources via explicit state channel (full node-level Tool Calling remains open).
+- [x] **ADR 0004**: Implemented — R4 evaluation framework (golden dataset, retrieval/answer evals, LLM-as-Judge, 2026-10-18).
 - [ ] **Refresh Token Strategy**: Dual-token architecture (Access Token 60min + Refresh Token 7 days with DB/Redis rotation).
 - [ ] **Redis LangGraph Checkpointer**: Integrate `langgraph-checkpoint-redis` for state checkpointing across multi-turn agent graphs.
 - [ ] **Docker Containerization**: Finalize `docker-compose.yml` packaging PostgreSQL, Redis, Qdrant, and FastAPI into unified production deployment.

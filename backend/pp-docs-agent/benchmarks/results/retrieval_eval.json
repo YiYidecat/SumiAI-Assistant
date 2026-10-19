@@ -1,15 +1,8 @@
 {
   "k": 10,
-  "n_queries": 72,
-  "elapsed_s": 710.5,
+  "n_queries": 36,
+  "elapsed_s": 173.7,
   "splits": {
-    "tune": {
-      "n": 36,
-      "hit_at_10": 0.6944,
-      "recall_at_10": 0.6171,
-      "mrr_at_10": 0.5532,
-      "ndcg_at_10": 0.5341
-    },
     "holdout": {
       "n": 36,
       "hit_at_10": 0.8056,

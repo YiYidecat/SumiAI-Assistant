@@ -14,11 +14,14 @@ from app.config import get_settings
 settings = get_settings()
 
 # 创建异步引擎
+# pool_pre_ping：检出连接前探活。SSE 场景客户端在 done chunk 后即刻断开，
+# 被取消的写库操作会使 asyncpg 连接失效——无探活时死连接会被后续请求复用（500）。
 engine = create_async_engine(
     settings.database_url,
     echo=False,  # 生产环境关闭 SQL 日志
     pool_size=5,
     max_overflow=10,
+    pool_pre_ping=True,
 )
 
 # 创建异步会话工厂
@@ -35,12 +38,17 @@ class Base(DeclarativeBase):
 
 
 async def get_db_session() -> AsyncGenerator[AsyncSession, None]:
-    """FastAPI 依赖注入：获取数据库异步会话"""
+    """FastAPI 依赖注入：获取数据库异步会话
+
+    注意必须捕获 BaseException（含 CancelledError）：SSE 流式场景下客户端在
+    done chunk 后即刻断开，uvicorn 会取消仍在写库的会话——若不回滚，带中止
+    事务的连接会被归还连接池，毒化后续请求（PendingRollbackError → 500）。
+    """
     async with async_session_factory() as session:
         try:
             yield session
             await session.commit()
-        except Exception:
+        except BaseException:
             await session.rollback()
             raise
 

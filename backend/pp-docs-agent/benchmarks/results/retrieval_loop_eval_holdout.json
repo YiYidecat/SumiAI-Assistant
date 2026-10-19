@@ -1,0 +1,28 @@
+{
+  "k": 10,
+  "n_queries": 36,
+  "elapsed_s": 268.1,
+  "pass_threshold": 0.1,
+  "max_attempts": 2,
+  "splits": {
+    "holdout": {
+      "n": 36,
+      "retry_rate": 0.0,
+      "top_score_min": 0.395,
+      "top_score_median": 0.978,
+      "top_score_max": 1.0,
+      "baseline": {
+        "hit_at_10": 0.8056,
+        "recall_at_10": 0.6787,
+        "mrr_at_10": 0.6852,
+        "ndcg_at_10": 0.6402
+      },
+      "loop": {
+        "hit_at_10": 0.8056,
+        "recall_at_10": 0.6787,
+        "mrr_at_10": 0.6852,
+        "ndcg_at_10": 0.6402
+      }
+    }
+  }
+}

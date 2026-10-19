@@ -60,6 +60,12 @@ class Settings(BaseSettings):
     enable_query_rewrite: bool = True
     query_rewrite_timeout: float = 3.0  # 改写超时（秒），超时降级原始 query
 
+    # 检索质量自检回路（ADR 0003）：确定性评分（精排分数阈值），零 LLM 调用
+    # bge-reranker-v2-m3 logit 分布实测：相关文档 0.9+，黄金集最低 0.27，
+    # 噪声 query 0.000x~0.004——0.1 两侧各有数量级级余量
+    retrieval_pass_threshold: float = 0.1  # top1 精排分 >= 阈值判通过
+    retrieval_max_attempts: int = 2        # 检索总次数上限（含首次）
+
     # LLM-as-a-Judge（ADR 0004）：judge 应与生成模型错开；
     # 留空则同 vendor 不同角色（本地仅有 Kimi API 的妥协）
     judge_model: str = ""

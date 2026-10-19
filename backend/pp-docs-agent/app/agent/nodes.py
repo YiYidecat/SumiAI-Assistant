@@ -1,10 +1,14 @@
 """Agent 节点 - LangGraph 状态图中的各个处理节点"""
 
+import logging
+import re
+
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 
 from app.config import get_settings
 from app.agent.state import AgentState
+from app.agent.grader import grade_retrieval
 from app.rag.hybrid_retriever import get_hybrid_retriever
 from app.rag.query_rewriter import rewrite_query
 from app.rag.prompts import (
@@ -13,6 +17,7 @@ from app.rag.prompts import (
     DIRECT_SYSTEM_PROMPT,
 )
 
+logger = logging.getLogger(__name__)
 settings = get_settings()
 
 # 模块级缓存单例：ChatOpenAI 无状态，graph 内只读复用
@@ -35,9 +40,6 @@ def get_llm() -> ChatOpenAI:
             streaming=True,
         )
     return _llm
-
-
-import re
 
 
 def parse_router_decision(raw_text: str) -> str:
@@ -78,12 +80,20 @@ async def router_node(state: AgentState) -> dict:
 async def retrieve_node(state: AgentState) -> dict:
     """
     检索节点：混合检索（稠密 + BM25 → RRF 融合 → 精排，ADR 0001）
+
+    自检回路语义（R5）：retrieval_attempts > 0 表示重试——禁用 query 改写，
+    稠密路回退原始 query（改写漂移是低分检索的常见成因）。
     """
     hybrid = get_hybrid_retriever()
 
+    attempts = state.get("retrieval_attempts", 0)
+
     # 按配置挂载 query 改写器（稠密路用语义 query，稀疏路仍用原始 query）
-    if settings.enable_query_rewrite:
+    # 重试尝试禁用改写，避免改写漂移连续两次污染稠密路
+    if settings.enable_query_rewrite and attempts == 0:
         hybrid.set_rewriter(lambda q: rewrite_query(q, get_llm()))
+    else:
+        hybrid.set_rewriter(None)
 
     # 获取最后一条用户消息
     last_message = state["messages"][-1]
@@ -94,7 +104,24 @@ async def retrieve_node(state: AgentState) -> dict:
         category=category,
     )
 
-    return {"retrieved_docs": docs}
+    return {"retrieved_docs": docs, "retrieval_attempts": attempts + 1}
+
+
+async def grade_retrieval_node(state: AgentState) -> dict:
+    """
+    检索质量自检节点（ADR 0003）：确定性评分（精排分数阈值），零 LLM 调用。
+    结果写入 state["retrieval_grade"]，由条件边决定重试或生成。
+    """
+    grade = grade_retrieval(
+        state.get("retrieved_docs", []),
+        threshold=settings.retrieval_pass_threshold,
+    )
+    if not grade["passed"]:
+        logger.warning(
+            "retrieval self-check failed: reason=%s top_score=%s attempt=%s",
+            grade["reason"], grade["top_score"], state.get("retrieval_attempts"),
+        )
+    return {"retrieval_grade": grade}
 
 
 async def generate_rag_node(state: AgentState) -> dict:
@@ -122,6 +149,16 @@ async def generate_rag_node(state: AgentState) -> dict:
     
     # 构建带上下文的 System Prompt
     system_prompt = RAG_SYSTEM_PROMPT.replace("{context}", context)
+
+    # 检索自检未通过（重试达上限）：明示上下文置信度低，要求模型谨慎作答
+    grade = state.get("retrieval_grade")
+    if grade is not None and grade.get("passed") is False:
+        system_prompt += (
+            "\n\nNote: The retrieved documents have low confidence of relevance "
+            "to the user's question. Answer cautiously based only on the context; "
+            "if the context does not support an answer, clearly state that the "
+            "documents do not contain enough information."
+        )
 
     # 传入完整多轮历史（末条为当前用户消息），保证多轮记忆
     response = await llm.ainvoke([

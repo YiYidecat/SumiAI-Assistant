@@ -92,4 +92,4 @@ class RerankerClient:
             return docs[:top_n]
 
         order = sorted(range(len(docs)), key=lambda i: scores[i], reverse=True)[:top_n]
-        return [docs[i] for i in order]
+        return [{**docs[i], "score": float(scores[i])} for i in order]

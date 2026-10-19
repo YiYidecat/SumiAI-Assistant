@@ -1,10 +1,10 @@
 {
   "n_queries": 36,
-  "elapsed_s": 1945.3,
+  "elapsed_s": 2036.1,
   "splits": {
     "holdout": {
       "n": 36,
-      "faithfulness": 4.935,
+      "faithfulness": 5.0,
       "relevance": 4.903,
       "completeness": 4.323
     }
@@ -25,9 +25,9 @@
       "split": "holdout",
       "question": "In which city was the 2022 revision of Resolution 48 adopted?",
       "scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5
+        "faithfulness": null,
+        "relevance": null,
+        "completeness": null
       }
     },
     {
@@ -35,8 +35,8 @@
       "split": "holdout",
       "question": "Which city is mentioned in the designation of the revised resolution in the excerpt?",
       "scores": {
-        "faithfulness": 4,
-        "relevance": 4,
+        "faithfulness": 5,
+        "relevance": 2,
         "completeness": 1
       }
     },
@@ -85,9 +85,9 @@
       "split": "holdout",
       "question": "What does clause 11 of Resolution 179 (Rev. Bucharest, 2022) resolve regarding the role of communities and civil-society organizations in child online protection?",
       "scores": {
-        "faithfulness": null,
-        "relevance": null,
-        "completeness": null
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
       }
     },
     {
@@ -95,9 +95,9 @@
       "split": "holdout",
       "question": "Which international organizations does the ITU cooperate with on EMF exposure guidelines under Resolution 176, and what is its role in raising awareness among the membership and the public?",
       "scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5
+        "faithfulness": null,
+        "relevance": null,
+        "completeness": null
       }
     },
     {
@@ -116,7 +116,7 @@
       "question": "What does Resolution 135 identify as necessary for ITU to advance the 2030 Agenda for Sustainable Development and better support developing countries?",
       "scores": {
         "faithfulness": 5,
-        "relevance": 4,
+        "relevance": 5,
         "completeness": 5
       }
     },
@@ -165,9 +165,9 @@
       "split": "holdout",
       "question": "Which article of the ITU Constitution is referenced in paragraph 37 concerning services exempted from the obligations imposed on Member States?",
       "scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5
+        "faithfulness": null,
+        "relevance": null,
+        "completeness": null
       }
     },
     {
@@ -187,7 +187,7 @@
       "scores": {
         "faithfulness": 5,
         "relevance": 5,
-        "completeness": 2
+        "completeness": 3
       }
     },
     {
@@ -196,7 +196,7 @@
       "question": "What does this article establish regarding the General Rules of conferences, assemblies and meetings of the Union?",
       "scores": {
         "faithfulness": 5,
-        "relevance": 4,
+        "relevance": 5,
         "completeness": 5
       }
     },
@@ -235,7 +235,7 @@
       "split": "holdout",
       "question": "What are the stated purposes of the Union under Article 1 of the ITU Constitution?",
       "scores": {
-        "faithfulness": 4,
+        "faithfulness": 5,
         "relevance": 5,
         "completeness": 5
       }
@@ -265,9 +265,9 @@
       "split": "holdout",
       "question": "Under which number of this Convention is the financial operating report prepared by the Secretary-General?",
       "scores": {
-        "faithfulness": null,
-        "relevance": null,
-        "completeness": null
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
       }
     },
     {
@@ -285,9 +285,9 @@
       "split": "holdout",
       "question": "According to paragraph 34 of the excerpt, what is the minimum fraction of Member States that must individually address requests to the Secretary-General to convene a world conference?",
       "scores": {
-        "faithfulness": null,
-        "relevance": null,
-        "completeness": null
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5
       }
     },
     {
@@ -357,7 +357,7 @@
       "scores": {
         "faithfulness": 5,
         "relevance": 5,
-        "completeness": 3
+        "completeness": 2
       }
     },
     {

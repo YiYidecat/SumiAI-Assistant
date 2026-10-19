@@ -36,6 +36,37 @@ class TestLocalBackend:
         assert result[0]["chunk_index"] == 2
         assert len(result) == 3
 
+    def test_scores_attached_to_returned_docs(self, monkeypatch):
+        """正常精排路径：返回文档必须附带精排 score（R5 检索自检回路的评分依据）"""
+        import sentence_transformers
+
+        monkeypatch.setattr(sentence_transformers, "CrossEncoder", _FakeCrossEncoder)
+        client = RerankerClient(backend="local", model="fake-model")
+        docs = [
+            {"text": "beta doc", "chunk_index": 1},
+            {"text": "alpha doc", "chunk_index": 2},
+        ]
+        result = client.rerank("q", docs, top_n=2)
+        assert result[0]["score"] == 1.0
+        assert result[1]["score"] == 0.0
+
+    def test_degraded_path_has_no_score(self, monkeypatch):
+        """降级路径（模型不可用）：文档无 score，评分器据此 fail-open"""
+        import sentence_transformers
+
+        monkeypatch.setattr(sentence_transformers, "CrossEncoder", _BrokenCrossEncoder)
+        client = RerankerClient(backend="local", model="missing-model")
+        docs = [{"text": "b", "chunk_index": 1}, {"text": "a", "chunk_index": 0}]
+        result = client.rerank("q", docs, top_n=2)
+        assert all("score" not in d for d in result)
+
+    def test_disabled_backend_has_no_score(self):
+        """backend=none：直通无 score"""
+        client = RerankerClient(backend="none")
+        docs = [{"text": "a"}]
+        result = client.rerank("q", docs, top_n=5)
+        assert all("score" not in d for d in result)
+
     def test_top_n_limits_results(self, monkeypatch):
         import sentence_transformers
 

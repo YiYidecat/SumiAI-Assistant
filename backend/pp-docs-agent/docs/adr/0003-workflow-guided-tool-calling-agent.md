@@ -21,3 +21,23 @@ Accepted (已采纳)
 - **代价与权衡**：
   - 状态图设计复杂度上升，需要定义明确的节点迁移条件（Conditional Edges）。
   - 需要规范管理各 Tool 的描述词（Tool Description）与输入 Pydantic Schema。
+
+## R5 实施注记（2026-10-18）
+
+按本 ADR 的"结果审核/重试"与"状态机强类型治理"原则落地以下增量（缺陷 #9/#10）：
+
+1. **检索质量自检回路**：`Retrieve → Grade` 之后由条件边决定流向——
+   通过则生成；未通过且未达 `retrieval_max_attempts`（默认 2）则重试检索
+   （重试禁用 query 改写，稠密路回退原始 query）；达上限仍生成，
+   但 `generate_rag` 附加"检索置信度低、谨慎作答"提示。
+2. **Grade 为确定性评分器**（`app/agent/grader.py`）：基于精排分数阈值
+   （`retrieval_pass_threshold`，bge-reranker-v2-m3 logit），零 LLM 调用——
+   避免在组织级限流（RPM=3）下增加延迟与 429 风险。精排降级（无分数）时 fail-open。
+3. **状态显式声明**：`AgentState` 新增 `route_decision` / `retrieval_attempts` /
+   `retrieval_grade`。langgraph 会静默丢弃未声明的节点返回 key，`route_decision`
+   此前未声明导致 direct 路由恒不生效（已修复）；所有状态迁移轨迹必须入 schema。
+4. **sources 显式 state 通道**：SSE 的 sources 改从 `astream(stream_mode=["messages","values"])`
+   的最终 values state 读取 `retrieved_docs`，不再依赖 `astream_events` v2 内部
+   metadata key（LangGraph 升级即脆断的隐患移除）。
+5. **精排分数落盘**：`RerankerClient.rerank()` 正常路径给文档附加 `score`，
+   既支撑评分器，也让 SSE sources 的 score 字段名副其实（降级路径无 score）。

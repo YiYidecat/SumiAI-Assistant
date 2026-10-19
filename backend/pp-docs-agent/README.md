@@ -32,9 +32,10 @@ backend/pp-docs-agent/
 │   ├── config.py               # Pydantic BaseSettings 环境变量加载单例
 │   ├── dependencies.py         # Request 依赖注入 (get_db, get_current_user)
 │   ├── agent/                  # LangGraph Agent 推理引擎
-│   │   ├── state.py            # AgentState TypedDict 定义
-│   │   ├── nodes.py            # 节点函数 (router_node, retrieve_node, generate_rag_node, generate_direct_node)
-│   │   └── graph.py            # StateGraph 状态图编译单例
+│   │   ├── state.py            # AgentState TypedDict 定义（显式状态治理：route_decision/retrieval_attempts/retrieval_grade）
+│   │   ├── grader.py           # 检索质量确定性评分器（精排分数阈值，R5 自检回路）
+│   │   ├── nodes.py            # 节点函数 (router/retrieve/grade_retrieval/generate_rag/generate_direct)
+│   │   └── graph.py            # StateGraph 状态图编译单例（含 Retrieve→Grade→重试回路）
 │   ├── api/                    # REST 与 SSE 路由端点
 │   │   ├── router.py           # 路由汇总入口
 │   │   ├── auth.py             # /auth/register, /auth/login, /auth/me
@@ -57,11 +58,13 @@ backend/pp-docs-agent/
 │       ├── chat.py             # ChatRequest, StreamChunk, SourceDocument
 │       └── common.py           # Standard SuccessResponse
 ├── docs/adr/                   # 4 大企业级架构决策记录 (ADR 0001–0004)
-├── benchmarks/                 # 评测脚本目录 (R4 使用)
-├── tests/                      # Pytest 单元与行为测试套件 (R2 收尾时 84 passed)
+├── benchmarks/                 # 评测脚本目录 (R4/R5 使用)
+├── tests/                      # Pytest 单元与行为测试套件 (R5 收尾时 169 passed)
 │   ├── test_agent_nodes.py     # Agent 节点、Prompt 花括号防崩溃、Router 正则提取
+│   ├── test_retrieval_loop.py  # 检索自检回路：重试/上限/fail-open/direct 路由回归（8）
+│   ├── test_grader.py          # 检索质量评分器规则（10）
 │   ├── test_chat_history.py    # 多轮历史组装、Redis 降级、JWT 密钥校验
-│   ├── test_chat_sources.py    # RAG 引用源 SourceDocument 序列化
+│   ├── test_chat_sources.py    # RAG 引用源序列化、去重、SSE 显式 state 通道流式
 │   ├── test_retriever.py       # Qdrant 检索与分类过滤
 │   ├── test_chunker.py         # 结构感知分块器（14）
 │   ├── test_ingest_ids.py      # 稳定 ID / 增量 upsert / 孤儿清理（15）
@@ -228,4 +231,21 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
   **4.94** / relevance **4.90** / completeness **4.32**（满分 5）。
 - **报告**（`make_report.py`）：结果 JSON → 单文件 HTML（Holdout 主口径 +
   逐题明细附录），产物在 `benchmarks/results/report-*.html`。
+
+### 第 5 轮：检索自检回路 + SSE sources 显式 state 通道（ADR 0003 落地，2026-10-18）
+- **回路结构**：`Retrieve → Grade` 后条件分流——通过直接生成；未通过且未达
+  `retrieval_max_attempts`（默认 2）重试（禁用 query 改写，稠密路回退原始 query）；
+  达上限仍生成但附加"检索置信度低"提示。Grade 为确定性评分器
+  （`app/agent/grader.py`，精排分数阈值 `retrieval_pass_threshold`，零 LLM）；
+  精排降级无分数时 fail-open。
+- **状态治理修复**：`AgentState` 显式声明 `route_decision`——langgraph 静默丢弃
+  未声明的节点返回 key，此前 direct 路由恒不生效（隐藏 bug，已修复并有回归测试）；
+  新增 `retrieval_attempts` / `retrieval_grade` 迁移轨迹。
+- **sources 通道**：SSE 改走 `astream(stream_mode=["messages","values"])`，
+  sources 取自最终 values state 的 `retrieved_docs`，移除对 `astream_events` v2
+  内部 metadata key 的依赖（LangGraph 升级脆断隐患）。
+- **精排分数落盘**：`RerankerClient.rerank()` 正常路径附加 `score`
+  （支撑评分器与 sources 展示；降级路径无 score）。
+- **回路评测**（`retrieval_loop_eval.py`）：黄金集上对比基线 vs 回路指标 +
+  重试率 + top1 分数分布（阈值标定依据）。
 - 测试：新增 `test_metrics`(12) / `test_judge`(12)，合计 **141 passed**。
