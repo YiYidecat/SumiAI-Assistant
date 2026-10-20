@@ -41,6 +41,31 @@ async def load_files_context(redis: Redis, session_id: str) -> list:
         return []
 
 
+# 会话级分类筛选的 Redis 缓存有效期（7 天）：历史面板重开会话后仍保留筛选上下文
+SESSION_CATEGORY_TTL_SECONDS = 7 * 24 * 3600
+
+
+async def _resolve_category(redis: Redis, session_id: str, category: str | None) -> str | None:
+    """解析本次请求生效的分类筛选：显式传入优先，否则回落到会话级缓存值。
+
+    修复 known edge：历史面板重开会话后前端不再带 category 导致全库检索。
+    Redis 故障时降级为请求自带值，不阻塞对话。
+    """
+    if category:
+        try:
+            await redis.set(
+                f"session:{session_id}:category", category, ex=SESSION_CATEGORY_TTL_SECONDS
+            )
+        except Exception:
+            logger.warning("redis category persist failed", exc_info=True)
+        return category
+    try:
+        return await redis.get(f"session:{session_id}:category")
+    except Exception:
+        logger.warning("redis category read failed", exc_info=True)
+        return None
+
+
 def build_message_history(
     history: list,
     current_content: str,
@@ -187,7 +212,7 @@ async def send_message_stream(
     
     - 保存用户消息到数据库
     - 调用 LangGraph Agent 处理
-    - 使用 astream_events 逐 token 推送
+    - 使用 astream(stream_mode=["messages","values"]) 逐 token 推送
     - 最终保存完整的 assistant 回答到数据库
     """
     # 验证会话存在且属于当前用户
@@ -218,6 +243,9 @@ async def send_message_stream(
     # 从 Redis 读取本 session 的已上传文件列表（失败降级为空）
     files_context = await load_files_context(redis, session_id)
 
+    # 解析生效的分类筛选：显式传入持久化到会话；缺省时回落会话缓存值（候选 6）
+    effective_category = await _resolve_category(redis, session_id, request.category)
+
     async def event_generator():
         """SSE 事件生成器 — 流式输出 Agent 回答"""
         graph = get_agent_graph()
@@ -228,7 +256,7 @@ async def send_message_stream(
             # 准备 Agent 输入（含多轮历史消息）
             agent_input = {
                 "messages": agent_messages,
-                "category": request.category,
+                "category": effective_category,
                 "retrieved_docs": [],
                 "uploaded_files": files_context,
             }

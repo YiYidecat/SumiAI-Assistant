@@ -256,3 +256,59 @@ class TestStreamExplicitStateChannel:
                     p.stop()
 
         assert order.index("db-save") < order.index("sse-done")
+
+
+class TestResolveCategory:
+    """category 会话级持久化（候选 6）：重开会话后不带 category 时回落到会话值"""
+
+    @pytest.mark.asyncio
+    async def test_explicit_category_persists_to_session(self):
+        from app.api.chat import _resolve_category
+
+        redis = MagicMock()
+        redis.set = AsyncMock()
+        result = await _resolve_category(redis, "s1", "resolutions")
+        assert result == "resolutions"
+        redis.set.assert_awaited_once()
+        assert redis.set.await_args.args[0] == "session:s1:category"
+
+    @pytest.mark.asyncio
+    async def test_missing_category_falls_back_to_session_value(self):
+        from app.api.chat import _resolve_category
+
+        redis = MagicMock()
+        redis.set = AsyncMock()
+        redis.get = AsyncMock(return_value="convention")
+        result = await _resolve_category(redis, "s1", None)
+        assert result == "convention"
+        redis.set.assert_not_awaited()
+
+    @pytest.mark.asyncio
+    async def test_no_category_anywhere_returns_none(self):
+        from app.api.chat import _resolve_category
+
+        redis = MagicMock()
+        redis.set = AsyncMock()
+        redis.get = AsyncMock(return_value=None)
+        assert await _resolve_category(redis, "s1", None) is None
+
+    @pytest.mark.asyncio
+    async def test_redis_failure_degrades_graciously(self):
+        """Redis 故障不得阻塞对话：回落到请求自带值（None）"""
+        from app.api.chat import _resolve_category
+
+        redis = MagicMock()
+        redis.set = AsyncMock(side_effect=RuntimeError("redis down"))
+        result = await _resolve_category(redis, "s1", "resolutions")
+        assert result == "resolutions"
+
+    @pytest.mark.asyncio
+    async def test_explicit_category_overwrites_session_value(self):
+        """用户切换分类筛选时，新值覆盖会话值"""
+        from app.api.chat import _resolve_category
+
+        redis = MagicMock()
+        redis.set = AsyncMock()
+        result = await _resolve_category(redis, "s1", "constitution")
+        assert result == "constitution"
+        redis.set.assert_awaited_once()
