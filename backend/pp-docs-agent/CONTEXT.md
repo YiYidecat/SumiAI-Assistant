@@ -15,7 +15,7 @@
 
 | Layer | Technology / Library | Description |
 |---|---|---|
-| **Language & Runtime** | Python 3.14 / Uvicorn | Async ASGI Server |
+| **Language & Runtime** | Python 3.12 / Uvicorn | Async ASGI Server |
 | **Web Framework** | FastAPI (≥0.115.0) | OpenAPI, Pydantic validation, CORS middleware |
 | **Authentication & Security** | PyJWT (≥2.9.0), bcrypt | Bearer token authentication (HS256), salted hash verification |
 | **Database (Relational)** | PostgreSQL + SQLAlchemy 2.0 (asyncpg) | Async ORM with UUID primary keys and `selectinload` |
@@ -115,7 +115,7 @@ backend/pp-docs-agent/
 │   ├── chunker.py           # SectionAwareChunker (structured chunking, ADR 0002)
 │   ├── init_db.py           # PostgreSQL table initializer
 │   └── checks/verify_baseline.py  # corpus–index drift check
-├── tests/                   # pytest suite (84 passed at R2 sign-off)
+├── tests/                   # pytest suite (173 passed at R5 sign-off)
 ├── requirements.txt         # Python dependencies
 ├── .env                     # Local environment configurations (API keys, DSNs)
 └── CONTEXT.md               # Context & Architecture documentation (this file)
@@ -145,7 +145,7 @@ backend/pp-docs-agent/
 ## 6. Critical Engineering Notes & Caveats
 
 1. **PyJWT Usage**:
-   - `python-jose` was replaced with `PyJWT` due to compatibility issues with Python 3.12+/3.14.
+   - `python-jose` was replaced with `PyJWT` due to compatibility issues with newer Python (3.12+).
    - Exceptions are caught using `jwt.exceptions.InvalidTokenError`.
 
 2. **Qdrant Client API Updates**:
@@ -160,7 +160,8 @@ backend/pp-docs-agent/
    - Single file extraction is capped at 10,000 characters to manage LLM context window cost.
 
 5. **Token Expiration Policy**:
-   - JWT access tokens expire after **8 hours** (`JWT_ACCESS_TOKEN_EXPIRE_MINUTES=480`).
+   - JWT access tokens expire after **60 minutes** by default (`JWT_ACCESS_TOKEN_EXPIRE_MINUTES`, `app/config.py`);
+     override via env (e.g. 480 for 8 hours) in deployments that need longer sessions.
 
 ---
 

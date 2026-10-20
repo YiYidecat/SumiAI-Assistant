@@ -86,11 +86,12 @@ backend/pp-docs-agent/
 ## 🚀 快速启动与迁移部署指南
 
 ### 1. 启动 Docker 基础设施
-确保根目录下的 `docker-compose.yml` 已启动：
+基础设施容器（旧 compose 项目 `pp26` 创建）直接启动已存在的容器即可：
 ```bash
-# 在项目根目录下执行
-docker compose up -d
+docker start itu-qdrant itu-postgres itu-redis
 ```
+> 勿 `docker compose up`（不带服务名会尝试构建 backend 镜像并因拉不到
+> python:3.12-slim 失败；新 compose 项目与旧容器撞名）。详见根目录 HANDOFF §2。
 
 ### 2. 创建 Python 虚拟环境并安装依赖
 ```bash

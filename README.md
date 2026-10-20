@@ -55,6 +55,12 @@ docker start itu-qdrant itu-postgres itu-redis
 cd backend/pp-docs-agent
 .venv/Scripts/python -m uvicorn app.main:app --port 8001
 
+或（担心激活的环境还是在base下的话，使用以下命令）
+cd backend/pp-docs-agent
+PYTHONUTF8=1 HF_HUB_OFFLINE=1 KIMI_CHAT_MODEL=kimi-k2.6 \
+  EMBEDDING_MODEL=".../models/bge-m3" RERANK_MODEL=".../models/bge-reranker-v2-m3" \
+  .venv/Scripts/python -m uvicorn app.main:app --port 8001
+
 # 3. 前端（新终端，项目根目录）
 npm install && npm start        # http://localhost:4200
 ```
@@ -67,5 +73,5 @@ npm install && npm start        # http://localhost:4200
 
 - **后端**：R0 基线 ✅ / R1 正确性与安全 ✅ / Kimi + 本地 BGE-M3 切换 ✅ / R2 结构感知切片 ✅（ADR 0002）/ R3 混合检索 + RRF + 精排 ✅（ADR 0001）/ R4 评测体系 + 黄金数据集 ✅（ADR 0004，72 题，检索 Holdout MRR@10=0.685，回答 faithfulness=4.94/5）。
 - **前端**：已接入真实后端（`ChatRealApiService` + JWT 登录/注册）；聊天组件统一经 `ChatApiService` 接缝注入，chat-landing 假会话与 category 过滤链路已修复。
-- **测试**：后端 pytest 141 全绿；E2E 见 `PP2026-test/`；前端暂无单元测试运行器。
+- **测试**：后端 pytest 173 全绿；E2E 见 `PP2026-test/`；前端暂无单元测试运行器。
 - **下一步**：R5 ToolCalling Agent 复合架构 + 检索质量自检回路（ADR 0003），任务见 HANDOFF §4。
