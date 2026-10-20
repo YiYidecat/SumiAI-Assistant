@@ -81,19 +81,17 @@ async def retrieve_node(state: AgentState) -> dict:
     """
     检索节点：混合检索（稠密 + BM25 → RRF 融合 → 精排，ADR 0001）
 
-    自检回路语义（R5）：retrieval_attempts > 0 表示重试——禁用 query 改写，
-    稠密路回退原始 query（改写漂移是低分检索的常见成因）。
+    自检回路语义（R5）：retrieval_attempts > 0 表示重试——传 rewrite=False，
+    稠密路回退原始 query（改写漂移是低分检索的常见成因）。改写开关是调用参数，
+    不触碰共享单例状态，并发会话互不踩踏。
     """
     hybrid = get_hybrid_retriever()
 
-    attempts = state.get("retrieval_attempts", 0)
-
-    # 按配置挂载 query 改写器（稠密路用语义 query，稀疏路仍用原始 query）
-    # 重试尝试禁用改写，避免改写漂移连续两次污染稠密路
-    if settings.enable_query_rewrite and attempts == 0:
+    # 装配期挂载改写器（幂等，仅首次）：运行时的按次开关走 retrieve(rewrite=...)
+    if settings.enable_query_rewrite and hybrid.rewriter is None:
         hybrid.set_rewriter(lambda q: rewrite_query(q, get_llm()))
-    else:
-        hybrid.set_rewriter(None)
+
+    attempts = state.get("retrieval_attempts", 0)
 
     # 获取最后一条用户消息
     last_message = state["messages"][-1]
@@ -102,6 +100,7 @@ async def retrieve_node(state: AgentState) -> dict:
     docs = await hybrid.retrieve(
         user_query=last_message.content,
         category=category,
+        rewrite=(attempts == 0),
     )
 
     return {"retrieved_docs": docs, "retrieval_attempts": attempts + 1}

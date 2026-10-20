@@ -128,6 +128,32 @@ class TestHybridRetriever:
         assert h.dense.calls[0]["query"] == "raw question"
 
     @pytest.mark.asyncio
+    async def test_rewrite_false_skips_mounted_rewriter(self):
+        """候选 1（并发踩踏修复）：改写开关是每次调用的参数，rewrite=False 时
+        即使装配期挂载了改写器也不得调用——并发会话互不影响。"""
+        dense_docs = [_doc("dense hit", 0)]
+        corpus_docs = [_doc("sparse hit", 1)]
+        rewriter = _IdentityRewriter("rewritten query")
+        h = _make_hybrid(dense_docs, corpus_docs, rewriter=rewriter)
+
+        await h.retrieve("raw question", rewrite=False)
+
+        assert rewriter.seen == []
+        assert h.dense.calls[0]["query"] == "raw question"
+
+    @pytest.mark.asyncio
+    async def test_rewrite_true_uses_mounted_rewriter(self):
+        dense_docs = [_doc("dense hit", 0)]
+        corpus_docs = [_doc("sparse hit", 1)]
+        rewriter = _IdentityRewriter("rewritten query")
+        h = _make_hybrid(dense_docs, corpus_docs, rewriter=rewriter)
+
+        await h.retrieve("raw question", rewrite=True)
+
+        assert rewriter.seen == ["raw question"]
+        assert h.dense.calls[0]["query"] == "rewritten query"
+
+    @pytest.mark.asyncio
     async def test_fusion_dedups_and_prefers_dense_metadata(self):
         """同 (source_file, chunk_index) 的文档只出现一次，稠密路元数据优先"""
         shared = _doc("shared doc", 7, section_path="RES 1 > resolves")

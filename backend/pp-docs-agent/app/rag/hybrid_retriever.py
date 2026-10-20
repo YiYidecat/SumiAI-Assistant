@@ -124,14 +124,34 @@ class HybridRetriever:
         self._final_top_k = final_top_k if final_top_k is not None else s.final_top_k
 
     def set_rewriter(self, rewrite_fn: Callable[[str], Awaitable[str]] | None) -> None:
-        """运行时挂载/卸载 query 改写函数（retrieve_node 按 settings 注入）"""
+        """装配期挂载/卸载 query 改写函数（组合点专用，如 benchmarks 接线）。
+
+        运行时的"本次是否改写"语义不得用本方法表达——它是共享单例上的可变全局
+        状态，并发会话互相踩踏（候选 1）。运行时用 retrieve(..., rewrite=...)。
+        """
         self._rewrite_fn = rewrite_fn
 
-    async def retrieve(self, user_query: str, category: str | None = None) -> list[dict]:
-        """混合检索主入口，返回精排后的 top final_top_k 文档。"""
+    @property
+    def rewriter(self) -> Callable[[str], Awaitable[str]] | None:
+        """当前装配的改写函数（只读视图，供装配幂等检查）"""
+        return self._rewrite_fn
+
+    async def retrieve(
+        self,
+        user_query: str,
+        category: str | None = None,
+        rewrite: bool = True,
+    ) -> list[dict]:
+        """混合检索主入口，返回精排后的 top final_top_k 文档。
+
+        Args:
+            rewrite: 本次调用是否使用装配的 query 改写器（默认 True）。
+                自检回路重试传 False——稠密路回退原始 query。按调用隔离，
+                无共享状态，并发安全。
+        """
         # 稠密路用语义改写 query；稀疏路必须用原始 query
         dense_query = user_query
-        if self._rewrite_fn is not None:
+        if rewrite and self._rewrite_fn is not None:
             try:
                 rewritten = await self._rewrite_fn(user_query)
                 if rewritten:

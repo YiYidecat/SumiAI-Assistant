@@ -98,8 +98,9 @@ class TestSelfCheckLoop:
         assert "low confidence" in system_msg
 
     @pytest.mark.asyncio
-    async def test_retry_second_attempt_disables_query_rewrite(self):
-        """第 2 次尝试必须禁用 query 改写（稠密路回退原始 query）"""
+    async def test_retry_second_attempt_passes_rewrite_false(self):
+        """重试语义改为调用参数：首次 rewrite=True，重试 rewrite=False；
+        全程不得触碰 set_rewriter（共享单例的可变状态，并发会话会互相踩踏）"""
         hybrid = _make_hybrid([{"text": "x", "doc_title": "X", "category": "resolutions", "score": -1.0}])
         llm = _make_llm()
 
@@ -110,10 +111,10 @@ class TestSelfCheckLoop:
             graph = build_agent_graph()
             await graph.ainvoke(_input_state())
 
-        # 首次进入挂载改写器；重试时置 None
-        assert hybrid.set_rewriter.call_count == 2
-        assert hybrid.set_rewriter.call_args_list[0].args[0] is not None
-        assert hybrid.set_rewriter.call_args_list[1].args[0] is None
+        calls = hybrid.retrieve.await_args_list
+        assert calls[0].kwargs["rewrite"] is True
+        assert calls[1].kwargs["rewrite"] is False
+        hybrid.set_rewriter.assert_not_called()
 
     @pytest.mark.asyncio
     async def test_no_scores_fails_open_without_retry(self):

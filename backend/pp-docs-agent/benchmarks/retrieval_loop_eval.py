@@ -73,17 +73,21 @@ async def run(split: str | None, verbose: bool = False) -> dict:
     for n, item in enumerate(items, 1):
         gold_keys = {keymap[cid] for cid in item["gold_chunk_ids"] if cid in keymap}
 
-        # attempt 1：与 retrieve_node 一致（改写 + 混合检索）
-        hybrid.set_rewriter(lambda q: rewrite_query(q, llm))
-        baseline_docs = await hybrid.retrieve(user_query=item["question"], category=None)
+        # attempt 1：改写 + 混合检索（与 retrieve_node 一致；改写器装配期挂载一次）
+        if settings.enable_query_rewrite and hybrid.rewriter is None:
+            hybrid.set_rewriter(lambda q: rewrite_query(q, llm))
+        baseline_docs = await hybrid.retrieve(
+            user_query=item["question"], category=None, rewrite=True
+        )
         grade = grade_retrieval(baseline_docs, threshold=settings.retrieval_pass_threshold)
         final_docs = baseline_docs
         attempts = 1
 
         # 未通过且未达上限：禁用改写重试
         while not grade["passed"] and attempts < settings.retrieval_max_attempts:
-            hybrid.set_rewriter(None)
-            final_docs = await hybrid.retrieve(user_query=item["question"], category=None)
+            final_docs = await hybrid.retrieve(
+                user_query=item["question"], category=None, rewrite=False
+            )
             attempts += 1
             grade = grade_retrieval(final_docs, threshold=settings.retrieval_pass_threshold)
 

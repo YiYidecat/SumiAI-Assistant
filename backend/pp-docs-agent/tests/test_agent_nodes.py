@@ -83,6 +83,7 @@ class TestRetrieveNode:
             mock_retriever.retrieve.assert_awaited_once_with(
                 user_query="Tell me about cybersecurity in Res 130",
                 category="resolutions",
+                rewrite=True,
             )
             assert result["retrieved_docs"] == mock_docs
 
