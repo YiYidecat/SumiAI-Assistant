@@ -19,11 +19,10 @@ from app.schemas.chat import (
     SendMessageRequest,
     SessionResponse,
     MessageResponse,
-    StreamChunk,
-    SourceDocument,
 )
 from app.schemas.common import SuccessResponse
 from app.agent.graph import get_agent_graph
+from app.agent.streaming import AgentStreamRunner
 
 router = APIRouter(prefix="/pp-docs", tags=["PP Documents Agent"])
 
@@ -115,30 +114,6 @@ def _session_to_response(session) -> SessionResponse:
         createdAt=session.created_at,
         updatedAt=session.updated_at,
     )
-
-
-def _docs_to_source_documents(docs: list[dict]) -> list[SourceDocument]:
-    """将检索文档列表转为 SourceDocument 列表（按身份键去重，跳过无标题文档）"""
-    seen_keys = set()
-    sources: list[SourceDocument] = []
-    for doc in docs:
-        key = (doc.get("doc_title"), doc.get("source_file"), doc.get("chunk_index"))
-        if key in seen_keys or not doc.get("doc_title"):
-            continue
-        seen_keys.add(key)
-        sources.append(
-            SourceDocument(
-                doc_title=doc.get("doc_title", ""),
-                category=doc.get("category", ""),
-                source_file=doc.get("source_file", ""),
-                chunk_index=doc.get("chunk_index", 0),
-                score=round(doc.get("score", 0.0), 3) if doc.get("score") is not None else None,
-                section_path=doc.get("section_path", ""),
-                heading_level=doc.get("heading_level", 0),
-                page=doc.get("page"),
-            )
-        )
-    return sources
 
 
 @router.post("/sessions", response_model=SessionResponse, status_code=status.HTTP_201_CREATED)
@@ -246,74 +221,29 @@ async def send_message_stream(
     # 解析生效的分类筛选：显式传入持久化到会话；缺省时回落会话缓存值（候选 6）
     effective_category = await _resolve_category(redis, session_id, request.category)
 
+    # 准备 Agent 输入（含多轮历史消息）
+    agent_input = {
+        "messages": agent_messages,
+        "category": effective_category,
+        "retrieved_docs": [],
+        "uploaded_files": files_context,
+    }
+
+    # 流式编排（token 过滤、sources 提取、写库先于 done 的时序契约）
+    # 由深模块 AgentStreamRunner 承载，此处只留 HTTP 壳
+    async def _persist_assistant(text: str) -> None:
+        await crud.create_message(db, session.id, text, "assistant")
+
+    runner = AgentStreamRunner(
+        get_agent_graph(),
+        msg_id=msg_id,
+        persist_assistant=_persist_assistant,
+    )
+
     async def event_generator():
-        """SSE 事件生成器 — 流式输出 Agent 回答"""
-        graph = get_agent_graph()
-        full_response = ""
-        final_state: dict = {}
-
-        try:
-            # 准备 Agent 输入（含多轮历史消息）
-            agent_input = {
-                "messages": agent_messages,
-                "category": effective_category,
-                "retrieved_docs": [],
-                "uploaded_files": files_context,
-            }
-
-            # 双模式流式：messages 产出 LLM token，values 产出每步完整 state
-            #（显式 state 通道取 sources，不依赖 astream_events v2 内部 metadata key）
-            async for mode, payload in graph.astream(
-                agent_input,
-                stream_mode=["messages", "values"],
-            ):
-                if mode == "values":
-                    final_state = payload
-                    continue
-
-                # mode == "messages": payload 为 (chunk, metadata) 元组
-                chunk, metadata = payload
-                if metadata.get("langgraph_node") in ("generate_rag", "generate_direct"):
-                    chunk_content = chunk.content
-                    if chunk_content:
-                        full_response += chunk_content
-                        chunk = StreamChunk(
-                            id=msg_id,
-                            content=chunk_content,
-                            done=False,
-                        )
-                        yield f"data: {chunk.model_dump_json()}\n\n"
-
-            # 保存完整的 assistant 回复到数据库。
-            # 必须先于 done chunk：客户端收到 done 即断开，写库若在此之后会被
-            # uvicorn 取消（CancelledError 中断 flush，还会毒化连接池复用）。
-            if full_response:
-                await crud.create_message(db, session.id, full_response, "assistant")
-
-            # 发送结束标记（sources 取自最终 state 的 retrieved_docs）
-            retrieved_sources = _docs_to_source_documents(
-                final_state.get("retrieved_docs", [])
-            )
-            end_chunk = StreamChunk(
-                id=msg_id,
-                content="",
-                done=True,
-                sources=retrieved_sources if retrieved_sources else None,
-            )
-            yield f"data: {end_chunk.model_dump_json()}\n\n"
-
-        except Exception as e:
-            # Log the full traceback to the uvicorn console for debugging
-            logging.getLogger(__name__).exception(
-                "[chat stream] agent error for session %s", session_id
-            )
-            error_chunk = StreamChunk(
-                id=msg_id,
-                content="",
-                done=True,
-                error=str(e),
-            )
-            yield f"data: {error_chunk.model_dump_json()}\n\n"
+        """SSE 序列化壳：StreamChunk → data: ... 行"""
+        async for chunk in runner.stream(agent_input):
+            yield f"data: {chunk.model_dump_json()}\n\n"
 
     return StreamingResponse(
         event_generator(),

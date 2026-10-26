@@ -8,7 +8,8 @@ import pytest
 from langchain_core.messages.ai import AIMessageChunk
 
 from app.schemas.chat import SourceDocument, StreamChunk, MessageResponse, SendMessageRequest
-from app.api.chat import _docs_to_source_documents, send_message_stream
+from app.api.chat import send_message_stream
+from app.agent.streaming import docs_to_source_documents
 
 
 class TestRAGSources:
@@ -76,7 +77,7 @@ class TestRAGSources:
 
 
 class TestDocsToSourceDocuments:
-    """_docs_to_source_documents：去重、缺字段容错、score 取舍（R5 显式 state 通道）"""
+    """docs_to_source_documents：去重、缺字段容错、score 取舍（R5 显式 state 通道）"""
 
     def _doc(self, **kw):
         base = {
@@ -88,7 +89,7 @@ class TestDocsToSourceDocuments:
         return base
 
     def test_maps_fields_and_rounds_score(self):
-        sources = _docs_to_source_documents([self._doc()])
+        sources = docs_to_source_documents([self._doc()])
         assert len(sources) == 1
         s = sources[0]
         assert s.doc_title == "Doc A"
@@ -98,21 +99,21 @@ class TestDocsToSourceDocuments:
 
     def test_dedupes_by_identity_key(self):
         docs = [self._doc(), self._doc(), self._doc(chunk_index=1)]
-        sources = _docs_to_source_documents(docs)
+        sources = docs_to_source_documents(docs)
         assert len(sources) == 2
 
     def test_skips_docs_without_title(self):
-        sources = _docs_to_source_documents([self._doc(doc_title=None), self._doc()])
+        sources = docs_to_source_documents([self._doc(doc_title=None), self._doc()])
         assert len(sources) == 1
 
     def test_missing_optional_fields_default(self):
-        sources = _docs_to_source_documents([{"doc_title": "Only title"}])
+        sources = docs_to_source_documents([{"doc_title": "Only title"}])
         assert sources[0].score is None
         assert sources[0].section_path == ""
         assert sources[0].page is None
 
     def test_empty_input(self):
-        assert _docs_to_source_documents([]) == []
+        assert docs_to_source_documents([]) == []
 
 
 class _StubGraph:

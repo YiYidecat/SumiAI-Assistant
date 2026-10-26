@@ -88,11 +88,12 @@ backend/pp-docs-agent/
 │   │   ├── state.py         # AgentState TypedDict (explicit keys: route_decision/retrieval_attempts/retrieval_grade)
 │   │   ├── grader.py        # Deterministic retrieval grader (rerank-score threshold, fail-open)
 │   │   ├── nodes.py         # Router, Retrieve, Grade, RAG & Direct LLM Nodes
+│   │   ├── streaming.py     # AgentStreamRunner: graph → StreamChunk 流（写库先于 done 时序契约）
 │   │   └── graph.py         # LangGraph StateGraph builder & singletons (self-check retry loop)
 │   ├── api/                 # REST & SSE Endpoint Handlers
 │   │   ├── router.py        # Master APIRouter aggregator
 │   │   ├── auth.py          # /auth/register, /auth/login, /auth/me
-│   │   ├── chat.py          # /pp-docs/sessions (CRUD & /stream SSE endpoint)
+│   │   ├── chat.py          # /pp-docs/sessions (CRUD & /stream SSE 薄壳，编排见 agent/streaming.py)
 │   │   ├── files.py         # /pp-docs/sessions/{id}/files (PDF/TXT parser & Redis cache)
 │   │   └── health.py        # /health check endpoint
 │   ├── auth/                # Auth Logic
@@ -115,7 +116,7 @@ backend/pp-docs-agent/
 │   ├── chunker.py           # SectionAwareChunker (structured chunking, ADR 0002)
 │   ├── init_db.py           # PostgreSQL table initializer
 │   └── checks/verify_baseline.py  # corpus–index drift check
-├── tests/                   # pytest suite (173 passed at R5 sign-off)
+├── tests/                   # pytest suite (214 passed after 候选 2/5 follow-up)
 ├── requirements.txt         # Python dependencies
 ├── .env                     # Local environment configurations (API keys, DSNs)
 └── CONTEXT.md               # Context & Architecture documentation (this file)
