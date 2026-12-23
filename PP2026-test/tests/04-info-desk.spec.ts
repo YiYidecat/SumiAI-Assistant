@@ -45,7 +45,7 @@ test.describe('PP Info Desk Agent - Landing Page (/ai-agent)', () => {
   /**
    * Test 1: Page shows main heading or welcome text
    * Verifies that the primary landing title is displayed and contains the brand welcome text:
-   * "Ask Sumi AI what you are looking for?" including the brand-styled Sumi and AI logo spans.
+   * "Ask YiYiCat AI what you are looking for?" including the brand-styled YiYiCat and AI logo spans.
    */
   test('1. Page shows main heading or welcome text', async ({ page }) => {
     const heading = page.locator('#landing-title');

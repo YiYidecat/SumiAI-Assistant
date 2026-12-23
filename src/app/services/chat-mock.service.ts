@@ -156,13 +156,13 @@ This is a [conference document library](#).
 \`\`\`javascript
 // Example of a code block
 function greet() {
-  console.log("Hello from Sumi AI!");
+  console.log("Hello from YiYiCat AI!");
 }
 \`\`\``;
     }
 
     return 'Thank you for your question about "' + query + '". ' +
-      'This is a simulated response from the Sumi AI assistant. ' +
+      'This is a simulated response from the YiYiCat AI assistant. ' +
       'In the production version, this will be connected to a real backend that retrieves ' +
       'and synthesises information from official PP26 documents, resolutions, and contributions. ' +
       'Please try one of the example queries to see more specific mock responses.';

@@ -49,7 +49,7 @@ export class SidebarComponent {
     const info = this.auth.userInfo();
     if (info?.username) return info.username;
     // Fallback: read username stored in localStorage during login
-    const raw = localStorage.getItem('sumi_user_info');
+    const raw = localStorage.getItem('yiyicat_user_info');
     try { return raw ? JSON.parse(raw)?.username ?? 'User' : 'User'; } catch { return 'User'; }
   });
 

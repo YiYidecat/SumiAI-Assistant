@@ -167,13 +167,13 @@ test.describe('2. Core Pages Loading & Component Verification', () => {
     // 4a. Main title banner with ITU AI branding
     const landingTitle = page.locator('#landing-title, .landing__title');
     await expect(landingTitle).toBeVisible();
-    await expect(landingTitle).toContainText('Sumi');
+    await expect(landingTitle).toContainText('YiYiCat');
     await expect(landingTitle).toContainText('AI');
 
     // 4b. Chat input form and textarea
     const searchInput = page.locator('#landing-input');
     await expect(searchInput).toBeVisible();
-    await expect(searchInput).toHaveAttribute('aria-label', 'Ask Sumi AI');
+    await expect(searchInput).toHaveAttribute('aria-label', 'Ask YiYiCat AI');
 
     // 4c. Send question button
     const sendButton = page.locator('button.landing__send');
@@ -378,8 +378,8 @@ test.describe('2. Core Pages Loading & Component Verification', () => {
 
     // Ensure client storage is free of auth tokens before navigation
     await page.addInitScript(() => {
-      localStorage.removeItem('sumi_access_token');
-      localStorage.removeItem('sumi_user_info');
+      localStorage.removeItem('yiyicat_access_token');
+      localStorage.removeItem('yiyicat_user_info');
     });
 
     await page.goto(buildUrl('/pp-documents-agent', baseURL), { waitUntil: 'domcontentloaded' });
@@ -401,8 +401,8 @@ test.describe('2. Core Pages Loading & Component Verification', () => {
 
     // Inject non-destructive mock authentication tokens into localStorage
     await page.addInitScript(() => {
-      localStorage.setItem('sumi_access_token', 'playwright_mock_token_for_page_load_verification');
-      localStorage.setItem('sumi_user_info', JSON.stringify({
+      localStorage.setItem('yiyicat_access_token', 'playwright_mock_token_for_page_load_verification');
+      localStorage.setItem('yiyicat_user_info', JSON.stringify({
         id: 'mock-user-001',
         username: 'TestInspector',
         email: 'test.inspector@itu.int'
@@ -427,7 +427,7 @@ test.describe('2. Core Pages Loading & Component Verification', () => {
 
     const ppDocsTitle = page.locator('#pp-docs-title, .pp-docs__title');
     await expect(ppDocsTitle).toBeVisible();
-    await expect(ppDocsTitle).toContainText('Sumi');
+    await expect(ppDocsTitle).toContainText('YiYiCat');
 
     // 4. Verify document category filter tabs are visible
     const tabsNav = page.locator('nav.pp-docs__tabs');
@@ -492,7 +492,7 @@ test.describe('3. Universal Application Shell & Architecture', () => {
       // 3. Verify sidebar brand logo ("ITU AI") is present
       const brandLogo = page.locator('.sidebar__brand .sidebar__logo');
       await expect(brandLogo).toBeVisible();
-      await expect(brandLogo).toContainText('Sumi');
+      await expect(brandLogo).toContainText('YiYiCat');
       await expect(brandLogo).toContainText('AI');
 
       // 4. Verify main content container exists and hosts router-outlet

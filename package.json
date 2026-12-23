@@ -1,7 +1,7 @@
 {
   "name": "pp26",
   "version": "1.0.0",
-  "description": "Sumi AI Platform",
+  "description": "YiYiCat AI Platform",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

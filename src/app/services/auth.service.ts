@@ -25,8 +25,8 @@ export interface UserInfo {
   email: string;
 }
 
-const TOKEN_KEY = 'sumi_access_token';
-const USER_KEY  = 'sumi_user_info';
+const TOKEN_KEY = 'yiyicat_access_token';
+const USER_KEY  = 'yiyicat_user_info';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

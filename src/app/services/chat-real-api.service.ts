@@ -94,7 +94,7 @@ export class ChatRealApiService extends ChatApiService {
       const url   = `${API_BASE}/sessions/${sessionId}/messages/stream`;
       // fetch() bypasses Angular HttpClient interceptors, so we read the
       // token directly from localStorage (same key AuthService uses)
-      const token = localStorage.getItem('sumi_access_token');
+      const token = localStorage.getItem('yiyicat_access_token');
 
       fetch(url, {
         method: 'POST',

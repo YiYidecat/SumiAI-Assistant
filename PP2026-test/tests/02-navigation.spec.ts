@@ -250,7 +250,7 @@ test.describe('Sidebar Navigation Suite', () => {
   /**
    * Test 9: ITU logo/branding is visible in sidebar.
    */
-  test('9. Sumi AI logo/branding is visible in sidebar', async ({ page }) => {
+  test('9. YiYiCat AI logo/branding is visible in sidebar', async ({ page }) => {
     const { brand, logo, poweredBy } = getSidebarLocators(page);
 
     // Verify branding container is visible
@@ -258,7 +258,7 @@ test.describe('Sidebar Navigation Suite', () => {
 
     // Verify logo header is visible and contains "ITU" and "AI"
     await expect(logo).toBeVisible({ timeout: 15_000 });
-    await expect(logo).toContainText('Sumi');
+    await expect(logo).toContainText('YiYiCat');
     await expect(logo).toContainText('AI');
 
     // Verify "Powered by ITU" tagline is visible

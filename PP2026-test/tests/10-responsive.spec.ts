@@ -198,7 +198,7 @@ test.describe('Mobile Viewport (375x812 iPhone SE)', () => {
     const aiLogo = mobileHeader.locator('.app-shell__mobile-accent');
 
     await expect(ituLogo).toBeVisible();
-    await expect(ituLogo).toHaveText('Sumi');
+    await expect(ituLogo).toHaveText('YiYiCat');
 
     await expect(aiLogo).toBeVisible();
     await expect(aiLogo).toHaveText('AI');

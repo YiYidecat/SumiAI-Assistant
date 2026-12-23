@@ -8,7 +8,7 @@ import {
 
 const CHAT_LANDING_CONTENT: ChatLandingContent = {
   titlePrefix: 'Ask',
-  titleHighlight: 'Sumi AI',
+  titleHighlight: 'YiYiCat AI',
   titleSuffix: 'what you are looking for?',
   inputPlaceholder: 'Ask a question about the documents',
   examplesLabel: 'Example of queries:',
@@ -21,14 +21,14 @@ const CHAT_LANDING_CONTENT: ChatLandingContent = {
 
 const EDITING_TOOL_CONTENT: EditingToolContent = {
   titlePrefix: 'Draft it.',
-  titleHighlight: 'Sumi AI',
+  titleHighlight: 'YiYiCat AI',
   titleSuffix: 'refines it.',
   inputPlaceholder: 'Paste your content to improve it.'
 };
 
 const TRANSLATE_CONTENT: TranslateContent = {
   titlePrefix: 'Write it or Upload it.',
-  titleHighlight: 'Sumi AI',
+  titleHighlight: 'YiYiCat AI',
   titleSuffix: 'translates it.',
   languages: [
     { id: 'en', label: 'English' },
@@ -40,18 +40,18 @@ const TRANSLATE_CONTENT: TranslateContent = {
     { id: 'ru', label: 'Русский' },
   ],
   engines: [
-    { id: 'sumi-azure', label: 'Sumi Translate - Azure' },
-    { id: 'sumi-deepl', label: 'Sumi Translate - DeepL' },
-    { id: 'sumi-google', label: 'Sumi Translate - Google' },
+    { id: 'yiyicat-azure', label: 'YiYiCat Translate - Azure' },
+    { id: 'yiyicat-deepl', label: 'YiYiCat Translate - DeepL' },
+    { id: 'yiyicat-google', label: 'YiYiCat Translate - Google' },
   ],
   defaultInputLanguageId: 'en',
   defaultOutputLanguageId: 'zh-cn',
-  defaultEngineId: 'sumi-azure',
+  defaultEngineId: 'yiyicat-azure',
 };
 
 const PP_DOCUMENTS_AGENT_CONTENT: PpDocumentsAgentContent = {
   titlePrefix: 'Ask',
-  titleHighlight: 'Sumi AI',
+  titleHighlight: 'YiYiCat AI',
   titleSuffix: 'what you are looking for?',
   subtitle:
     'The current workspace covers PP-22 resolutions and contributions, plus the Constitution and Convention. More documents will be added later.',

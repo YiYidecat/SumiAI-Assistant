@@ -362,19 +362,19 @@ test.describe('Session Management', () => {
   });
 
   /**
-   * Test 12: Verify localStorage contains sumi_access_token when authenticated
+   * Test 12: Verify localStorage contains yiyicat_access_token when authenticated
    * Checks that the client session storage holds a valid JWT token string.
    */
-  test('12. Verify localStorage contains sumi_access_token when authenticated', async ({ page }) => {
-    const token = await page.evaluate(() => localStorage.getItem('sumi_access_token'));
+  test('12. Verify localStorage contains yiyicat_access_token when authenticated', async ({ page }) => {
+    const token = await page.evaluate(() => localStorage.getItem('yiyicat_access_token'));
 
     // Assert that the token is present and non-empty
     expect(token).toBeTruthy();
     expect(typeof token).toBe('string');
     expect(token!.trim().length).toBeGreaterThan(0);
 
-    // Also inspect sumi_user_info if present in localStorage
-    const userInfoRaw = await page.evaluate(() => localStorage.getItem('sumi_user_info'));
+    // Also inspect yiyicat_user_info if present in localStorage
+    const userInfoRaw = await page.evaluate(() => localStorage.getItem('yiyicat_user_info'));
     if (userInfoRaw) {
       const userInfo = JSON.parse(userInfoRaw);
       expect(userInfo).toHaveProperty('username');

@@ -66,10 +66,10 @@ test.describe('PP Documents Agent (/pp-documents-agent)', () => {
     // Ensure authentication state exists in localStorage as a safety net
     // (Preserves existing token if already injected via Playwright storageState)
     await page.addInitScript(() => {
-      if (!localStorage.getItem('sumi_access_token')) {
-        localStorage.setItem('sumi_access_token', 'mock_authenticated_session_token');
+      if (!localStorage.getItem('yiyicat_access_token')) {
+        localStorage.setItem('yiyicat_access_token', 'mock_authenticated_session_token');
         localStorage.setItem(
-          'sumi_user_info',
+          'yiyicat_user_info',
           JSON.stringify({
             id: 'itu-authenticated-user',
             username: 'ITU Test User',
@@ -112,7 +112,7 @@ test.describe('PP Documents Agent (/pp-documents-agent)', () => {
     const logoItu = page.locator('.pp-docs .brand-word');
     const logoAi = page.locator('.pp-docs .brand-accent');
     await expect(logoItu).toBeVisible();
-    await expect(logoItu).toHaveText(/Sumi/);
+    await expect(logoItu).toHaveText(/YiYiCat/);
     await expect(logoAi).toBeVisible();
     await expect(logoAi).toHaveText(/AI/);
 
@@ -316,7 +316,7 @@ test.describe('PP Documents Agent (/pp-documents-agent)', () => {
     expect(placeholder).toMatch(/Ask a question about the documents/i);
 
     // Verify accessibility ARIA label
-    await expect(textarea).toHaveAttribute('aria-label', 'Ask Sumi AI');
+    await expect(textarea).toHaveAttribute('aria-label', 'Ask YiYiCat AI');
 
     // Test typing a sample non-destructive query
     const sampleQuery = 'What are the key resolutions adopted at ITU PP-22?';

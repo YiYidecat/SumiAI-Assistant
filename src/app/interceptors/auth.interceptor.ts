@@ -31,8 +31,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         // Token expired or invalid — clear session and redirect to login
         auth.token.set(null);
         auth.userInfo.set(null);
-        localStorage.removeItem('sumi_access_token');
-        localStorage.removeItem('sumi_user_info');
+        localStorage.removeItem('yiyicat_access_token');
+        localStorage.removeItem('yiyicat_user_info');
         void router.navigate(['/login'], {
           queryParams: { reason: 'session_expired' },
         });

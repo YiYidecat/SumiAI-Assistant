@@ -14,7 +14,7 @@ The **ITU AI Platform** is a full-stack application for the ITU Plenipotentiary 
 
 ### Key Technical Specs
 - **Core Framework**: Angular 18, fully standalone (no NgModules).
-- **Brand & Styling**: Brand renamed to **Sumi AI** (de-branded from ITU logo/wordmark). Tailwind CSS v3 + custom CSS (`clamp()` sizing), Claude-inspired warm palette (cream paper `#F5F3EE`, terracotta accent `#D97757`/`#C96442`, warm charcoal `#1F1E1B`, custom warm `neutral` palette in `tailwind.config.js`, HSL tokens in `src/styles.css`), frosted glass surfaces (`.surface-card`, `.search-glass`, translucent sidebar/right-side panels with `backdrop-filter: blur(...)`, warm ambient radial-gradient washes on `.app-shell__ai-window`), system sans-serif font stack (`font-sans`). `localStorage` auth keys are `sumi_access_token` and `sumi_user_info`.
+- **Brand & Styling**: Brand renamed to **YiYiCat AI** (de-branded from ITU logo/wordmark). Tailwind CSS v3 + custom CSS (`clamp()` sizing), Claude-inspired warm palette (cream paper `#F5F3EE`, terracotta accent `#D97757`/`#C96442`, warm charcoal `#1F1E1B`, custom warm `neutral` palette in `tailwind.config.js`, HSL tokens in `src/styles.css`), frosted glass surfaces (`.surface-card`, `.search-glass`, translucent sidebar/right-side panels with `backdrop-filter: blur(...)`, warm ambient radial-gradient washes on `.app-shell__ai-window`), system sans-serif font stack (`font-sans`). `localStorage` auth keys are `yiyicat_access_token` and `yiyicat_user_info`.
 - **UI Components**: IBM Carbon Components Angular + `@carbon/icons`.
 - **LLM**: Kimi (Moonshot OpenAI-compatible API), default model `kimi-k2.6`.
 - **Embedding**: local BGE-M3 (1024-dim) via sentence-transformers, model cached under `backend/pp-docs-agent/models/bge-m3`.
@@ -30,7 +30,7 @@ src/
 ├── app/
 │   ├── app.routes.ts                # All routes (see §3); lazy-loaded via loadComponent
 │   ├── guards/auth.guard.ts         # Protects pp-documents-agent routes (JWT check)
-│   ├── interceptors/auth.interceptor.ts  # Attaches Bearer token (localStorage key: sumi_access_token)
+│   ├── interceptors/auth.interceptor.ts  # Attaches Bearer token (localStorage key: yiyicat_access_token)
 │   ├── directives/auto-resize.directive.ts
 │   ├── pipes/markdown.pipe.ts       # marked + DOMPurify
 │   ├── components/

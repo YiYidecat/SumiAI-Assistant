@@ -95,7 +95,7 @@ test.describe('TC-08: Translation Tool', () => {
     const hasEngineOptions = pageText.includes('Azure') ||
                               pageText.includes('DeepL') ||
                               pageText.includes('Google') ||
-                              pageText.includes('Sumi Translate') ||
+                              pageText.includes('YiYiCat Translate') ||
                               pageText.includes('engine');
     expect(hasEngineOptions).toBeTruthy();
   });
