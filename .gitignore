@@ -25,8 +25,16 @@ yarn-error.log*
 
 # Environment
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+backend/pp-docs-agent/.env
+
+# E2E 登录态（含本地会话凭证，不入库）
+PP2026-test/auth-state.json
+
+# 本地文档与 Word 临时锁文件（行动手册不入库）
+*.docx
+~$*
 
 # === Python ===
 .venv/
@@ -35,10 +43,10 @@ __pycache__/
 *.pyc
 .pytest_cache/
 # 本地 Embedding 模型（ModelScope/HF 下载，不入库）
+models/
 backend/pp-docs-agent/models/
 
 # Dependencies
-package-lock.json
 yarn.lock
 
 # agents

@@ -5,12 +5,10 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import get_settings
+from app.config import Settings, get_settings
 from app.api.router import api_router
 from app.db.database import init_db, close_db
 from app.dependencies import close_redis
-
-settings = get_settings()
 
 
 @asynccontextmanager
@@ -26,23 +24,28 @@ async def lifespan(app: FastAPI):
     print("[CLOSED] 数据库与 Redis 连接已关闭")
 
 
-app = FastAPI(
-    title="PP Documents Agent API",
-    description="ITU AI 平台 - PP 文档智能问答 Agent 微服务",
-    version="0.1.0",
-    lifespan=lifespan,
-    docs_url="/docs",
-    redoc_url="/redoc",
-)
+def create_app(settings: Settings | None = None) -> FastAPI:
+    cfg = settings or get_settings()
+    app = FastAPI(
+        title="PP Documents Agent API",
+        description="ITU AI 平台 - PP 文档智能问答 Agent 微服务",
+        version="0.1.0",
+        lifespan=lifespan,
+        docs_url="/docs" if cfg.is_dev_mode else None,
+        redoc_url="/redoc" if cfg.is_dev_mode else None,
+        openapi_url="/openapi.json" if cfg.is_dev_mode else None,
+    )
 
-# CORS 中间件 - 开发阶段允许所有来源
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:4200"],  # Angular 开发服务器
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=cfg.cors_origin_list,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
-# 注册路由
-app.include_router(api_router, prefix="/api/v1")
+    app.include_router(api_router, prefix="/api/v1")
+    return app
+
+
+app = create_app()

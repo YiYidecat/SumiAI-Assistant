@@ -105,13 +105,15 @@ To maintain layout integrity across devices and browser scales:
 
 ### Prerequisites
 - Node.js `>= 18`, npm `>= 9`; Python `>= 3.10` (backend venv); Docker Desktop (postgres/redis/qdrant).
+- **Git**: `origin` = `https://github.com/YiYidecat/SumiAI-Assistant` (public); single trunk branch `main` (local legacy branches consolidated in Day 1 stage-0 cleanup).
 
 ### Commands
-- **Frontend**: `npm install` → `npm start` (port 4200, proxies `/api` → 8001).
+- **Frontend**: `npm ci` (lockfile committed) → `npm start` (port 4200, proxies `/api` → 8001); CI/local gates: `npm run typecheck` + `npm run build` (production `fileReplacements` active).
 - **Backend** (from `backend/pp-docs-agent`, use the project `.venv`):
   - Infra: `docker start itu-qdrant itu-postgres itu-redis` (see HANDOFF §2 for the docker-compose gotcha).
   - Tests: `.venv/Scripts/python -m pytest tests/ -v`
   - Serve: `PYTHONUTF8=1 HF_HUB_OFFLINE=1 .venv/Scripts/python -m uvicorn app.main:app --port 8001`
+  - CORS & docs: `CORS_ORIGINS` (comma-separated, default `http://localhost:4200`) drives `allow_origins`; `/docs`, `/redoc`, `/openapi.json` only enabled when `Settings.is_dev_mode` is true (disabled in production `APP_ENV != dev` with `DEBUG=false`).
 - **Backend docs**: `backend/pp-docs-agent/README.md` (runbook + ADR index), `HANDOFF_当前进度_2026-10-15.md` (live progress + environment gotchas).
 
 ---

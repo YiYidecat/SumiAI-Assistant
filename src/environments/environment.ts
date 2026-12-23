@@ -1,8 +1,8 @@
 /**
  * Development environment configuration.
- * Replace apiBaseUrl with the real backend URL once available.
+ * API calls use relative paths proxied by the dev server (proxy.conf.json).
  */
 export const environment = {
   production: false,
-  apiBaseUrl: 'http://localhost:3000/api',
+  apiBaseUrl: '/api',
 } as const;

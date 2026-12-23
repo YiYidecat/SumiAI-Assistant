@@ -75,10 +75,15 @@ class Settings(BaseSettings):
     # 运行环境（dev 之外且 debug=false 视为生产模式）
     app_env: str = "dev"
     debug: bool = False
+    cors_origins: str = "http://localhost:4200"
 
     # Server
     host: str = "0.0.0.0"
     port: int = 8001
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 
     @property
     def is_dev_mode(self) -> bool:
