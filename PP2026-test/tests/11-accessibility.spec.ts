@@ -319,7 +319,7 @@ test.describe('Accessibility (TC-11)', () => {
     // Specifically verify the landing chat query textarea has an explicit aria-label
     const chatInput = page.locator('textarea#landing-input');
     await expect(chatInput).toBeVisible();
-    await expect(chatInput).toHaveAttribute('aria-label', 'Ask ITU AI');
+    await expect(chatInput).toHaveAttribute('aria-label', 'Ask Sumi AI');
   });
 
   /**

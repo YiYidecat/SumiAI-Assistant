@@ -9,5 +9,5 @@ import { AppShellComponent } from './components/app-shell/app-shell.component';
   styleUrl: './app.component.css',
 })
 export class AppComponent {
-  title = 'ITU AI Platform';
+  title = 'Sumi AI';
 }

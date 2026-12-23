@@ -4,10 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg,
-      rgba(217, 237, 245, 0.92) 0%,
-      rgba(101, 131, 143, 0.92) 50%,
-      rgba(71, 116, 134, 0.92) 100%);
+  background: radial-gradient(circle at 20% 18%, rgba(217, 119, 87, 0.22), transparent 48%), radial-gradient(circle at 84% 82%, rgba(214, 166, 120, 0.24), transparent 50%), linear-gradient(135deg, #F7F4EE 0%, #F2E9DD 100%);
   padding: 1.5rem;
 }
 
@@ -15,13 +12,13 @@
 .auth-card {
   width: 100%;
   max-width: 26rem;
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 253, 249, 0.58);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 1.25rem;
   padding: 2.5rem 2rem;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 28px 72px -20px rgba(92, 64, 44, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   animation: fadeSlideIn 0.4s ease both;
 }
 
@@ -53,27 +50,22 @@
   letter-spacing: -0.04em;
 }
 
-.auth-logo__itu {
-  color: #fff;
-}
+.auth-logo__word { color: #1F1E1B; }
 
-.auth-logo__ai {
-  background: linear-gradient(135deg, hsl(195, 100%, 60%), hsl(220, 90%, 65%));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.auth-logo__accent { margin-left: 0.22em; color: rgba(255, 255, 255, 0.62); 
+  color: #C96442;
 }
 
 .auth-title {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #fff;
+  color: #1F1E1B;
   margin: 0 0 0.375rem;
 }
 
 .auth-subtitle {
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: #6E675B;
   margin: 0;
 }
 
@@ -94,15 +86,15 @@
 .auth-label {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.75);
+  color: #4B463E;
 }
 
 .auth-input {
   padding: 0.6875rem 1rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(216, 208, 194, 0.95);
   border-radius: 0.625rem;
-  color: #fff;
+  color: #1F1E1B;
   font-size: 0.9375rem;
   font-family: inherit;
   outline: none;
@@ -110,20 +102,22 @@
 }
 
 .auth-input::placeholder {
-  color: rgba(255, 255, 255, 0.3);
+  color: #A69E91;
 }
 
 .auth-input:focus {
-  border-color: hsl(195, 100%, 60%);
-  background: rgba(255, 255, 255, 0.09);
+  border-color: #D97757;
+  background: rgba(255, 255, 255, 0.88);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.18);
 }
 
 /* ── Error alert ──────────────────────────────────────────────────────────── */
 .auth-error {
   font-size: 0.8125rem;
-  color: hsl(5, 90%, 65%);
-  background: rgba(255, 60, 60, 0.08);
-  border: 1px solid rgba(255, 60, 60, 0.2);
+  color: #B42318;
+  background: rgba(220, 38, 38, 0.07);
+  border: 1px solid rgba(220, 38, 38, 0.2);
   border-radius: 0.5rem;
   padding: 0.5rem 0.75rem;
   margin: 0;
@@ -131,9 +125,9 @@
 
 .auth-info {
   font-size: 0.8125rem;
-  color: hsl(45, 100%, 70%);
-  background: rgba(255, 200, 50, 0.08);
-  border: 1px solid rgba(255, 200, 50, 0.2);
+  color: #8A530F;
+  background: rgba(217, 160, 40, 0.1);
+  border: 1px solid rgba(217, 160, 40, 0.24);
   border-radius: 0.5rem;
   padding: 0.5rem 0.75rem;
   margin: 0;
@@ -147,8 +141,8 @@
   gap: 0.5rem;
   margin-top: 0.5rem;
   padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, hsl(195, 86%, 50%), hsl(220, 67%, 63%));
-  color: #fff;
+  background: #D97757;
+  color: #FFFFFF;
   font-size: 0.9375rem;
   font-weight: 700;
   font-family: inherit;
@@ -159,8 +153,10 @@
 }
 
 .auth-btn:hover:not(:disabled) {
-  opacity: 0.9;
+  background: #C96442;
+  opacity: 1;
   transform: translateY(-1px);
+  box-shadow: 0 8px 20px -8px rgba(201, 100, 66, 0.45);
 }
 
 .auth-btn:active:not(:disabled) {
@@ -175,8 +171,8 @@
 .auth-btn__spinner {
   width: 1rem;
   height: 2rem;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.38);
+  border-top-color: #FFFFFF;
   border-radius: 50%;
   animation: spin 0.75s linear infinite;
 }
@@ -192,11 +188,11 @@
   text-align: center;
   margin-top: 1.5rem;
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: #8C8375;
 }
 
 .auth-link {
-  color: hsl(195, 100%, 65%);
+  color: #C15A3B;
   font-weight: 600;
   text-decoration: none;
 }

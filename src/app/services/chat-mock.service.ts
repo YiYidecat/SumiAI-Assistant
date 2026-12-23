@@ -8,7 +8,7 @@ import { ChatApiService } from './chat-api.service';
  * In-memory mock implementation of ChatApiService.
  * Simulates word-by-word SSE streaming with a 50 ms interval.
  * Replace this binding in main.ts with a real HttpClient-based service
- * once the ITU backend is available.
+ * once the backend is available.
  */
 @Injectable({
   providedIn: 'root',
@@ -106,14 +106,14 @@ export class ChatMockService extends ChatApiService {
 
     if (lower.includes('document') || lower.includes('latest')) {
       return 'Here are the latest documents currently under discussion at PP26: ' +
-        'Document 1 — Proposal on ITU Strategic Plan 2024-2027 (C24/1), ' +
-        'Document 2 — Amendment to the ITU Convention Article 8 (C24/2), ' +
+        'Document 1 — Proposal on Strategic Plan 2024-2027 (C24/1), ' +
+        'Document 2 — Amendment to the Convention Article 8 (C24/2), ' +
         'Document 3 — Resolution on Bridging the Digital Divide (C24/3). ' +
         'These documents are open for contributions until the end of the plenary session.';
     }
 
     if (lower.includes('director') || lower.includes('candidate')) {
-      return 'The following candidates have been nominated for ITU Director positions: ' +
+      return 'The following candidates have been nominated for Director positions: ' +
         'Candidate A — Dr. Maria Chen, 20 years of experience in telecommunications policy, ' +
         'previously served as Deputy Director of the Radiocommunication Bureau. ' +
         'Candidate B — Mr. James Okonkwo, 15 years in digital infrastructure development, ' +
@@ -126,7 +126,7 @@ export class ChatMockService extends ChatApiService {
         'PP-22 was held in Bucharest, Romania (26 Sep – 14 Oct 2022). ' +
         'PP-18 was held in Dubai, UAE (29 Oct – 16 Nov 2018). ' +
         'PP-14 was held in Busan, Republic of Korea (20 Oct – 7 Nov 2014). ' +
-        'Official records and outcome documents are available on the ITU website under the PP section.';
+        'Official records and outcome documents are available in the conference document library.';
     }
 
     if (lower.includes('markdown') || lower.includes('test')) {
@@ -134,7 +134,7 @@ export class ChatMockService extends ChatApiService {
 
 ### 1. Typography & Formatting
 You can use *italic*, **bold**, and ~~strikethrough~~ text.
-This is a [link to the ITU Website](https://www.itu.int).
+This is a [conference document library](#).
 
 ### 2. Lists
 - First bullet point
@@ -156,13 +156,13 @@ This is a [link to the ITU Website](https://www.itu.int).
 \`\`\`javascript
 // Example of a code block
 function greet() {
-  console.log("Hello from ITU PP26!");
+  console.log("Hello from Sumi AI!");
 }
 \`\`\``;
     }
 
     return 'Thank you for your question about "' + query + '". ' +
-      'This is a simulated response from the ITU AI assistant. ' +
+      'This is a simulated response from the Sumi AI assistant. ' +
       'In the production version, this will be connected to a real backend that retrieves ' +
       'and synthesises information from official PP26 documents, resolutions, and contributions. ' +
       'Please try one of the example queries to see more specific mock responses.';

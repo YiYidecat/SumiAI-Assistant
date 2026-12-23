@@ -14,7 +14,7 @@
           <!-- User message -->
           @if (msg.type === 'user') {
             <div class="conversation__message conversation__message--user flex w-full justify-end mb-5">
-            <div class="conversation__message-bubble max-w-[min(80%,36rem)] py-3 px-[1.125rem] bg-[#D1EBF5] rounded-[0.85rem]">
+            <div class="conversation__message-bubble max-w-[min(80%,36rem)] py-3 px-[1.125rem] bg-[#efece7] rounded-[0.85rem]">
                 <p class="conversation__message-text m-0 text-black font-normal leading-[1.5]">{{ msg.content }}</p>
               </div>
             </div>
@@ -33,7 +33,7 @@
                 >
                   <span class="conversation__avatar-pulse"></span>
                   <span class="conversation__avatar-pulse conversation__avatar-pulse--outer"></span>
-                  <div class="conversation__avatar w-[0.9rem] h-[0.9rem] rounded-full bg-[#009CD5] shrink-0"></div>
+                  <div class="conversation__avatar w-[0.9rem] h-[0.9rem] rounded-full bg-[#1d1b17] shrink-0"></div>
                 </div>
               }
 
@@ -43,7 +43,7 @@
                   <!-- Streaming: plain text + blinking cursor -->
                   <p class="conversation__message-text m-0 text-foreground leading-[1.75] whitespace-pre-wrap break-words">
                     {{ msg.content }}<span
-                      class="conversation__cursor inline-block w-0.5 h-[1.1em] bg-itu-blue rounded-[1px] ml-0.5 align-text-bottom conversation__cursor--visible"
+                      class="conversation__cursor inline-block w-0.5 h-[1.1em] bg-primary rounded-[1px] ml-0.5 align-text-bottom conversation__cursor--visible"
                       aria-hidden="true"
                     ></span>
                   </p>
@@ -56,9 +56,9 @@
 
                   <!-- RAG Reference Sources Section -->
                   @if (msg.sources && msg.sources.length > 0) {
-                    <div class="conversation__sources mt-3 pt-3 border-t border-[#e2e8f0] flex flex-col gap-2">
-                      <div class="flex items-center gap-1.5 text-xs font-semibold text-[#52717c]">
-                        <svg class="w-3.5 h-3.5 text-itu-blue shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <div class="conversation__sources mt-3 pt-3 border-t border-[#eeebe4] flex flex-col gap-2">
+                      <div class="flex items-center gap-1.5 text-xs font-semibold text-neutral-600">
+                        <svg class="w-3.5 h-3.5 text-neutral-800 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                           <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                         </svg>
                         <span>References & Cited Documents ({{ msg.sources.length }})</span>
@@ -66,15 +66,15 @@
 
                       <div class="flex flex-wrap gap-2">
                         @for (source of msg.sources; track $index) {
-                          <div class="conversation__source-card flex items-center gap-2 py-1.5 px-2.5 bg-[#f4f8fa] hover:bg-[#e8f3f7] border border-[#d3e2e8] rounded-md transition-colors text-xs text-[#21272A] max-w-full">
-                            <svg class="w-3.5 h-3.5 text-[#009CD5] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                          <div class="conversation__source-card flex items-center gap-2 py-1.5 px-2.5 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 rounded-md transition-colors text-xs text-[#2a2722] max-w-full">
+                            <svg class="w-3.5 h-3.5 text-neutral-800 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                               <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
                             </svg>
                             <div class="flex flex-col min-w-0">
-                              <span class="font-medium truncate max-w-[20rem] text-[#004f6e]" [title]="source.doc_title">{{ source.doc_title }}</span>
-                              <div class="flex items-center gap-1.5 text-[10px] text-[#6b858e]">
+                              <span class="font-medium truncate max-w-[20rem] text-neutral-900" [title]="source.doc_title">{{ source.doc_title }}</span>
+                              <div class="flex items-center gap-1.5 text-[10px] text-[#888072]">
                                 @if (source.category) {
-                                  <span class="uppercase tracking-wider font-semibold text-[#007a99]">{{ source.category }}</span>
+                                  <span class="uppercase tracking-wider font-semibold text-neutral-700">{{ source.category }}</span>
                                   <span>•</span>
                                 }
                                 <span class="truncate max-w-[12rem]">{{ source.source_file || 'Document' }}</span>
@@ -138,7 +138,7 @@
 
       <!-- ── Floating bottom input bar ── -->
       <div class="conversation__bottom-bar absolute bottom-6 left-0 right-0 flex justify-center pointer-events-none">
-        <form class="conversation__search flex flex-col w-full max-w-[40rem] gap-2 p-3 bg-white border border-[#AEBDC380] rounded-[2.4375rem] pointer-events-auto transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md surface-card" (ngSubmit)="onSend()">
+  <form class="conversation__search search-glass flex flex-col w-full max-w-[40rem] gap-2 p-3 border border-white/65 rounded-[2.4375rem] pointer-events-auto transition-all duration-200 " (ngSubmit)="onSend()">
           
           @if (droppedFiles().length > 0) {
             <div class="flex flex-wrap gap-3 w-full px-2">
@@ -150,7 +150,7 @@
 
           <div class="flex w-full items-end gap-2">
             <input #fileInput type="file" accept=".pdf,.txt" class="hidden" (change)="onFileSelected($event)" multiple />
-            <button type="button" class="conversation__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#91aab2] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Add content" [disabled]="isStreaming()" (click)="fileInput.click()">
+            <button type="button" class="conversation__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#aaa49a] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-neutral-900 hover:bg-neutral-100 disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Add content" [disabled]="isStreaming()" (click)="fileInput.click()">
               <svg ibmIcon="add" size="16" style="display:block;width:18px;height:18px;color:#000000;"></svg>
             </button>
 
@@ -159,7 +159,7 @@
               #chatInput
               appAutoResize
               id="chat-input"
-              class="conversation__input min-w-0 flex-1 text-foreground bg-transparent border-0 outline-none font-[inherit] placeholder:text-[#b4c5ca] disabled:opacity-60 disabled:cursor-not-allowed resize-none overflow-y-auto"
+              class="conversation__input min-w-0 flex-1 text-foreground bg-transparent border-0 outline-none font-[inherit] placeholder:text-[#c5c1b9] disabled:opacity-60 disabled:cursor-not-allowed resize-none overflow-y-auto"
               style="max-height: 250px; min-height: 32px; padding-top: 4px; padding-bottom: 4px;"
               placeholder="Ask a follow-up question…"
               [ngModel]="inputQuery()"
@@ -170,14 +170,14 @@
               (keydown.enter)="onSend(); $event.preventDefault()"
             ></textarea>
 
-            <button type="button" class="conversation__mic-button grid w-8 h-8 shrink-0 place-items-center text-muted-foreground rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc] disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Use microphone" [disabled]="isStreaming()">
+            <button type="button" class="conversation__mic-button grid w-8 h-8 shrink-0 place-items-center text-muted-foreground rounded-pill cursor-pointer transition-all duration-200 hover:text-neutral-900 hover:bg-neutral-100 disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Use microphone" [disabled]="isStreaming()">
               <svg ibmIcon="microphone" size="16" style="display:block;width:22px;height:22px;"></svg>
             </button>
 
             <button
               type="submit"
               id="send-message-btn"
-              class="conversation__send grid w-8 h-8 shrink-0 place-items-center p-0 text-white bg-itu-blue border-0 rounded-full shadow-itu-send cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2"
+              class="conversation__send grid w-8 h-8 shrink-0 place-items-center p-0 text-white bg-primary border-0 rounded-full shadow-sm cursor-pointer transition-all duration-200 hover:bg-[#C96442] hover:shadow-md focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2"
               aria-label="Send message"
               [disabled]="isStreaming() || !inputQuery().trim()"
             >

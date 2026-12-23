@@ -1,18 +1,18 @@
-<div class="relative inline-flex flex-col justify-between items-start bg-white rounded-[1rem] p-[0.625rem] min-w-[5rem] max-w-[8rem] min-h-[4.5rem] box-border border border-[#E9F4F8] shadow-sm">
+<div class="relative inline-flex flex-col justify-between items-start bg-white rounded-[1rem] p-[0.625rem] min-w-[5rem] max-w-[8rem] min-h-[4.5rem] box-border border border-[#f3f1ed] shadow-sm">
   <button 
     type="button" 
-    class="absolute top-[-0.3rem] right-[-0.3rem] grid place-items-center w-5 h-5 bg-white border border-[#E9F4F8] rounded-full text-[#6b8189] cursor-pointer shadow-sm hover:text-black hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 transition-colors"
+    class="absolute top-[-0.3rem] right-[-0.3rem] grid place-items-center w-5 h-5 bg-white border border-[#f3f1ed] rounded-full text-[#857d6f] cursor-pointer shadow-sm hover:text-black hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 transition-colors"
     aria-label="Remove file"
     (click)="remove.emit()"
   >
     <app-carbon-icon name="close" [size]="12" />
   </button>
   
-  <span class="w-full text-black text-left font-gibson text-[10px] leading-[10px] tracking-[0px] font-normal break-words whitespace-normal line-clamp-3 mb-2" [title]="file.name">
+  <span class="w-full text-black text-left font-sans text-[10px] leading-[10px] tracking-[0px] font-normal break-words whitespace-normal line-clamp-3 mb-2" [title]="file.name">
     {{ file.name }}
   </span>
   
-  <div class="mt-auto inline-flex items-center justify-center px-1 py-0.5 bg-[#E9F4F8] rounded-sm text-[8px] font-bold text-gray-700 tracking-wider">
+  <div class="mt-auto inline-flex items-center justify-center px-1 py-0.5 bg-[#f3f1ed] rounded-sm text-[8px] font-bold text-gray-700 tracking-wider">
     {{ fileExtension }}
   </div>
 </div>

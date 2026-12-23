@@ -194,11 +194,11 @@ test.describe('Mobile Viewport (375x812 iPhone SE)', () => {
     await expect(mobileHeader).toBeVisible();
 
     // Verify "ITU" and "AI" logo spans inside the mobile header
-    const ituLogo = mobileHeader.locator('.app-shell__mobile-ITU');
-    const aiLogo = mobileHeader.locator('.app-shell__mobile-AI');
+    const ituLogo = mobileHeader.locator('.app-shell__mobile-word');
+    const aiLogo = mobileHeader.locator('.app-shell__mobile-accent');
 
     await expect(ituLogo).toBeVisible();
-    await expect(ituLogo).toHaveText('ITU');
+    await expect(ituLogo).toHaveText('Sumi');
 
     await expect(aiLogo).toBeVisible();
     await expect(aiLogo).toHaveText('AI');

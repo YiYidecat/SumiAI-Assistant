@@ -93,16 +93,16 @@ test.describe('Editing Tool Page (/editing-tool)', () => {
     // Verify title contains brand prefix, ITU AI span, and suffix: "Draft it. ITU AI refines it."
     const titleText = await title.textContent();
     expect(titleText).toContain('Draft it.');
-    expect(titleText).toContain('ITU');
+    expect(titleText).toContain('Sumi');
     expect(titleText).toContain('AI');
     expect(titleText).toContain('refines it.');
 
     // Verify ITU and AI sub-elements in the title
-    const logoItu = title.locator('.logo-itu');
+    const logoItu = title.locator('.brand-word');
     await expect(logoItu).toBeVisible();
-    await expect(logoItu).toHaveText(/ITU/);
+    await expect(logoItu).toHaveText(/Sumi/);
 
-    const logoAi = title.locator('.logo-ai');
+    const logoAi = title.locator('.brand-accent');
     await expect(logoAi).toBeVisible();
     await expect(logoAi).toHaveText(/AI/);
 

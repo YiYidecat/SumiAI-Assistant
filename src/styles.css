@@ -4,26 +4,25 @@
 
 @layer base {
   :root {
-    --background: 195 68% 93%;
-    --foreground: 205 57% 8%;
-    --primary: 195 83% 38%;
+    --background: 43 26% 95%;
+    --foreground: 45 7% 11%;
+    --primary: 15 63% 60%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 190 62% 88%;
-    --secondary-foreground: 205 57% 8%;
-    --muted: 194 48% 89%;
-    --muted-foreground: 200 18% 45%;
-    --accent: 187 58% 84%;
-    --accent-foreground: 205 57% 8%;
-    --border: 190 41% 80%;
-    --input: 190 36% 86%;
-    --ring: 194 83% 38%;
-    --brand-teal: 190 75% 28%;
-    --page-background: 195 68% 93%;
-    --sidebar: 190 55% 88%;
-    --sidebar-foreground: 206 41% 14%;
-    --sidebar-active: 185 51% 78%;
-    --sidebar-border: 190 48% 84%;
-    --shadow-color: 194 48% 35%;
+    --secondary: 43 26% 89%;
+    --secondary-foreground: 43 10% 14%;
+    --muted: 47 23% 92%;
+    --muted-foreground: 37 8% 40%;
+    --accent: 23 49% 91%;
+    --accent-foreground: 45 7% 11%;
+    --border: 44 22% 86%;
+    --input: 42 20% 83%;
+    --ring: 15 63% 60%;
+    --page-background: 43 26% 95%;
+    --sidebar: 47 24% 93%;
+    --sidebar-foreground: 43 10% 14%;
+    --sidebar-active: 30 43% 89%;
+    --sidebar-border: 44 22% 86%;
+    --shadow-color: 25 31% 18%;
     --radius: 1rem;
   }
 
@@ -83,8 +82,12 @@
   }
 
   .surface-card {
-    @apply rounded-2xl border border-border bg-white/80 shadow-soft backdrop-blur;
-  }
+  background: rgba(255, 253, 249, 0.56);
+  border-color: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 12px 36px -16px rgba(92, 64, 44, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
 
   @media (prefers-reduced-motion: reduce) {
     .ui-button {
@@ -98,4 +101,41 @@
       transform: none;
     }
   }
+}
+
+.brand-word {
+  color: #13110f;
+  font-weight: 800;
+}
+
+.brand-accent {
+  margin-left: 0.22em;
+  color: #5b5449;
+  font-weight: 700;
+}
+
+.brand-word {
+  color: #1F1E1B;
+}
+
+.brand-accent {
+  color: #C96442;
+}
+
+.search-glass {
+  background: rgba(255, 253, 250, 0.55);
+  box-shadow: 0 14px 38px -18px rgba(92, 64, 44, 0.18), 0 2px 8px -4px rgba(92, 64, 44, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.search-glass:hover,
+.search-glass:focus-within {
+  background: rgba(255, 253, 250, 0.68);
+  box-shadow: 0 18px 44px -18px rgba(92, 64, 44, 0.22), 0 4px 12px -6px rgba(217, 119, 87, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.ui-button-primary:hover:not(:disabled) {
+  background-color: #C96442;
 }

@@ -48,15 +48,6 @@
   margin: 0 0 clamp(0.5rem, 1vh, 0.85rem);
 }
 
-/* ── ITU gradient logo ── */
-.logo-ai {
-  background: linear-gradient(90deg, #004d6b 0%, #009cd5 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
-}
-
 /* ============================================================
  * Language selector row
  * ============================================================ */
@@ -80,7 +71,7 @@
   padding: 0 clamp(1.6rem, 2.5vw, 2.5rem) 0 clamp(0.65rem, 1vw, 1rem);
   font-size: clamp(0.68rem, 1.0vw, 1.02rem);
   border-radius: clamp(0.4rem, 0.55vw, 0.55rem);
-  box-shadow: 0 0.1rem 0.2rem #00baff0d;
+  box-shadow: 0 0.1rem 0.2rem #8b83750d;
   -webkit-appearance: none;
 }
 
@@ -89,7 +80,7 @@
   right: clamp(0.55rem, 0.85vw, 0.8rem);
   top: 50%;
   transform: translateY(-50%);
-  color: #6b8189;
+  color: #857d6f;
   pointer-events: none;
 }
 
@@ -106,9 +97,9 @@
 .dropzone {
   width: 100%;
   min-height: clamp(11rem, 28vh, 18rem);
-  border: 2px dashed #0076A1;
+  border: 2px dashed #C2B8A8;
   border-radius: clamp(0.85rem, 1.1vw, 1.1rem);
-  background: #D1EBF5;
+  background: #e9e5dd;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -124,13 +115,13 @@
 }
 
 .dropzone:focus-visible {
-  box-shadow: 0 0 0 3px rgba(0, 118, 161, 0.25);
+  box-shadow: 0 0 0 3px rgba(89, 82, 71, 0.25);
 }
 
 .dropzone--drag-over {
-  border-color: #005a7a;
-  background: #b8dced;
-  box-shadow: 0 0 0 4px rgba(0, 90, 122, 0.15);
+  border-color: #1d1b17;
+  background: #d8d5d0;
+  box-shadow: 0 0 0 4px rgba(68, 62, 54, 0.15);
 }
 
 /* When files are present, align items to the top-left and enable scroll */
@@ -144,23 +135,23 @@
   overflow-x: hidden;
 }
 
-/* Custom scrollbar — ITU blue theme */
+/* Custom scrollbar — neutral monochrome theme */
 .dropzone--has-files::-webkit-scrollbar {
   width: 6px;
 }
 
 .dropzone--has-files::-webkit-scrollbar-track {
-  background: rgba(0, 118, 161, 0.08);
+  background: rgba(89, 82, 71, 0.08);
   border-radius: 99rem;
 }
 
 .dropzone--has-files::-webkit-scrollbar-thumb {
-  background: #0076A1;
+  background: #2E2B26;
   border-radius: 99rem;
 }
 
 .dropzone--has-files::-webkit-scrollbar-thumb:hover {
-  background: #005a7a;
+  background: #1d1b17;
 }
 
 /* ── Empty state ── */
@@ -196,7 +187,7 @@
 }
 
 .dropzone__browse-link {
-  color: #0076A1;
+  color: #2E2B26;
   text-decoration: underline;
   font-weight: 500;
 }
@@ -204,7 +195,7 @@
 .dropzone__hint-limit {
   margin: 0;
   font-size: clamp(0.68rem, 0.9vw, 0.82rem);
-  color: #AEBDC3;
+  color: #bebab2;
   text-align: center;
 }
 
@@ -227,7 +218,7 @@
   gap: 0.4rem;
   padding: clamp(0.6rem, 1vw, 0.85rem) clamp(0.75rem, 1.2vw, 1rem);
   background: rgba(255, 255, 255, 0.8);
-  border: 1px solid #d2e8f0;
+  border: 1px solid #efece7;
   border-radius: clamp(0.5rem, 0.75vw, 0.75rem);
 }
 
@@ -243,9 +234,9 @@
   font-size: clamp(0.55rem, 0.7vw, 0.68rem);
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #9dafb5;
+  color: #b1aba1;
   text-transform: uppercase;
-  background: #eaf5f9;
+  background: #f5f3ef;
   border-radius: 0.25rem;
   padding: 0.1rem 0.35rem;
 }
@@ -254,7 +245,7 @@
   flex: 1;
   font-size: clamp(0.7rem, 0.9vw, 0.88rem);
   font-weight: 500;
-  color: #2d4a54;
+  color: #474139;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -264,7 +255,7 @@
   flex-shrink: 0;
   font-size: clamp(0.6rem, 0.75vw, 0.72rem);
   font-weight: 600;
-  color: #0076a1;
+  color: #2E2B26;
   min-width: 2.5rem;
   text-align: right;
 }
@@ -273,14 +264,14 @@
 .progress-bar {
   width: 100%;
   height: 4px;
-  background: #d9edf5;
+  background: #ece9e2;
   border-radius: 99rem;
   overflow: hidden;
 }
 
 .progress-bar__fill {
   height: 100%;
-  background: linear-gradient(90deg, #0076a1 0%, #009cd5 100%);
+  background: linear-gradient(90deg, #D97757 0%, #C96442 100%);
   border-radius: 99rem;
   transition: width 0.06s linear;
 }
@@ -292,10 +283,10 @@
   position: relative;
   width: 100%;
   background: white;
-  border: 1px solid #d2e8f0;
+  border: 1px solid #efece7;
   border-radius: clamp(0.5rem, 0.75vw, 0.75rem);
   padding: clamp(0.7rem, 1.1vw, 1rem) clamp(0.85rem, 1.3vw, 1.15rem);
-  box-shadow: 0 0.15rem 0.4rem rgba(0, 186, 255, 0.08);
+  box-shadow: 0 0.15rem 0.4rem rgba(139, 131, 117, 0.08);
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -303,7 +294,7 @@
 }
 
 .file-card:hover {
-  box-shadow: 0 0.2rem 0.6rem rgba(0, 118, 161, 0.12);
+  box-shadow: 0 0.2rem 0.6rem rgba(89, 82, 71, 0.12);
 }
 
 /* ── Close button ── */
@@ -320,7 +311,7 @@
   border: 0;
   border-radius: 0.3rem;
   cursor: pointer;
-  color: #9dafb5;
+  color: #b1aba1;
   transition: color 0.15s ease, background 0.15s ease;
 }
 
@@ -339,7 +330,7 @@
   font-size: clamp(0.55rem, 0.7vw, 0.68rem);
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #9dafb5;
+  color: #b1aba1;
   text-transform: uppercase;
 }
 
@@ -347,7 +338,7 @@
 .file-card__name {
   font-size: clamp(0.75rem, 1.0vw, 0.92rem);
   font-weight: 600;
-  color: #2d4a54;
+  color: #474139;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -358,7 +349,7 @@
 .file-card__message {
   margin: 0.25rem 0 0.5rem;
   font-size: clamp(0.65rem, 0.82vw, 0.78rem);
-  color: #6b8189;
+  color: #857d6f;
 }
 
 /* ── Download button ── */
@@ -368,11 +359,11 @@
   font-size: 14px;
   line-height: 17px;
   font-weight: 500;
-  font-family: 'Gibson', inherit;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   letter-spacing: -0.42px;
   color: #FFFFFF;
-  background: #0174A3;
-  border: 1px solid #0076A1;
+  background: #2E2B26;
+  border: 1px solid #2E2B26;
   border-radius: 22px;
   cursor: pointer;
   transition: background 0.18s ease, box-shadow 0.18s ease;
@@ -380,12 +371,12 @@
 }
 
 .file-card__download:hover {
-  background: #015f87;
-  box-shadow: 0 2px 8px rgba(1, 116, 163, 0.3);
+  background: #2E2B26;
+  box-shadow: 0 2px 8px rgba(91, 84, 73, 0.3);
 }
 
 .file-card__download:active {
-  background: #014d6e;
+  background: #1d1b17;
 }
 
 .file-card__download:focus-visible {
@@ -397,6 +388,9 @@
  * Right sidebar
  * ============================================================ */
 .right-side {
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.6);
   padding: clamp(0.85rem, 1.4vw, 1.35rem) clamp(0.95rem, 1.55vw, 1.5rem);
   gap: clamp(0.15rem, 0.15vw, 0.18rem);
 }
@@ -411,11 +405,11 @@
 }
 
 .right-side__tab--active {
-  color: #0076a1;
+  color: #2E2B26;
 }
 
 .right-side__tab--active:hover {
-  color: #0076a1;
+  color: #2E2B26;
 }
 
 .right-side__tab--active::after {
@@ -425,7 +419,7 @@
   right: 0;
   bottom: -0.0625rem;
   height: 0.125rem;
-  background: #0076a1;
+  background: #D97757;
   border-radius: 99rem;
 }
 
@@ -454,7 +448,7 @@
   right: clamp(0.55rem, 0.85vw, 0.8rem);
   top: 50%;
   transform: translateY(-50%);
-  color: #6b8189;
+  color: #857d6f;
   pointer-events: none;
 }
 
@@ -463,7 +457,7 @@
   padding: 0 clamp(1.6rem, 2.5vw, 2.5rem) 0 clamp(0.65rem, 1vw, 1rem);
   font-size: clamp(0.68rem, 1.0vw, 1.02rem);
   border-radius: clamp(0.4rem, 0.55vw, 0.55rem);
-  box-shadow: 0 0.1rem 0.2rem #00baff0d;
+  box-shadow: 0 0.1rem 0.2rem #8b83750d;
   -webkit-appearance: none;
 }
 
@@ -540,7 +534,7 @@
     border-radius: 1.125rem 0 0 1.125rem;
     backdrop-filter: blur(1rem);
     -webkit-backdrop-filter: blur(1rem);
-    background: rgba(217, 237, 245, 0.92);
+    background: rgba(236, 233, 226, 0.92);
     box-shadow: -0.5rem 0 2rem hsl(var(--shadow-color) / 0.18);
     overflow-y: auto;
     padding: clamp(1rem, 3vw, 1.5rem) clamp(0.75rem, 4vw, 1.25rem);

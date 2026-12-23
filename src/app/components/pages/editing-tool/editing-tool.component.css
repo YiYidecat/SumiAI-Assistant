@@ -26,22 +26,13 @@
   font-size: clamp(1.5rem, 1.83vw, 1.75rem);
 }
 
-/* ── Gradient AI logo — kept in CSS (gradient text) ── */
-.logo-ai {
-  background: linear-gradient(90deg, #004d6b 0%, #009cd5 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
-}
-
 /* ── Content card (textarea container) — clamp height, padding, border-radius, box-shadow ── */
 .editing-tool__search {
   height: auto;
   min-height: clamp(5.35rem, 12vw, 7.25rem);
   padding: clamp(0.85rem, 1.2vw, 1.1rem) clamp(0.95rem, 1.4vw, 1.25rem);
   border-radius: clamp(0.85rem, 1.1vw, 1.1rem);
-  box-shadow: 0 0.2rem 0.55rem #00baff1f;
+  box-shadow: 0 0.2rem 0.55rem #8b83751f;
   opacity: 1;
   transform: translateY(0);
   transition:
@@ -60,7 +51,7 @@
 .editing-tool__input::placeholder {
   text-align: left;
   letter-spacing: 0px;
-  color: #AEBDC3;
+  color: #bebab2;
 }
 
 /* ── Search footer ── */
@@ -86,6 +77,9 @@
 
 /* ── Right side — clamp padding and gap only ── */
 .right-side {
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.6);
   padding: clamp(0.85rem, 1.4vw, 1.35rem) clamp(0.95rem, 1.55vw, 1.5rem);
   gap: clamp(0.15rem, 0.15vw, 0.18rem);
 }
@@ -102,11 +96,11 @@
 }
 
 .right-side__tab--active {
-  color: #0076a1;
+  color: #1F1E1B;
 }
 
 .right-side__tab--active:hover {
-  color: #0076a1;
+  color: #1F1E1B;
 }
 
 .right-side__tab--active::after {
@@ -116,7 +110,7 @@
   right: 0;
   bottom: -0.0625rem;
   height: 0.125rem;
-  background: #0076a1;
+  background: #D97757;
   border-radius: 99rem;
 }
 
@@ -145,11 +139,11 @@
 /* ── Field label (with border-image) — clamp font-size + border-image ── */
 .field__label {
   font-size: clamp(0.68rem, 1.0vw, 1.02rem);
-  border-bottom: 0.0625rem dashed #AEBDC3;
+  border-bottom: 0.0625rem dashed #bebab2;
   border-bottom-style: dashed;
   border-bottom-width: 0.0625rem;
-  border-bottom-color: #AEBDC3;
-  border-image: repeating-linear-gradient(to right, #AEBDC3 0 1px, transparent 1px 3px) 1;
+  border-bottom-color: #bebab2;
+  border-image: repeating-linear-gradient(to right, #bebab2 0 1px, transparent 1px 3px) 1;
   padding-bottom: 0.125rem;
   width: fit-content;
 }
@@ -160,7 +154,7 @@
   right: clamp(0.55rem, 0.85vw, 0.8rem);
   top: 50%;
   transform: translateY(-50%);
-  color: #6b8189;
+  color: #857d6f;
   pointer-events: none;
 }
 
@@ -170,7 +164,7 @@
   padding: 0 clamp(1.6rem, 2.5vw, 2.5rem) 0 clamp(0.65rem, 1vw, 1rem);
   font-size: clamp(0.68rem, 1.0vw, 1.02rem);
   border-radius: clamp(0.4rem, 0.55vw, 0.55rem);
-  box-shadow: 0 0.1rem 0.2rem #00baff0d;
+  box-shadow: 0 0.1rem 0.2rem #8b83750d;
   -webkit-appearance: none;
 }
 
@@ -182,7 +176,7 @@
 .field--range .field__range-labels {
   display: flex;
   justify-content: space-between;
-  color: #AEBDC3;
+  color: #bebab2;
   font-size: clamp(0.68rem, 0.87vw, 0.87rem);
   font-weight: 400;
 }
@@ -203,10 +197,10 @@
 .field__range::-webkit-slider-runnable-track {
   height: var(--slider-track-height);
   background: linear-gradient(to right,
-      #0091b6 0,
-      #0091b6 var(--slider-progress),
-      #d6e5ea var(--slider-progress),
-      #d6e5ea 100%);
+      #D97757 0,
+      #D97757 var(--slider-progress),
+      #e7e2d9 var(--slider-progress),
+      #e7e2d9 100%);
   border-radius: 99rem;
 }
 
@@ -214,10 +208,10 @@
   width: var(--slider-thumb-size);
   height: var(--slider-thumb-size);
   margin-top: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2);
-  background: #0091b6;
+  background: #D97757;
   border: 0;
   border-radius: 50%;
-  box-shadow: 0 0.1rem 0.25rem rgb(0 145 182 / 0.32);
+  box-shadow: 0 0.1rem 0.25rem rgb(101 93 81 / 0.32);
   appearance: none;
   -webkit-appearance: none;
   cursor: pointer;
@@ -225,32 +219,32 @@
 
 .field__range::-moz-range-track {
   height: var(--slider-track-height);
-  background: #d6e5ea;
+  background: #e7e2d9;
   border-radius: 99rem;
 }
 
 .field__range::-moz-range-progress {
   height: var(--slider-track-height);
-  background: #0091b6;
+  background: #D97757;
   border-radius: 99rem;
 }
 
 .field__range::-moz-range-thumb {
   width: var(--slider-thumb-size);
   height: var(--slider-thumb-size);
-  background: #0091b6;
+  background: #D97757;
   border: 0;
   border-radius: 50%;
-  box-shadow: 0 0.1rem 0.25rem rgb(0 145 182 / 0.32);
+  box-shadow: 0 0.1rem 0.25rem rgb(101 93 81 / 0.32);
   cursor: pointer;
 }
 
 .field__range:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 0.2rem rgb(0 145 182 / 0.25);
+  box-shadow: 0 0 0 0.2rem rgb(101 93 81 / 0.25);
 }
 
 .field__range:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 0.2rem rgb(0 145 182 / 0.25);
+  box-shadow: 0 0 0 0.2rem rgb(101 93 81 / 0.25);
 }
 
 /* ── Toggle switch — clamp width/height; :checked states ── */
@@ -273,7 +267,7 @@
 }
 
 .switch-row__input:checked + .switch {
-  background: #0091b6;
+  background: #D97757;
 }
 
 .switch-row__input:checked + .switch .switch__thumb {
@@ -291,16 +285,16 @@
   padding: clamp(0.55rem, 0.85vw, 0.75rem) clamp(0.65rem, 0.95vw, 0.85rem);
   font-size: clamp(0.65rem, 1vw, 1.08rem);
   border-radius: clamp(0.4rem, 0.55vw, 0.55rem);
-  box-shadow: 0 0.1rem 0.2rem #00baff0d;
+  box-shadow: 0 0.1rem 0.2rem #8b83750d;
 }
 
 .field__textarea::placeholder {
   text-align: left;
-  font-family: Gibson, 'Arial', 'Helvetica Neue', Arial, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: clamp(0.65rem, 0.85vw, 0.9rem);
   font-style: normal;
   letter-spacing: 0px;
-  color: #7799A7;
+  color: #999285;
   opacity: 1;
 }
 
@@ -381,7 +375,7 @@
     border-radius: 1.125rem 0 0 1.125rem;
     backdrop-filter: blur(1rem);
     -webkit-backdrop-filter: blur(1rem);
-    background: rgba(217, 237, 245, 0.92);
+    background: rgba(236, 233, 226, 0.92);
     box-shadow: -0.5rem 0 2rem hsl(var(--shadow-color) / 0.18);
     overflow-y: auto;
     padding: clamp(1rem, 3vw, 1.5rem) clamp(0.75rem, 4vw, 1.25rem);

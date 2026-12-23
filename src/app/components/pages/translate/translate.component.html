@@ -5,9 +5,9 @@
     <div class="translate__workspace">
 
       <!-- Title -->
-      <h2 class="translate__title font-gibson font-extrabold leading-none tracking-[-0.097rem] text-black">
+      <h2 class="translate__title font-sans font-extrabold leading-none tracking-[-0.097rem] text-black">
         {{ content.titlePrefix }}
-        <span class="logo-itu text-itu-navy">ITU </span><span class="logo-ai">AI</span>
+        <span class="brand-word">Sumi</span> <span class="brand-accent">AI</span>
         {{ content.titleSuffix }}
       </h2>
 
@@ -16,7 +16,7 @@
         <!-- Input language -->
         <span class="lang-select">
           <select
-            class="lang-select__control text-itu-text font-[inherit] font-medium bg-white border border-itu-border outline-none appearance-none cursor-pointer transition-all duration-200 hover:border-[#b8d3dc] focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
+            class="lang-select__control text-neutral-900 font-[inherit] font-medium bg-white border border-neutral-300 outline-none appearance-none cursor-pointer transition-all duration-200 hover:border-neutral-400 focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
             aria-label="Input language"
             [value]="inputLanguageId()"
             (change)="onInputLanguageChange($event)"
@@ -31,7 +31,7 @@
         <!-- Swap button -->
         <button
           type="button"
-          class="lang-swap grid place-items-center p-0 text-itu-text bg-transparent border-0 rounded-[0.4rem] cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[rgba(0,145,182,0.08)] active:scale-[0.96] focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
+          class="lang-swap grid place-items-center p-0 text-neutral-900 bg-transparent border-0 rounded-[0.4rem] cursor-pointer transition-all duration-200 hover:text-neutral-900 hover:bg-[rgba(0,0,0,0.05)] active:scale-[0.96] focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
           (click)="swapLanguages()"
           aria-label="Swap input and output languages"
           title="Swap languages"
@@ -42,7 +42,7 @@
         <!-- Output language -->
         <span class="lang-select">
           <select
-            class="lang-select__control text-itu-text font-[inherit] font-medium bg-white border border-itu-border outline-none appearance-none cursor-pointer transition-all duration-200 hover:border-[#b8d3dc] focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
+            class="lang-select__control text-neutral-900 font-[inherit] font-medium bg-white border border-neutral-300 outline-none appearance-none cursor-pointer transition-all duration-200 hover:border-neutral-400 focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
             aria-label="Output language"
             [value]="outputLanguageId()"
             (change)="onOutputLanguageChange($event)"
@@ -87,7 +87,7 @@
             <div class="dropzone__icon-wrap">
               <svg ibmIcon="cloud--upload" size="32" style="display:block;"></svg>
             </div>
-            <p class="dropzone__hint-primary">Import your content to ITU AI Translate</p>
+            <p class="dropzone__hint-primary">Import your content to Sumi AI Translate</p>
             <p class="dropzone__hint-secondary">
               Drag and drop PDF, Text, or CSV Files or <span class="dropzone__browse-link">choose a file</span>
             </p>
@@ -141,11 +141,11 @@
   </section>
 
   <!-- ══ Right sidebar ════════════════════════════════════════════════════════ -->
-  <aside class="right-side flex flex-col h-full min-w-0 bg-[rgba(217,237,245,0.4)] border-l border-itu-light" [class.right-side--open]="sidebarService.isOpen()" (click)="$event.stopPropagation()" aria-label="Translate side panel">
-    <div class="right-side__tabs flex border-b border-[#cbe1ea]" role="tablist" aria-label="Translate panel tabs">
+  <aside class="right-side flex flex-col h-full min-w-0 bg-[rgba(251,249,244,0.62)] border-l border-neutral-200" [class.right-side--open]="sidebarService.isOpen()" (click)="$event.stopPropagation()" aria-label="Translate side panel">
+    <div class="right-side__tabs flex border-b border-[#e2ddd2]" role="tablist" aria-label="Translate panel tabs">
       <button
         type="button"
-        class="right-side__tab relative p-0 text-itu-muted font-[inherit] font-bold bg-transparent border-0 cursor-pointer transition-colors duration-200 hover:text-[#5d7e88]"
+        class="right-side__tab relative p-0 text-neutral-400 font-[inherit] font-bold bg-transparent border-0 cursor-pointer transition-colors duration-200 hover:text-neutral-600"
         role="tab"
         [class.right-side__tab--active]="activeTab() === 'settings'"
         [attr.aria-selected]="activeTab() === 'settings'"
@@ -155,7 +155,7 @@
       </button>
       <button
         type="button"
-        class="right-side__tab relative p-0 text-itu-muted font-[inherit] font-bold bg-transparent border-0 cursor-pointer transition-colors duration-200 hover:text-[#5d7e88]"
+        class="right-side__tab relative p-0 text-neutral-400 font-[inherit] font-bold bg-transparent border-0 cursor-pointer transition-colors duration-200 hover:text-neutral-600"
         role="tab"
         [class.right-side__tab--active]="activeTab() === 'history'"
         [attr.aria-selected]="activeTab() === 'history'"
@@ -168,10 +168,10 @@
     @if (activeTab() === 'settings') {
       <div class="right-side__panel flex flex-col" role="tabpanel" aria-label="Settings">
         <label class="field flex flex-col">
-          <span class="field__label text-itu-text font-medium leading-[1.2]">Translation Engine</span>
+          <span class="field__label text-neutral-900 font-medium leading-[1.2]">Translation Engine</span>
           <span class="field__select relative block w-full">
             <select
-              class="field__control w-full text-itu-text font-[inherit] font-medium bg-white border border-itu-border outline-none appearance-none cursor-pointer transition-all duration-200 hover:border-[#b8d3dc] focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
+              class="field__control w-full text-neutral-900 font-[inherit] font-medium bg-white border border-neutral-300 outline-none appearance-none cursor-pointer transition-all duration-200 hover:border-neutral-400 focus:border-[hsl(var(--primary)/0.5)] focus:shadow-[0_0_0_0.125rem_hsl(var(--primary)/0.18)]"
               aria-label="Translation engine"
               [value]="engineId()"
               (change)="onEngineChange($event)"
@@ -186,7 +186,7 @@
       </div>
     } @else {
       <div class="right-side__panel right-side__history flex flex-col" role="tabpanel" aria-label="History">
-        <p class="right-side__history-empty m-0 text-[#9dafb5] font-medium">No translations yet.</p>
+        <p class="right-side__history-empty m-0 text-[#b1aba1] font-medium">No translations yet.</p>
       </div>
     }
   </aside>

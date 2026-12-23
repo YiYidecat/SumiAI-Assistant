@@ -27,13 +27,13 @@
 
 /* ── "Nothing to see here" ── */
 .error-page__title {
-  font-family: Gibson, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-weight: normal;
 }
 
-/* ── "Start a new conversation with ITU AI" ── */
+/* ── "Start a new conversation with Sumi AI" ── */
 .error-page__subtitle {
-  font-family: Gibson, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-weight: normal;
 }
 

@@ -3,15 +3,14 @@
 
   <!-- ── 主内容区 ── -->
   <div class="landing__content w-full max-w-[43.125rem] mx-auto text-center overflow-hidden h-auto">
-    <h2 id="landing-title" class="landing__title font-gibson font-extrabold text-black leading-none tracking-[-0.047rem] mb-5">
+    <h2 id="landing-title" class="landing__title font-sans font-extrabold text-black leading-none tracking-[-0.047rem] mb-5">
       {{ content.titlePrefix }}
-      <span class="landing_logo-itu text-itu-navy">ITU </span>
-      <span class="landing_logo-ai">AI</span>
+      <span class="brand-word">Sumi</span> <span class="brand-accent">AI</span>
       {{ content.titleSuffix }}
     </h2>
 
     <!-- 搜索框 -->
-    <form class="landing__search flex flex-col w-full max-w-[40rem] gap-2 p-3 bg-white border border-[#AEBDC380] rounded-[2.4375rem] transition-all duration-200 hover:shadow-itu-md focus-within:shadow-itu-md surface-card" (ngSubmit)="onSend()">
+ <form class="landing__search search-glass flex flex-col w-full max-w-[40rem] gap-2 p-3 border border-white/65 rounded-[2.4375rem] transition-all duration-200 " (ngSubmit)="onSend()">
       
       @if (droppedFiles().length > 0) {
         <div class="flex flex-wrap gap-3 w-full px-2">
@@ -22,18 +21,18 @@
       }
 
       <div class="flex w-full items-end gap-2">
-        <button type="button" class="landing__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#91aab2] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc] hover:border-[hsl(var(--primary)/0.36)]" aria-label="Add content">
+        <button type="button" class="landing__tool-button grid w-8 h-8 shrink-0 place-items-center text-[#aaa49a] bg-[rgba(255,255,255,0.75)] border border-[hsl(var(--border))] rounded-pill cursor-pointer transition-all duration-200 hover:text-neutral-900 hover:bg-neutral-100 hover:border-[hsl(var(--primary)/0.36)]" aria-label="Add content">
           <svg ibmIcon="add" size="16" style="display: block; width: 18px; height: 18px; color: #000000;"></svg>
         </button>
 
-        <textarea rows="1" appAutoResize id="landing-input" class="landing__input min-w-0 flex-1 text-foreground bg-transparent border-0 outline-none font-[inherit] placeholder:text-[#b4c5ca] resize-none overflow-y-auto" style="max-height: 250px; min-height: 32px; padding-top: 4px; padding-bottom: 4px;" [placeholder]="content.inputPlaceholder"
-          [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" name="search" aria-label="Ask ITU AI" (keydown.enter)="onSend(); $event.preventDefault()"></textarea>
+        <textarea rows="1" appAutoResize id="landing-input" class="landing__input min-w-0 flex-1 text-foreground bg-transparent border-0 outline-none font-[inherit] placeholder:text-[#c5c1b9] resize-none overflow-y-auto" style="max-height: 250px; min-height: 32px; padding-top: 4px; padding-bottom: 4px;" [placeholder]="content.inputPlaceholder"
+          [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" name="search" aria-label="Ask Sumi AI" (keydown.enter)="onSend(); $event.preventDefault()"></textarea>
 
-        <button type="button" class="landing__mic-button grid w-8 h-8 shrink-0 place-items-center text-muted-foreground rounded-pill cursor-pointer transition-all duration-200 hover:text-itu-mid hover:bg-[#e6f7fc]" aria-label="Use microphone">
+        <button type="button" class="landing__mic-button grid w-8 h-8 shrink-0 place-items-center text-muted-foreground rounded-pill cursor-pointer transition-all duration-200 hover:text-neutral-900 hover:bg-neutral-100" aria-label="Use microphone">
           <svg ibmIcon="microphone" size="16" style="display: block; width: 20px; height: 20px;"></svg>
         </button>
 
-      <button type="submit" [disabled]="isSending()" class="landing__send grid w-8 h-8 shrink-0 place-items-center p-0 text-white bg-itu-blue border-0 rounded-full shadow-itu-send cursor-pointer transition-all duration-200 hover:bg-[#007a99] hover:shadow-itu-send-hover focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Send question">
+      <button type="submit" [disabled]="isSending()" class="landing__send grid w-8 h-8 shrink-0 place-items-center p-0 text-white bg-primary border-0 rounded-full shadow-sm cursor-pointer transition-all duration-200 hover:bg-[#C96442] hover:shadow-md focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed" aria-label="Send question">
         <img src="assets/Send-AI.png" alt="Send" style="width: 1rem; height: 1rem; object-fit: contain;">
       </button>
       </div>
@@ -41,11 +40,11 @@
 
     <!-- 示例问题列表 -->
     <div class="landing__examples flex flex-col gap-2.5 w-full opacity-100 mt-3 items-start">
-      <p class="landing__examples-label text-itu-caption font-medium -mb-1 items-start">{{ content.examplesLabel }}</p>
+      <p class="landing__examples-label text-neutral-700 font-medium -mb-1 items-start">{{ content.examplesLabel }}</p>
       <div class="landing__example-list flex flex-col items-start gap-2">
         @for (query of content.exampleQueries; track query.id) {
-        <button type="button" class="example-pill inline-flex items-center gap-2 px-4 py-2 text-itu-mid text-xs font-medium bg-[rgba(255,255,255,0.25)] border border-dashed border-itu-mid rounded-[1.5rem] cursor-pointer transition-all duration-200 hover:bg-[rgba(255,255,255,0.6)] hover:shadow-itu-md active:translate-y-0 focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]" (click)="selectExample(query)">
-          <span class="landing__example-span text-itu-mid font-gibson">{{ query.text }}</span>
+        <button type="button" class="example-pill inline-flex items-center gap-2 px-4 py-2 text-neutral-700 text-xs font-medium bg-[rgba(255,253,249,0.48)] border border-dashed border-neutral-400 rounded-[1.5rem] cursor-pointer transition-all duration-200 hover:bg-[rgba(255,255,255,0.6)] hover:shadow-md active:translate-y-0 focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]" (click)="selectExample(query)">
+          <span class="landing__example-span text-neutral-700 font-sans">{{ query.text }}</span>
           <svg ibmIcon="chevron--sort--down" size="16"
             style="display: block; width: 20px; height: 20px; transform: rotate(-90deg);"></svg>
         </button>

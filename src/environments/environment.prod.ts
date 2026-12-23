@@ -1,8 +1,8 @@
 /**
  * Production environment configuration.
- * apiBaseUrl will be set to the actual ITU backend endpoint before go-live.
+ * API calls use same-origin relative paths behind the reverse proxy.
  */
 export const environment = {
   production: true,
-  apiBaseUrl: 'https://api.itu.int/pp26/api',
+  apiBaseUrl: '/api',
 } as const;

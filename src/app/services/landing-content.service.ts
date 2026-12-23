@@ -8,9 +8,9 @@ import {
 
 const CHAT_LANDING_CONTENT: ChatLandingContent = {
   titlePrefix: 'Ask',
-  titleHighlight: 'ITU AI',
+  titleHighlight: 'Sumi AI',
   titleSuffix: 'what you are looking for?',
-  inputPlaceholder: 'Ask anything related to ITU',
+  inputPlaceholder: 'Ask a question about the documents',
   examplesLabel: 'Example of queries:',
   exampleQueries: [
     { id: 'latest-documents', text: 'Find the latest documents under discussion' },
@@ -21,14 +21,14 @@ const CHAT_LANDING_CONTENT: ChatLandingContent = {
 
 const EDITING_TOOL_CONTENT: EditingToolContent = {
   titlePrefix: 'Draft it.',
-  titleHighlight: 'ITU AI',
+  titleHighlight: 'Sumi AI',
   titleSuffix: 'refines it.',
   inputPlaceholder: 'Paste your content to improve it.'
 };
 
 const TRANSLATE_CONTENT: TranslateContent = {
   titlePrefix: 'Write it or Upload it.',
-  titleHighlight: 'ITU AI',
+  titleHighlight: 'Sumi AI',
   titleSuffix: 'translates it.',
   languages: [
     { id: 'en', label: 'English' },
@@ -40,22 +40,22 @@ const TRANSLATE_CONTENT: TranslateContent = {
     { id: 'ru', label: 'Русский' },
   ],
   engines: [
-    { id: 'itu-azure', label: 'ITU translate - Azure' },
-    { id: 'itu-deepl', label: 'ITU translate - DeepL' },
-    { id: 'itu-google', label: 'ITU translate - Google' },
+    { id: 'sumi-azure', label: 'Sumi Translate - Azure' },
+    { id: 'sumi-deepl', label: 'Sumi Translate - DeepL' },
+    { id: 'sumi-google', label: 'Sumi Translate - Google' },
   ],
   defaultInputLanguageId: 'en',
   defaultOutputLanguageId: 'zh-cn',
-  defaultEngineId: 'itu-azure',
+  defaultEngineId: 'sumi-azure',
 };
 
 const PP_DOCUMENTS_AGENT_CONTENT: PpDocumentsAgentContent = {
   titlePrefix: 'Ask',
-  titleHighlight: 'ITU AI',
+  titleHighlight: 'Sumi AI',
   titleSuffix: 'what you are looking for?',
   subtitle:
-    'The current prototype covers PP-22 resolutions and contributions, plus the ITU Constitution and Convention. More documents will be added later.',
-  inputPlaceholder: 'Ask anything related to ITU',
+    'The current workspace covers PP-22 resolutions and contributions, plus the Constitution and Convention. More documents will be added later.',
+  inputPlaceholder: 'Ask a question about the documents',
   filterTabs: [
     { id: 'all',          label: 'PP Info Desk Agent' },
     { id: 'resolutions',  label: 'Resolutions'        },

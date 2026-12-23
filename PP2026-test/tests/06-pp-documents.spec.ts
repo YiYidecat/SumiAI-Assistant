@@ -66,10 +66,10 @@ test.describe('PP Documents Agent (/pp-documents-agent)', () => {
     // Ensure authentication state exists in localStorage as a safety net
     // (Preserves existing token if already injected via Playwright storageState)
     await page.addInitScript(() => {
-      if (!localStorage.getItem('itu_access_token')) {
-        localStorage.setItem('itu_access_token', 'mock_authenticated_session_token');
+      if (!localStorage.getItem('sumi_access_token')) {
+        localStorage.setItem('sumi_access_token', 'mock_authenticated_session_token');
         localStorage.setItem(
-          'itu_user_info',
+          'sumi_user_info',
           JSON.stringify({
             id: 'itu-authenticated-user',
             username: 'ITU Test User',
@@ -109,10 +109,10 @@ test.describe('PP Documents Agent (/pp-documents-agent)', () => {
     await expect(title).toContainText(/what you are looking for\?/i);
 
     // Verify ITU and AI branded typography inside the title
-    const logoItu = page.locator('.pp-docs__logo-itu');
-    const logoAi = page.locator('.pp-docs__logo-ai');
+    const logoItu = page.locator('.pp-docs .brand-word');
+    const logoAi = page.locator('.pp-docs .brand-accent');
     await expect(logoItu).toBeVisible();
-    await expect(logoItu).toHaveText(/ITU/);
+    await expect(logoItu).toHaveText(/Sumi/);
     await expect(logoAi).toBeVisible();
     await expect(logoAi).toHaveText(/AI/);
 
@@ -313,10 +313,10 @@ test.describe('PP Documents Agent (/pp-documents-agent)', () => {
     // Verify placeholder text offers helpful guidance
     const placeholder = await textarea.getAttribute('placeholder');
     expect(placeholder).not.toBeNull();
-    expect(placeholder).toMatch(/Ask anything related to ITU/i);
+    expect(placeholder).toMatch(/Ask a question about the documents/i);
 
     // Verify accessibility ARIA label
-    await expect(textarea).toHaveAttribute('aria-label', 'Ask ITU AI');
+    await expect(textarea).toHaveAttribute('aria-label', 'Ask Sumi AI');
 
     // Test typing a sample non-destructive query
     const sampleQuery = 'What are the key resolutions adopted at ITU PP-22?';

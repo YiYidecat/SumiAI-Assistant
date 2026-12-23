@@ -33,15 +33,6 @@
   margin-bottom: clamp(0.5rem, 1.05vh, 0.75rem);
 }
 
-/* ── Gradient AI logo — kept in CSS (gradient text) ── */
-.pp-docs__logo-ai {
-  background: linear-gradient(90deg, #004d6b 0%, #009cd5 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
-}
-
 /* ── Subtitle — clamp font-size and margin-bottom only ── */
 .pp-docs__subtitle {
   font-size: clamp(0.8rem, 1.16vw, 1.15rem);
@@ -60,7 +51,7 @@
 
 .pp-docs__tab--active {
   text-shadow: none;
-  box-shadow: 0 0.1rem 0.4rem rgba(0, 118, 161, 0.16);
+  box-shadow: 0 0.1rem 0.4rem rgba(89, 82, 71, 0.16);
 }
 
 .pp-docs__tab--active:hover {
@@ -85,8 +76,8 @@
 /* ── Search — clamp min-height and initial box-shadow ── */
 .pp-docs__search {
   min-height: clamp(3.5rem, 8vh, 3.875rem);
-  box-shadow: 0 0.1875rem 0.5rem #00BAFF1F;
-  border: 0.03125rem solid #AEBDC380;
+  box-shadow: 0 0.1875rem 0.5rem #8b83751f;
+  border: 0.03125rem solid #bebab280;
 }
 
 /* ── Send ── */
@@ -180,4 +171,9 @@
   grid-row: 1 / -1;
   min-height: 0;
   overflow: hidden;
+}
+
+.pp-docs__card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }

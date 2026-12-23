@@ -6,8 +6,20 @@ module.exports = {
   darkMode: 'class',
   theme: {
     extend: {
-      // ── Design token colours (from CSS variables) ──────────────────────────
       colors: {
+        neutral: {
+          50:  '#FAF9F5',
+          100: '#F4F2EC',
+          200: '#ECE8DF',
+          300: '#DED9CD',
+          400: '#B2AA9C',
+          500: '#8C8375',
+          600: '#6E675B',
+          700: '#4B463E',
+          800: '#2E2B26',
+          900: '#1F1E1B',
+          950: '#141310',
+        },
         border:      'hsl(var(--border))',
         input:       'hsl(var(--input))',
         ring:        'hsl(var(--ring))',
@@ -35,47 +47,21 @@ module.exports = {
           active:     'hsl(var(--sidebar-active))',
           border:     'hsl(var(--sidebar-border))',
         },
-        'accent-teal': 'hsl(var(--brand-teal))',
-        'light-bg':    'hsl(var(--page-background))',
-        // ── ITU brand colours (static, not theme-switched) ────────────────
-        'itu-navy':    '#004d6b',
-        'itu-blue':    '#009cd5',
-        'itu-mid':     '#0076a1',
-        'itu-dark':    '#07596f',
-        'itu-teal':    '#0091b6',
-        // ── Neutral palette used across components ────────────────────────
-        'itu-muted':   '#AEBDC3',
-        'itu-border':  '#d8e6eb',
-        'itu-light':   '#d9edf5',
-        'itu-panel':   '#D1EBF5',
-        'itu-text':    '#1b2b32',
-        'itu-caption': '#263b43',
+        'light-bg': 'hsl(var(--page-background))',
       },
-
-      // ── Font families ──────────────────────────────────────────────────────
       fontFamily: {
-        gibson: ['Gibson', 'Arial', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'PingFang SC', 'Helvetica Neue', 'Arial', 'sans-serif'],
       },
-
-      // ── Border radius ──────────────────────────────────────────────────────
       borderRadius: {
         lg:   'var(--radius)',
         xl:   'calc(var(--radius) + 0.25rem)',
         '2xl':'calc(var(--radius) + 0.5rem)',
         pill: '99rem',
       },
-
-      // ── Box shadows ────────────────────────────────────────────────────────
       boxShadow: {
-        soft:    '0 10px 30px -20px hsl(var(--shadow-color) / 0.35)',
-        input:   '0 12px 28px -18px hsl(var(--shadow-color) / 0.45)',
-        'itu-sm':'0 0.2rem 0.55rem #00baff1f',
-        'itu-md':'0 0.5rem 1.25rem hsl(var(--shadow-color) / 0.14)',
-        'itu-send':'0 0.2rem 0.5rem rgb(0 145 182 / 0.32)',
-        'itu-send-hover':'0 0.3rem 0.7rem rgb(0 145 182 / 0.42)',
+        soft:  '0 10px 30px -20px hsl(var(--shadow-color) / 0.18)',
+        input: '0 12px 28px -18px hsl(var(--shadow-color) / 0.22)',
       },
-
-      // ── Spacing extras ─────────────────────────────────────────────────────
       spacing: {
         '4.5': '1.125rem',
         '13':  '3.25rem',
@@ -84,16 +70,9 @@ module.exports = {
         '22':  '5.5rem',
         '36':  '9rem',
       },
-
-      // ── Min/max heights ────────────────────────────────────────────────────
       minHeight: {
         '14': '3.5rem',
         '15': '3.875rem',
-      },
-
-      // ── Gradient stops for ITU AI logo text ───────────────────────────────
-      backgroundImage: {
-        'itu-ai-gradient': 'linear-gradient(90deg, #004d6b 0%, #009cd5 100%)',
       },
     },
   },

@@ -1,15 +1,15 @@
-<div class="flex w-full min-h-dvh items-stretch bg-[#e9f4f8]">
-  <section class="relative flex flex-1 min-w-0 h-dvh overflow-hidden bg-[#e9f4f8] app-shell__ai-window" aria-label="ITU AI assistant">
+<div class="flex w-full min-h-dvh items-stretch bg-[#F5F3EE]">
+  <section class="relative flex flex-1 min-w-0 h-dvh overflow-hidden bg-[#fbfaf9] app-shell__ai-window" aria-label="Sumi AI assistant">
     <app-sidebar #sidebar />
 
     <!-- Mobile top bar: only visible on small screens -->
     <header
-      class="hidden app-shell__mobile-header items-center justify-between px-4 bg-[rgba(217,237,245,0.9)] backdrop-blur-sm border-b border-[rgba(174,189,195,0.4)] shrink-0 z-10 relative"
+      class="hidden app-shell__mobile-header items-center justify-between px-4 bg-[rgba(247,244,237,0.72)] backdrop-blur-xl border-b border-[rgba(0,0,0,0.08)] shrink-0 z-10 relative"
       aria-label="Mobile navigation"
     >
       <button
         type="button"
-        class="w-[2.75rem] h-[2.75rem] bg-transparent border-0 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-[rgba(174,189,195,0.3)] flex items-center justify-center focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
+        class="w-[2.75rem] h-[2.75rem] bg-transparent border-0 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-[rgba(0,0,0,0.06)] flex items-center justify-center focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
         aria-label="Open navigation menu"
         (click)="openSidebar()"
       >
@@ -18,8 +18,7 @@
 
       <!-- Center Logo -->
       <div class="flex items-center justify-center absolute left-1/2 -translate-x-1/2 pointer-events-none select-none">
-        <span class="app-shell__mobile-ITU">ITU</span>
-        <span class="app-shell__mobile-AI">AI</span>
+        <span class="app-shell__mobile-word">Sumi</span> <span class="app-shell__mobile-accent">AI</span>
       </div>
 
       <!-- Right Toggle Panel Button -->
@@ -27,7 +26,7 @@
         @if (rightSidebarService.hasSidebar()) {
           <button
             type="button"
-            class="w-[2.75rem] h-[2.75rem] bg-transparent border-0 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-[rgba(174,189,195,0.3)] flex items-center justify-center focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
+            class="w-[2.75rem] h-[2.75rem] bg-transparent border-0 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-[rgba(0,0,0,0.06)] flex items-center justify-center focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
             aria-label="Toggle settings panel"
             (click)="toggleRightSidebar()"
           >

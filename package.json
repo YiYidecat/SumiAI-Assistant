@@ -1,7 +1,7 @@
 {
   "name": "pp26",
   "version": "1.0.0",
-  "description": "ITU AI Platform",
+  "description": "Sumi AI Platform",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
