@@ -141,7 +141,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=web
       - name: Scan API image with Trivy
         if: github.event_name != 'pull_request'
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ghcr.io/${{ vars.GHCR_OWNER }}/pp26-api:sha-${{ github.sha }}
           severity: 'CRITICAL,HIGH'
@@ -150,7 +150,7 @@ jobs:
           format: 'table'
       - name: Scan Web image with Trivy
         if: github.event_name != 'pull_request'
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ghcr.io/${{ vars.GHCR_OWNER }}/pp26-web:sha-${{ github.sha }}
           severity: 'CRITICAL,HIGH'
