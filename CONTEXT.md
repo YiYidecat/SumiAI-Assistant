@@ -105,7 +105,7 @@ To maintain layout integrity across devices and browser scales:
 
 ### Prerequisites
 - Node.js `>= 18`, npm `>= 9`; Python `>= 3.10` (backend venv); Docker Desktop (postgres/redis/qdrant).
-- **Git**: `origin` = `https://github.com/YiYidecat/SumiAI-Assistant` (public); single trunk branch `main` (local legacy branches consolidated in Day 1 stage-0 cleanup).
+- **Git**: `origin` = `https://github.com/YiYidecat/YiYiCatAI-Assistant` (public); single trunk branch `main` (local legacy branches consolidated in Day 1 stage-0 cleanup).
 
 ### Commands
 - **Frontend**: `npm ci` (lockfile committed) → `npm start` (port 4200, proxies `/api` → 8001); CI/local gates: `npm run typecheck` + `npm run build` (production `fileReplacements` active).
