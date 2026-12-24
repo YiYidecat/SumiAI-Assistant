@@ -134,6 +134,11 @@ class TestLoadFilesContext:
 class TestJwtSecretValidation:
     """R1.2：JWT secret 启动校验（fail-fast / 开发警告）"""
 
+    @pytest.fixture(autouse=True)
+    def clear_jwt_secret_env(self, monkeypatch):
+        """隔离宿主/CI 环境变量，避免 OS 级 JWT_SECRET_KEY 覆盖默认值"""
+        monkeypatch.delenv("JWT_SECRET_KEY", raising=False)
+
     def test_default_secret_in_prod_raises(self):
         """默认 secret + 生产模式 → 拒绝启动"""
         with pytest.raises(ValidationError):

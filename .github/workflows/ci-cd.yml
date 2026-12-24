@@ -30,7 +30,7 @@ jobs:
           TGZ="gitleaks_8.21.2_linux_x64.tar.gz"
           curl -sSfL "$BASE/$TGZ" -o "$TGZ"
           tar xzf "$TGZ" gitleaks
-          ./gitleaks git --source . --redact --no-banner --exit-code 1
+          ./gitleaks git . --redact --no-banner --exit-code 1
 
   test-frontend:
     name: Frontend Build
@@ -76,7 +76,7 @@ jobs:
     env:
       APP_ENV: dev
       DEBUG: "false"
-      JWT_SECRET_KEY: ci-test-jwt-secret-key-0123456789abcdef0123456789
+      JWT_SECRET_KEY: ci-test-jwt-secret-key-0123456789abcdef0123456789 # gitleaks:allow (test-only dummy key)
       DATABASE_URL: postgresql+asyncpg://itu_user:itu_password@localhost:5432/itu_pp_docs
       REDIS_URL: redis://localhost:6379/0
       QDRANT_HOST: localhost
