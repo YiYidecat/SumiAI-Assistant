@@ -114,6 +114,11 @@ To maintain layout integrity across devices and browser scales:
   - Tests: `.venv/Scripts/python -m pytest tests/ -v`
   - Serve: `PYTHONUTF8=1 HF_HUB_OFFLINE=1 .venv/Scripts/python -m uvicorn app.main:app --port 8001`
   - CORS & docs: `CORS_ORIGINS` (comma-separated, default `http://localhost:4200`) drives `allow_origins`; `/docs`, `/redoc`, `/openapi.json` only enabled when `Settings.is_dev_mode` is true (disabled in production `APP_ENV != dev` with `DEBUG=false`).
+
+### Production containerization (Day 2–3, adapted for 方案三 on 2GB VPS)
+- `Dockerfile.frontend` (multi-stage `node:20-bookworm-slim` → `nginx:1.27-alpine`) + `nginx.prod.conf` (SPA `try_files`, `/api/` reverse proxy to `http://pp-docs-agent:8001` with NO trailing slash on `proxy_pass`, SSE `proxy_buffering off` + 600s read timeout). Root `.dockerignore` and backend `.dockerignore` exclude models/venv/.env.
+- `docker-compose.prod.yml` (`name: pp26-prod`): images `ghcr.io/${GHCR_OWNER}/pp26-{web,api}:${IMAGE_TAG}`, `pull_policy: missing` (works with manual `docker save`→`docker load` transfers and later CI `compose pull`). `web` binds `127.0.0.1:8080:80` only (for host Caddy on Day 4); Postgres/Redis/Qdrant live on `data-net` only with NO host port mappings; Qdrant pinned `v1.18.3` (matches local snapshot source version). Memory caps + tuned Postgres buffers for 2GB RAM.
+- Backend production image defaults `INSTALL_LOCAL_MODELS=false` (`requirements-prod.txt`, no torch/sentence-transformers) and compose injects `EMBEDDING_BACKEND=remote`, `RERANK_BACKEND=remote`, `INFERENCE_BASE_URL=http://100.98.203.54:18081`, `INFERENCE_API_KEY` from `/opt/pp26/.env` (chmod 600). Vectors are migrated via Qdrant snapshot restore, so no models or ingest run on the VPS.
 - **Backend docs**: `backend/pp-docs-agent/README.md` (runbook + ADR index), `HANDOFF_当前进度_2026-10-15.md` (live progress + environment gotchas).
 
 ---

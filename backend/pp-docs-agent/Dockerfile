@@ -10,10 +10,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python dependencies into /app/venv
-COPY requirements.txt .
+# 方案三默认构建远程推理精简镜像（不装 torch/sentence-transformers）；需本地模型时传 INSTALL_LOCAL_MODELS=true
+ARG INSTALL_LOCAL_MODELS=false
+COPY requirements.txt requirements-prod.txt ./
 RUN python -m venv /app/venv && \
     /app/venv/bin/pip install --no-cache-dir --upgrade pip && \
-    /app/venv/bin/pip install --no-cache-dir -r requirements.txt
+    if [ "$INSTALL_LOCAL_MODELS" = "true" ]; then REQ=requirements.txt; else REQ=requirements-prod.txt; fi && \
+    /app/venv/bin/pip install --no-cache-dir -r "$REQ"
 
 # ── Stage 2: Runtime image ─────────────────────────────────────────────────
 FROM python:3.12-slim AS runtime
@@ -36,9 +39,9 @@ ENV PYTHONUNBUFFERED=1
 # Expose FastAPI port
 EXPOSE 8001
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-    CMD python -c "import httpx; httpx.get('http://localhost:8001/api/v1/pp-docs/health')" || exit 1
+# Health check（urlopen 在非 2xx 时抛出 HTTPError，避免仅看进程退出码误判健康）
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+    CMD python -c "import urllib.request as u; u.urlopen('http://localhost:8001/api/v1/pp-docs/health', timeout=5)"
 
 # Run database init then start uvicorn
 CMD ["sh", "-c", "python -m scripts.init_db && uvicorn app.main:app --host 0.0.0.0 --port 8001"]

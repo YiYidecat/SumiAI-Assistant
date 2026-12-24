@@ -1,0 +1,14 @@
+node_modules
+dist
+.angular
+.git
+.github
+.vscode
+.idea
+.env
+.env.*
+backend
+PP2026-test
+*.docx
+~$*
+*.bat

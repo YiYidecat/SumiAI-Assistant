@@ -1,0 +1,149 @@
+name: pp26-prod
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "3"
+
+services:
+  web:
+    image: ghcr.io/${GHCR_OWNER:-yiyidecat}/pp26-web:${IMAGE_TAG:-latest}
+    pull_policy: missing
+    container_name: pp26-web
+    restart: unless-stopped
+    mem_limit: 128m
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      pp-docs-agent:
+        condition: service_healthy
+    networks:
+      - web-net
+    logging: *default-logging
+
+  pp-docs-agent:
+    image: ghcr.io/${GHCR_OWNER:-yiyidecat}/pp26-api:${IMAGE_TAG:-latest}
+    pull_policy: missing
+    container_name: pp26-api
+    restart: unless-stopped
+    mem_limit: 768m
+    env_file:
+      - ./.env
+    environment:
+      APP_ENV: production
+      DEBUG: "false"
+      HOST: 0.0.0.0
+      PORT: 8001
+      KIMI_API_KEY: ${KIMI_API_KEY}
+      KIMI_BASE_URL: ${KIMI_BASE_URL:-https://api.moonshot.cn/v1}
+      KIMI_CHAT_MODEL: ${KIMI_CHAT_MODEL:-kimi-k2.6}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      JWT_ALGORITHM: HS256
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://yiyicat-ai.online,https://www.yiyicat-ai.online}
+      DATABASE_URL: >-
+        postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/0
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: "6333"
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-pp_documents}
+      # 方案三：VPS 不挂载/加载本地模型，经 Tailscale 私网调用本地推理服务
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-m3}
+      EMBEDDING_BACKEND: remote
+      RERANK_MODEL: ${RERANK_MODEL:-BAAI/bge-reranker-v2-m3}
+      RERANK_BACKEND: remote
+      INFERENCE_BASE_URL: ${INFERENCE_BASE_URL}
+      INFERENCE_API_KEY: ${INFERENCE_API_KEY}
+      INFERENCE_TIMEOUT: ${INFERENCE_TIMEOUT:-30}
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    expose:
+      - "8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    networks:
+      - web-net
+      - data-net
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as u; u.urlopen('http://localhost:8001/api/v1/pp-docs/health', timeout=5)"
+      interval: 15s
+      timeout: 10s
+      start_period: 40s
+      retries: 10
+    logging: *default-logging
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: pp26-postgres
+    restart: unless-stopped
+    mem_limit: 300m
+    command: postgres -c shared_buffers=64MB -c max_connections=50
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - data-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging: *default-logging
+
+  redis:
+    image: redis:7-alpine
+    container_name: pp26-redis
+    restart: unless-stopped
+    mem_limit: 64m
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - data-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging: *default-logging
+
+  qdrant:
+    # 与本地 Qdrant 精确版本对齐（本地实测 1.18.3），确保快照可直接恢复
+    image: qdrant/qdrant:v1.18.3
+    container_name: pp26-qdrant
+    restart: unless-stopped
+    mem_limit: 384m
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - data-net
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 5 bash -c ':> /dev/tcp/localhost/6333' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    logging: *default-logging
+
+networks:
+  web-net:
+    driver: bridge
+  data-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:
