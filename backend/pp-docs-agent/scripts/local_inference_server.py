@@ -22,7 +22,7 @@ import secrets
 import shutil
 import subprocess
 import time
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Protocol
 
 import uvicorn
@@ -104,10 +104,11 @@ def _cli_path_from_service_config(sc_output: str) -> str | None:
     if not m:
         return None
     raw = m.group(1).strip().strip('"').split('"')[0]
-    exe = Path(raw)
+    # sc.exe 输出恒为 Windows 路径：用 PureWindowsPath 保证在 Linux CI 上也能正确解析反斜杠
+    exe = PureWindowsPath(raw)
     if exe.name.lower() == "tailscaled.exe":
         return str(exe.with_name("tailscale.exe"))
-    return str(exe) if exe.exists() else None
+    return raw if Path(raw).exists() else None
 
 
 def _find_tailscale_cli() -> str:
