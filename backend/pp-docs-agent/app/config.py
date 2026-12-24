@@ -23,9 +23,15 @@ class Settings(BaseSettings):
     kimi_base_url: str = "https://api.moonshot.cn/v1"
     kimi_chat_model: str = "kimi-k2.6"
 
-    # Embedding（本地 BGE-M3；Moonshot 不提供 Embedding API）
+    # Embedding（默认本地 BGE-M3；remote 时通过私网隧道请求本地推理服务）
     embedding_model: str = "BAAI/bge-m3"
+    embedding_backend: str = "local"  # local / remote（remote 与 api 等价）
     embedding_device: str = "cpu"
+
+    # 方案三：本地推理机远程调用（Tailscale 私网 + Bearer Token）
+    inference_base_url: str = ""      # 如 http://100.x.y.z:18081 或 http://100.x.y.z:18081/v1
+    inference_api_key: str = ""
+    inference_timeout: float = 20.0
 
     # PostgreSQL
     database_url: str = "postgresql+asyncpg://itu_user:itu_password@localhost:5432/itu_pp_docs"
@@ -54,7 +60,7 @@ class Settings(BaseSettings):
     rerank_top_k: int = 10              # 送入 cross-encoder 精排的候选数
     final_top_k: int = 5                # 精排后送给 LLM 的文档数
     rerank_max_chars: int = 512         # 精排评分时的文本截断（CPU 推理延迟控制）
-    rerank_backend: str = "local"       # local (sentence-transformers CPU) / vllm / none
+    rerank_backend: str = "local"       # local (sentence-transformers CPU) / vllm / remote / none
     rerank_model: str = "BAAI/bge-reranker-v2-m3"
     vllm_rerank_url: str = ""           # 部署环境 vLLM rerank 服务地址
     enable_query_rewrite: bool = True
@@ -80,6 +86,10 @@ class Settings(BaseSettings):
     # Server
     host: str = "0.0.0.0"
     port: int = 8001
+
+    # 本地推理机专用服务（scripts/local_inference_server.py）监听配置
+    inference_bind_host: str = "auto"  # auto 自动取 tailscale ip -4；或指定单个 IP（禁止 0.0.0.0）
+    inference_port: int = 18081
 
     @property
     def cors_origin_list(self) -> list[str]:

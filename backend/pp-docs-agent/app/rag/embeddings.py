@@ -1,24 +1,29 @@
-"""Embedding 封装 - 本地 BGE-M3（sentence-transformers）
+"""Embedding 封装 - 本地 BGE-M3 或经私网隧道调用的远程本地推理服务
 
-Kimi（Moonshot）不提供 Embedding API，因此向量模型提前按交接文档 R6 方向
-落地为本地推理：数据不出网、无 API 成本。
+Kimi（Moonshot）不提供 Embedding API，默认使用本地 sentence-transformers 推理。
 
-注意：
-- 首次加载会从 HuggingFace 下载模型（约 2GB）。国内网络可直接把 EMBEDDING_MODEL
-  指向本地模型目录（如 ModelScope 下载的 models/bge-m3），或使用镜像：
-  HF_ENDPOINT=https://hf-mirror.com
-- 换 Embedding 模型会改变向量维度，必须重建 Qdrant collection 并全量重索引。
+生产低内存 VPS（方案三）可设 EMBEDDING_BACKEND=remote，通过 Tailscale 私网与 Bearer Token
+调用本地电脑上的 scripts/local_inference_server.py（仍运行同一 BGE-M3 模型，向量空间不变）。
+注意：换不同模型可能改变向量维度或向量空间，换模型必须重建 Qdrant collection 并全量重索引。
 """
 
 import asyncio
+import logging
 import os
 import warnings
 
+import httpx
 from langchain_core.embeddings import Embeddings
 
 from app.config import get_settings
+from app.rag.remote_inference import (
+    PUBLIC_INFERENCE_ERROR_MESSAGE,
+    RemoteInferenceError,
+    bearer_headers,
+    normalize_inference_base_url,
+)
 
-settings = get_settings()
+logger = logging.getLogger(__name__)
 
 # 已知模型的向量维度（维度与模型绑定，换模型必须重建 collection 并重索引）
 EMBEDDING_DIMENSIONS_MAP = {
@@ -46,6 +51,65 @@ class LocalBGEEmbeddings(Embeddings):
     def embed_query(self, text: str) -> list[float]:
         vector = self._model.encode([text], normalize_embeddings=True)
         return vector[0].tolist()
+
+    async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
+        return await asyncio.to_thread(self.embed_documents, texts)
+
+    async def aembed_query(self, text: str) -> list[float]:
+        return await asyncio.to_thread(self.embed_query, text)
+
+
+class RemoteInferenceEmbeddings(Embeddings):
+    """通过私网隧道调用本地推理服务的 Embedding 客户端（失败绝不回退本地模型）"""
+
+    def __init__(
+        self,
+        base_url: str,
+        api_key: str,
+        model: str = "bge-m3",
+        timeout: float = 20.0,
+        batch_size: int = 16,
+    ):
+        normalized = normalize_inference_base_url(base_url)
+        if not normalized:
+            raise ValueError("EMBEDDING_BACKEND=remote 时必须配置 INFERENCE_BASE_URL")
+        self.url = f"{normalized}/v1/embeddings"
+        self.api_key = api_key
+        self.model = model
+        self.timeout = timeout
+        self.batch_size = max(1, batch_size)
+
+    def _post_batch(self, texts: list[str]) -> list[list[float]]:
+        resp = httpx.post(
+            self.url,
+            headers=bearer_headers(self.api_key),
+            json={"model": self.model, "input": list(texts)},
+            timeout=self.timeout,
+        )
+        resp.raise_for_status()
+        data = resp.json()["data"]
+        ordered = sorted(data, key=lambda item: item["index"])
+        if len(ordered) != len(texts) or [item["index"] for item in ordered] != list(range(len(texts))):
+            raise ValueError("remote embedding response index mismatch")
+        return [item["embedding"] for item in ordered]
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        texts = list(texts)
+        if not texts:
+            return []
+        try:
+            vectors: list[list[float]] = []
+            for i in range(0, len(texts), self.batch_size):
+                vectors.extend(self._post_batch(texts[i : i + self.batch_size]))
+            return vectors
+        except Exception as e:
+            logger.warning(
+                "remote embedding request failed (%s: %s)", type(e).__name__, e, exc_info=True
+            )
+            raise RemoteInferenceError(PUBLIC_INFERENCE_ERROR_MESSAGE) from e
+
+    def embed_query(self, text: str) -> list[float]:
+        return self.embed_documents([text])[0]
 
     async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
         return await asyncio.to_thread(self.embed_documents, texts)
@@ -90,11 +154,23 @@ def get_embedding_dimension(
 
 
 def get_embeddings() -> Embeddings:
-    """获取 Embedding 模型单例（首次调用时加载本地模型）"""
+    """获取 Embedding 模型单例（local 首次加载本地模型；remote 仅构造轻量 HTTP 客户端）"""
     global _embeddings
     if _embeddings is None:
-        _embeddings = LocalBGEEmbeddings(
-            model_name=resolve_model_path(settings.embedding_model),
-            device=settings.embedding_device,
-        )
+        s = get_settings()
+        backend = (s.embedding_backend or "local").strip().lower()
+        if backend in ("remote", "api"):
+            _embeddings = RemoteInferenceEmbeddings(
+                base_url=s.inference_base_url,
+                api_key=s.inference_api_key,
+                model=s.embedding_model,
+                timeout=s.inference_timeout,
+            )
+        elif backend == "local":
+            _embeddings = LocalBGEEmbeddings(
+                model_name=resolve_model_path(s.embedding_model),
+                device=s.embedding_device,
+            )
+        else:
+            raise ValueError(f"未知的 EMBEDDING_BACKEND: {s.embedding_backend}")
     return _embeddings
