@@ -17,6 +17,7 @@ import hmac
 import ipaddress
 import logging
 import os
+import re
 import secrets
 import shutil
 import subprocess
@@ -98,14 +99,48 @@ def ensure_inference_api_key(env_path: str | Path = DEFAULT_ENV_PATH) -> str:
     return token
 
 
+def _cli_path_from_service_config(sc_output: str) -> str | None:
+    m = re.search(r"BINARY_PATH_NAME\s*:\s*(.+)", sc_output)
+    if not m:
+        return None
+    raw = m.group(1).strip().strip('"').split('"')[0]
+    exe = Path(raw)
+    if exe.name.lower() == "tailscaled.exe":
+        return str(exe.with_name("tailscale.exe"))
+    return str(exe) if exe.exists() else None
+
+
 def _find_tailscale_cli() -> str:
     found = shutil.which("tailscale")
     if found:
         return found
-    program_files = Path(os.environ.get("ProgramFiles", r"C:\Program Files"))
-    candidate = program_files / "Tailscale" / "tailscale.exe"
-    if candidate.exists():
-        return str(candidate)
+    for env_key in ("ProgramFiles", "ProgramFiles(x86)"):
+        base = os.environ.get(env_key)
+        if base:
+            candidate = Path(base) / "Tailscale" / "tailscale.exe"
+            if candidate.exists():
+                return str(candidate)
+    if os.name == "nt":
+        try:
+            proc = subprocess.run(
+                ["sc.exe", "qc", "Tailscale"],
+                capture_output=True,
+                timeout=10,
+                check=False,
+            )
+            raw_out = proc.stdout or b""
+            text_out = (
+                raw_out.decode("mbcs", errors="ignore")
+                if isinstance(raw_out, bytes) and os.name == "nt"
+                else raw_out.decode("utf-8", errors="ignore")
+                if isinstance(raw_out, bytes)
+                else str(raw_out)
+            )
+            candidate = _cli_path_from_service_config(text_out)
+            if candidate and Path(candidate).exists():
+                return candidate
+        except Exception:
+            logger.debug("sc.exe lookup for Tailscale failed", exc_info=True)
     raise RuntimeError("未找到 tailscale CLI，请确认 Tailscale 客户端已安装并已连接登录")
 
 

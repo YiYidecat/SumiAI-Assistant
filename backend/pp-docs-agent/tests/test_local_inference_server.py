@@ -187,6 +187,12 @@ class TestConcurrencyAndStartupHelpers:
         assert lis.resolve_bind_host("100.101.2.3") == "100.101.2.3"
         assert lis.resolve_bind_host("127.0.0.1") == "127.0.0.1"
 
+    def test_cli_path_from_custom_service_config(self):
+        out = "SERVICE_NAME: Tailscale\n        BINARY_PATH_NAME   : D:\\TailScale\\tailscaled.exe\n"
+        found = lis._cli_path_from_service_config(out)
+        assert found is not None and found.replace("/", "\\").endswith("TailScale\\tailscale.exe")
+        assert lis._cli_path_from_service_config("no binary line") is None
+
     def test_resolve_bind_host_auto_uses_tailscale_cli(self, monkeypatch):
         monkeypatch.setattr(lis, "_find_tailscale_cli", lambda: "tailscale")
         monkeypatch.setattr(
