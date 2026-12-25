@@ -183,7 +183,11 @@ export class ChatRealApiService extends ChatApiService {
   }
 
   deleteSession(sessionId: string): void {
-    this.http.delete(`${API_BASE}/sessions/${sessionId}`).subscribe();
+    this.http.delete(`${API_BASE}/sessions/${sessionId}`).subscribe({
+      error: () => {
+        void this.loadAllSessionsFromBackend();
+      },
+    });
     this.sessionCache.delete(sessionId);
   }
 

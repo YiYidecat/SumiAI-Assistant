@@ -122,8 +122,11 @@
       <button
         type="button"
         class="sidebar__round-button grid place-items-center text-neutral-700 bg-[rgba(255,255,255,0.2)] border border-[hsl(var(--primary)/0.35)] rounded-pill cursor-pointer transition-all duration-200 hover:text-neutral-950 hover:bg-[rgba(255,255,255,0.72)] hover:border-[hsl(var(--primary)/0.58)] hover:shadow-md"
+        [class.sidebar__round-button--active]="isAccessibilityActive(action.id)"
+        [attr.aria-pressed]="isAccessibilityActive(action.id)"
         [attr.aria-label]="action.label"
         [title]="action.label"
+        (click)="toggleAccessibilityAction(action.id)"
       >
         <svg [ibmIcon]="action.icon" size="16" style="display: block; width: 18px; height: 18px;"></svg>
       </button>

@@ -1,11 +1,27 @@
 <app-file-dropzone (fileDrop)="onFileDrop($event)" class="w-full h-full block min-h-0">
-<section class="conversation flex flex-col h-full min-h-0 bg-transparent overflow-hidden box-border" aria-label="Chat conversation">
+<section class="conversation relative flex flex-col h-full min-h-0 bg-transparent overflow-hidden box-border" aria-label="Chat conversation">
 
   <!-- ── Body: messages col + right panel ── -->
   <div class="conversation__body grid flex-1 min-h-0 overflow-hidden">
 
     <!-- Messages column — contains scrollable messages + floating input -->
     <div class="conversation__main-col relative flex flex-col min-h-0 overflow-hidden">
+
+      <div class="conversation__toolbar">
+        <span class="conversation__toolbar-title">Conversation</span>
+        <button
+          type="button"
+          class="history-toggle-btn"
+          aria-label="Toggle history panel"
+          (click)="rightSidebar.toggleDesktop()"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect>
+            <line x1="10" y1="2.5" x2="10" y2="13.5"></line>
+          </svg>
+          <span>History</span>
+        </button>
+      </div>
 
       <main class="conversation__messages flex flex-col gap-0 flex-1 overflow-y-auto scroll-smooth pb-24" aria-live="polite" aria-label="Conversation messages">
 
@@ -191,7 +207,6 @@
 
     <!-- ── Right-side History panel ── -->
     <app-conversation-history-panel
-      class="col-start-2 flex flex-col min-h-0 overflow-hidden"
       [currentSessionId]="session?.id"
       aria-label="Conversation history"
     />

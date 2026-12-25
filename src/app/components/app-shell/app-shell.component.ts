@@ -1,14 +1,13 @@
 import { Component, ViewChild, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SidebarComponent } from '../sidebar/sidebar.component';
-import { NotificationModule } from 'carbon-components-angular';
 import { NotificationService } from '../../services/notification.service';
 import { RightSidebarService } from '../../services/right-sidebar.service';
 
 @Component({
   selector: 'app-shell',
   standalone: true,
-  imports: [RouterOutlet, SidebarComponent, NotificationModule],
+  imports: [RouterOutlet, SidebarComponent],
   templateUrl: './app-shell.component.html',
   styleUrl: './app-shell.component.css',
 })

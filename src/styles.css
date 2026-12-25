@@ -139,3 +139,150 @@
 .ui-button-primary:hover:not(:disabled) {
   background-color: #C96442;
 }
+
+
+/* ── Shared history panel desktop toggle button ─────────────────────────── */
+.history-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 250, 0.82);
+  color: #4b463e;
+  border: 1px solid rgba(190, 186, 178, 0.6);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(31, 30, 27, 0.06);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.history-toggle-btn:hover {
+  background: #ffffff;
+  border-color: rgba(201, 100, 66, 0.5);
+}
+
+.page-history-toggle {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  z-index: 15;
+}
+
+@media (max-width: 768px) {
+  .history-toggle-btn {
+    display: none;
+  }
+}
+
+/* ── Viewport-fixed toast cards (opaque, high z-index, type-themed) ─────── */
+.app-toast-container {
+  position: fixed;
+  top: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100vw - 2rem), 26rem);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.625rem;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.app-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border-radius: 0.875rem;
+  background: #fffdfa;
+  color: #1f1e1b;
+  border: 1px solid rgba(205, 199, 188, 0.85);
+  border-left: 4px solid #C96442;
+  box-shadow: 0 1.25rem 2.75rem -0.875rem rgba(31, 30, 27, 0.32), 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: app-toast-enter 0.2s ease-out;
+}
+
+.app-toast--success { border-left-color: #2f855a; }
+.app-toast--success .app-toast__icon { color: #2f855a; }
+.app-toast--error { border-left-color: #d9382b; }
+.app-toast--error .app-toast__icon { color: #d9382b; }
+.app-toast--warning { border-left-color: #c98a1b; }
+.app-toast--warning .app-toast__icon { color: #c98a1b; }
+.app-toast--info { border-left-color: #3b6fd9; }
+.app-toast--info .app-toast__icon { color: #3b6fd9; }
+
+.app-toast__icon {
+  flex-shrink: 0;
+  display: flex;
+  margin-top: 0.05rem;
+}
+
+.app-toast__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-toast__title {
+  margin: 0 0 0.125rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1f1e1b;
+  line-height: 1.35;
+}
+
+.app-toast__message {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #57524a;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.app-toast__close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  margin: -0.125rem -0.25rem 0 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: #8a8479;
+  cursor: pointer;
+}
+
+.app-toast__close:hover {
+  background: rgba(31, 30, 27, 0.06);
+  color: #1f1e1b;
+}
+
+@keyframes app-toast-enter {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Accessibility toggle effects ───────────────────────────────────────── */
+html.a11y-large-text {
+  font-size: 112%;
+}
+
+html.a11y-high-contrast body,
+html.a11y-high-contrast .text-neutral-400,
+html.a11y-high-contrast .text-neutral-500,
+html.a11y-high-contrast .text-neutral-600 {
+  color: #1f1e1b !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-toast { animation: none; }
+}

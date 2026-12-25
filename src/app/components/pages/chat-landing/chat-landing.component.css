@@ -10,7 +10,7 @@
  * ============================================================ */
 .landing {
   position: relative;
-  grid-template-columns: minmax(0, 1fr) clamp(14rem, 23.8vw, 22.75rem);
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: 1fr auto;
   padding: clamp(1rem, 2vw, 2rem) clamp(1.25rem, 3vw, 3rem);
 }
@@ -27,6 +27,16 @@
 /* ── Title: clamp font-size only ── */
 .landing__title {
   font-size: clamp(1.5rem, 1.83vw, 1.75rem);
+}
+
+.landing-history-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.landing__content {
+  padding-top: 2.75rem;
 }
 
 /* ── Search bar: clamp min-height + box-shadow + border kept here ── */

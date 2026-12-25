@@ -1,8 +1,22 @@
 <app-file-dropzone (fileDrop)="onFileDrop($event)" class="w-full h-full block min-h-0">
 <section class="landing relative grid h-full min-h-0 overflow-hidden bg-transparent box-border" aria-labelledby="landing-title">
 
+  <app-conversation-history-panel />
+
   <!-- ── 主内容区 ── -->
-  <div class="landing__content w-full max-w-[43.125rem] mx-auto text-center overflow-hidden h-auto">
+  <div class="landing__content relative w-full max-w-[43.125rem] mx-auto text-center h-auto">
+    <button
+      type="button"
+      class="history-toggle-btn landing-history-toggle"
+      aria-label="Toggle history panel"
+      (click)="rightSidebar.toggleDesktop()"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect>
+        <line x1="10" y1="2.5" x2="10" y2="13.5"></line>
+      </svg>
+      <span>History</span>
+    </button>
     <h2 id="landing-title" class="landing__title font-sans font-extrabold text-black leading-none tracking-[-0.047rem] mb-5">
       {{ content.titlePrefix }}
       <span class="brand-word">YiYiCat</span> <span class="brand-accent">AI</span>

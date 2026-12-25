@@ -14,6 +14,7 @@ import { ChatApiService } from '../../../services/chat-api.service';
 import { AuthService } from '../../../services/auth.service';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { NotificationService } from '../../../services/notification.service';
+import { RightSidebarService } from '../../../services/right-sidebar.service';
 import { ChatMessage, ChatSession, ExampleQuery, SourceDocument } from '../../../models';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
@@ -62,6 +63,7 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   private readonly landingContent = inject(LandingContentService);
   private readonly notificationService = inject(NotificationService);
   private readonly iconService = inject(IconService);
+  readonly rightSidebar = inject(RightSidebarService);
 
   @ViewChild('messagesEnd') messagesEndRef!: ElementRef<HTMLDivElement>;
   @ViewChild('chatInput') chatInputRef!: ElementRef<HTMLTextAreaElement>;
@@ -91,6 +93,7 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.rightSidebar.setHasSidebar(true);
     this.routeSub = this.route.paramMap.subscribe(params => {
       const sessionId = params.get('sessionId') ?? '';
       if (!sessionId) return;
@@ -111,7 +114,10 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
         // Fetch from backend (e.g. user navigated directly or refreshed page)
         this.chatApi.getSessionFromBackend(sessionId).then(session => {
           if (!session) {
-            void this.router.navigate(['/ai-agent']);
+            const fallbackBase = this.router.url.startsWith('/pp-documents-agent')
+              ? '/pp-documents-agent'
+              : '/ai-agent';
+            void this.router.navigate([fallbackBase]);
             return;
           }
           this._initFromSession(session);
@@ -146,6 +152,8 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.streamSub?.unsubscribe();
     this.routeSub?.unsubscribe();
+    this.rightSidebar.setHasSidebar(false);
+    this.rightSidebar.setOpen(false);
   }
 
   onSend(): void {

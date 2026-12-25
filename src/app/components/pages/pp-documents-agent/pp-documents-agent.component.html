@@ -1,6 +1,19 @@
 <app-file-dropzone (fileDrop)="onFileDrop($event)" class="w-full h-full block min-h-0">
   <div class="pp-docs-layout">
-<section class="pp-docs flex flex-col items-center justify-start min-w-0 min-h-0 h-full overflow-y-auto box-border" aria-labelledby="pp-docs-title">
+<section class="pp-docs relative flex flex-col items-center justify-start min-w-0 min-h-0 h-full overflow-y-auto box-border" aria-labelledby="pp-docs-title">
+
+  <button
+    type="button"
+    class="history-toggle-btn page-history-toggle"
+    aria-label="Toggle history panel"
+    (click)="rightSidebar.toggleDesktop()"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect>
+      <line x1="10" y1="2.5" x2="10" y2="13.5"></line>
+    </svg>
+    <span>History</span>
+  </button>
 
   <!-- ── Main content ── -->
   <div class="pp-docs__content w-full max-w-[48rem] mx-auto text-center">
