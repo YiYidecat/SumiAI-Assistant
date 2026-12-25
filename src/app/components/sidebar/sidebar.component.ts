@@ -131,11 +131,45 @@ export class SidebarComponent {
     this.feedbackText.set((event.target as HTMLTextAreaElement).value);
   }
 
+  readonly highContrast = signal(false);
+  readonly largeText = signal(false);
+
   submitFeedback(): void {
     if (!this.canSubmit()) return;
-    this.notificationService.show('success', 'Thank you for your feedback!');
-    this.isFeedbackOpen.set(false);
-    this.resetFeedback();
+    try {
+      const key = 'yiyicat_feedback_inbox';
+      const raw = localStorage.getItem(key);
+      const list: unknown[] = raw ? JSON.parse(raw) : [];
+      list.push({
+        tags: Array.from(this.selectedTagIds()),
+        text: this.feedbackText().trim(),
+        submittedAt: new Date().toISOString(),
+        page: window.location.pathname,
+      });
+      localStorage.setItem(key, JSON.stringify(list));
+      this.notificationService.show('success', 'Thank you for your feedback!');
+      this.isFeedbackOpen.set(false);
+      this.closeDrawer();
+      this.resetFeedback();
+    } catch {
+      this.notificationService.show('error', 'Could not submit your feedback. Please try again.');
+    }
+  }
+
+  toggleAccessibilityAction(id: string): void {
+    if (id === 'contrast') {
+      const next = !this.highContrast();
+      this.highContrast.set(next);
+      document.documentElement.classList.toggle('a11y-high-contrast', next);
+    } else if (id === 'typography') {
+      const next = !this.largeText();
+      this.largeText.set(next);
+      document.documentElement.classList.toggle('a11y-large-text', next);
+    }
+  }
+
+  isAccessibilityActive(id: string): boolean {
+    return id === 'contrast' ? this.highContrast() : this.largeText();
   }
 
   private resetFeedback(): void {

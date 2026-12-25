@@ -9,7 +9,7 @@
 
 .pp-docs-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(14rem, 25.8vw, 22.75rem);
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: 1fr auto;
   height: 100%;
   min-height: 0;
@@ -17,6 +17,7 @@
 
 /* ── Main section — col 1 of host grid + clamp padding ── */
 .pp-docs {
+  position: relative;
   grid-column: 1;
   grid-row: 1;
   padding: clamp(0.75rem, 1.4vw, 1.4rem) clamp(0.75rem, 1.6vw, 1.6rem);
@@ -108,19 +109,19 @@
  * ============================================================ */
 @media (max-width: 768px) {
   :host {
-    height: auto;
-    min-height: calc(100dvh - 3.25rem);
-    overflow-y: auto;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
   }
 
   .pp-docs-layout {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 1fr auto;
-    height: auto;
+    grid-template-rows: minmax(0, 1fr);
+    height: 100%;
   }
 
   .pp-docs {
-    padding: clamp(0.5rem, 2vw, 1rem) clamp(0.5rem, 3vw, 1rem);
+    padding: clamp(0.5rem, 2vw, 1rem) clamp(0.5rem, 3vw, 1rem) 6rem;
   }
 
   .pp-docs__content {
@@ -163,14 +164,6 @@
   .pp-docs__search {
     max-width: 100%;
   }
-}
-
-/* ── History panel column ─────────────────────────────────────────────────── */
-.history-col {
-  grid-column: 2;
-  grid-row: 1 / -1;
-  min-height: 0;
-  overflow: hidden;
 }
 
 .pp-docs__card {

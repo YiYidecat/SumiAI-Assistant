@@ -28,6 +28,7 @@
             type="button"
             class="w-[2.75rem] h-[2.75rem] bg-transparent border-0 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-[rgba(0,0,0,0.06)] flex items-center justify-center focus-visible:outline-[3px] focus-visible:outline-[hsl(var(--ring))] focus-visible:outline-offset-[3px]"
             aria-label="Toggle settings panel"
+            title="Toggle side panel"
             (click)="toggleRightSidebar()"
           >
             <img src="assets/open-panel--right.svg" alt="Toggle Panel" class="w-[1.8rem] h-[1.8rem] object-contain">
@@ -38,16 +39,44 @@
 
     <main class="relative min-w-0 min-h-0 flex-1 flex flex-col overflow-hidden" (click)="closeSidebarOnMainClick()">
       <router-outlet />
-
-      <!-- Global Toast Notification Container scoped to workspace -->
-      <div class="absolute top-10 left-5 z-[9999] flex flex-col gap-2 pointer-events-none *:pointer-events-auto">
-        @for (n of notificationService.notifications(); track n.id) {
-          <ibm-toast
-            [notificationObj]="{ type: n.type, title: n.title, subtitle: n.message, caption: '', showClose: true }"
-            (close)="notificationService.dismiss(n.id)"
-          ></ibm-toast>
-        }
-      </div>
     </main>
   </section>
+
+  <!-- Global Toast Notifications: viewport-fixed top-center, above drawers & overlays -->
+  <div class="app-toast-container" aria-live="polite" aria-atomic="false">
+    @for (n of notificationService.notifications(); track n.id) {
+      <div class="app-toast" [class]="'app-toast app-toast--' + n.type" role="status" data-testid="app-toast">
+        <div class="app-toast__icon" aria-hidden="true">
+          @switch (n.type) {
+            @case ('success') {
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.5"/><path d="M6.8 10.2l2.2 2.2 4.4-4.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            }
+            @case ('error') {
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.5"/><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" stroke-linecap="round"/></svg>
+            }
+            @case ('warning') {
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3.2L17.5 16h-15L10 3.2z" stroke-linejoin="round"/><path d="M10 8v3.5" stroke-linecap="round"/><circle cx="10" cy="13.8" r="0.8" fill="currentColor" stroke="none"/></svg>
+            }
+            @default {
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5" stroke-linecap="round"/><circle cx="10" cy="6.4" r="0.8" fill="currentColor" stroke="none"/></svg>
+            }
+          }
+        </div>
+        <div class="app-toast__body">
+          <p class="app-toast__title">{{ n.title }}</p>
+          <p class="app-toast__message">{{ n.message }}</p>
+        </div>
+        <button
+          type="button"
+          class="app-toast__close"
+          aria-label="Dismiss notification"
+          (click)="notificationService.dismiss(n.id)"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+          </svg>
+        </button>
+      </div>
+    }
+  </div>
 </div>

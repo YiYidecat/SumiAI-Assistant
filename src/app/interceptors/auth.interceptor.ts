@@ -27,8 +27,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(authedReq).pipe(
     catchError((err: HttpErrorResponse) => {
-      if (err.status === 401) {
-        // Token expired or invalid — clear session and redirect to login
+      const isAuthEndpoint =
+        req.url.includes('/api/v1/auth/login') || req.url.includes('/api/v1/auth/register');
+      if (err.status === 401 && token && !isAuthEndpoint) {
+        // Existing session token was rejected — clear session and redirect to login
         auth.token.set(null);
         auth.userInfo.set(null);
         localStorage.removeItem('yiyicat_access_token');

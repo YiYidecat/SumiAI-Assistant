@@ -1,14 +1,16 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LandingContentService } from '../../../services/landing-content.service';
 import { ChatApiService } from '../../../services/chat-api.service';
+import { RightSidebarService } from '../../../services/right-sidebar.service';
 import { ExampleQuery } from '../../../models';
 import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
 import { FileBadgeComponent } from '../../ui/file-badge/file-badge.component';
 import { AutoResizeDirective } from '../../../directives/auto-resize.directive';
 import { IconModule, IconService } from 'carbon-components-angular';
+import { ConversationHistoryPanelComponent } from '../../ui/conversation-history-panel/conversation-history-panel.component';
 import Add16 from '@carbon/icons/es/add/16';
 import Microphone16 from '@carbon/icons/es/microphone/16';
 import ChevronSortDown16 from '@carbon/icons/es/chevron--sort--down/16';
@@ -16,18 +18,28 @@ import ChevronSortDown16 from '@carbon/icons/es/chevron--sort--down/16';
 @Component({
   selector: 'app-chat-landing',
   standalone: true,
-  imports: [FormsModule, CarbonIconComponent, IconModule, FileDropzoneComponent, FileBadgeComponent, AutoResizeDirective],
+  imports: [FormsModule, CarbonIconComponent, IconModule, FileDropzoneComponent, FileBadgeComponent, AutoResizeDirective, ConversationHistoryPanelComponent],
   templateUrl: './chat-landing.component.html',
   styleUrl: './chat-landing.component.css',
 })
-export class ChatLandingComponent {
+export class ChatLandingComponent implements OnInit, OnDestroy {
   private readonly landingContent = inject(LandingContentService);
   private readonly chatApi = inject(ChatApiService);
   private readonly iconService = inject(IconService);
   private readonly router = inject(Router);
+  readonly rightSidebar = inject(RightSidebarService);
 
   constructor() {
     this.iconService.registerAll([Add16, Microphone16, ChevronSortDown16]);
+  }
+
+  ngOnInit(): void {
+    this.rightSidebar.setHasSidebar(true);
+  }
+
+  ngOnDestroy(): void {
+    this.rightSidebar.setHasSidebar(false);
+    this.rightSidebar.setOpen(false);
   }
 
   searchQuery = signal<string>('');

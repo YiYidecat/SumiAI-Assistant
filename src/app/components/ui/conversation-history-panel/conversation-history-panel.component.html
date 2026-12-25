@@ -1,73 +1,100 @@
-<div class="history-panel">
-  <!-- Header -->
-  <div class="history-panel__header">
-    <h2 class="history-panel__title">History</h2>
-    <button
-      id="history-new-chat-btn"
-      type="button"
-      class="history-panel__new-btn"
-      (click)="startNewChat()"
-      title="Start a new conversation"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-        <path d="M8 1a.75.75 0 0 1 .75.75V7.25h5.5a.75.75 0 0 1 0 1.5H8.75v5.5a.75.75 0 0 1-1.5 0V8.75H1.75a.75.75 0 0 1 0-1.5H7.25V1.75A.75.75 0 0 1 8 1z"/>
-      </svg>
-      New Chat
-    </button>
-  </div>
-
-  <!-- Loading skeleton -->
-  @if (isLoading()) {
-    <div class="history-panel__list">
-      @for (n of [1,2,3]; track n) {
-        <div class="history-item history-item--skeleton">
-          <div class="skeleton-title"></div>
-          <div class="skeleton-preview"></div>
-        </div>
-      }
-    </div>
+<div class="history-layer" [class.history-layer--mobile-open]="rightSidebar.isOpen()">
+  @if (rightSidebar.isOpen()) {
+    <div class="history-backdrop" (click)="closeMobileDrawer()" aria-hidden="true"></div>
   }
 
-  <!-- Empty state -->
-  @else if (sessions().length === 0) {
-    <div class="history-panel__empty">
-      <p class="history-panel__empty-text">No conversations yet.<br>Ask your first question to get started.</p>
-    </div>
-  }
-
-  <!-- Session list -->
-  @else {
-    <ul class="history-panel__list" role="list">
-      @for (session of sessions(); track session.id) {
-        <li
-          class="history-item"
-          [class.history-item--active]="session.id === currentSessionId"
-          role="listitem"
-          (click)="navigateTo(session)"
-          [attr.aria-current]="session.id === currentSessionId ? 'page' : null"
-        >
-          <div class="history-item__body">
-            <div class="history-item__top">
-              <span class="history-item__title">{{ session.title || 'Untitled' }}</span>
-              <span class="history-item__time">{{ relativeTime(session.updatedAt) }}</span>
-            </div>
-            @if (preview(session)) {
-              <p class="history-item__preview">{{ preview(session) }}</p>
-            }
-          </div>
+  <aside
+    class="history-panel"
+    [class.history-panel--mobile-open]="rightSidebar.isOpen()"
+    aria-label="Conversation history"
+  >
+    <!-- Header -->
+    <div class="history-panel__header">
+      <h2 class="history-panel__title">History</h2>
+      <div class="history-panel__actions">
+        @if (auth.isLoggedIn()) {
           <button
+            id="history-new-chat-btn"
             type="button"
-            class="history-item__delete"
-            aria-label="Delete conversation"
-            title="Delete"
-            (click)="deleteSession($event, session)"
+            class="history-panel__new-btn"
+            (click)="startNewChat()"
+            title="Start a new conversation"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5zM5 2.5V1.5A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5v1h2.5a.5.5 0 0 1 0 1H13l-.7 9.1A2 2 0 0 1 11.3 14H4.7a2 2 0 0 1-2-1.9L2 3.5h-.5a.5.5 0 0 1 0-1H5zm1 3a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V5.5zm3 0a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V5.5zm2 0a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V5.5z"/>
+              <path d="M8 1a.75.75 0 0 1 .75.75V7.25h5.5a.75.75 0 0 1 0 1.5H8.75v5.5a.75.75 0 0 1-1.5 0V8.75H1.75a.75.75 0 0 1 0-1.5H7.25V1.75A.75.75 0 0 1 8 1z"/>
             </svg>
+            New Chat
           </button>
-        </li>
-      }
-    </ul>
-  }
+        }
+        <button
+          type="button"
+          class="history-panel__close"
+          aria-label="Close history panel"
+          title="Close panel"
+          (click)="closePanel()"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Guest prompt (no authenticated request is made) -->
+    @if (!auth.isLoggedIn()) {
+      <div class="history-panel__empty history-panel__guest">
+        <p class="history-panel__empty-text">Sign in to view your conversation history and pick up where you left off.</p>
+        <a routerLink="/login" class="history-panel__signin-btn" (click)="closeMobileDrawer()">Sign In</a>
+      </div>
+    } @else if (isLoading()) {
+      <!-- Loading skeleton -->
+      <div class="history-panel__list">
+        @for (n of [1, 2, 3]; track n) {
+          <div class="history-item history-item--skeleton">
+            <div class="skeleton-title"></div>
+            <div class="skeleton-preview"></div>
+          </div>
+        }
+      </div>
+    } @else if (sessions().length === 0) {
+      <!-- Empty state -->
+      <div class="history-panel__empty">
+        <p class="history-panel__empty-text">No conversations yet.<br>Ask your first question to get started.</p>
+      </div>
+    } @else {
+      <!-- Session list -->
+      <ul class="history-panel__list" role="list">
+        @for (session of sessions(); track session.id) {
+          <li
+            class="history-item"
+            [class.history-item--active]="session.id === currentSessionId"
+            role="listitem"
+            (click)="navigateTo(session)"
+            [attr.aria-current]="session.id === currentSessionId ? 'page' : null"
+          >
+            <div class="history-item__body">
+              <div class="history-item__top">
+                <span class="history-item__title">{{ session.title || 'Untitled' }}</span>
+                <span class="history-item__time">{{ relativeTime(session.updatedAt) }}</span>
+              </div>
+              @if (preview(session)) {
+                <p class="history-item__preview">{{ preview(session) }}</p>
+              }
+            </div>
+            <button
+              type="button"
+              class="history-item__delete"
+              aria-label="Delete conversation"
+              title="Delete"
+              (click)="deleteSession($event, session)"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5zM5 2.5V1.5A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5v1h2.5a.5.5 0 0 1 0 1H13l-.7 9.1A2 2 0 0 1 11.3 14H4.7a2 2 0 0 1-2-1.9L2 3.5h-.5a.5.5 0 0 1 0-1H5zm1 3a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V5.5zm3 0a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V5.5zm2 0a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V5.5z"/>
+              </svg>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </aside>
 </div>
