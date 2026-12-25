@@ -20,7 +20,7 @@
     "@angular/router": "^18.0.0",
     "@carbon/icons": "^11.80.0",
     "@types/dompurify": "^3.0.5",
-    "carbon-components-angular": "^5.72.0",
+    "carbon-components-angular": "^6.0.1",
     "dompurify": "^3.4.8",
     "marked": "^18.0.5",
     "rxjs": "^7.8.0",
