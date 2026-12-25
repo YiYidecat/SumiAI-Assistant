@@ -1,3 +1,5 @@
+[![Enterprise CI-CD](https://github.com/YiYidecat/YiYiCatAI-Assistant/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/YiYidecat/YiYiCatAI-Assistant/actions/workflows/ci-cd.yml)
+
 # ITU AI Platform — PP26（前后端一体化 AI 协作平台）
 
 > **ITU 全权代表大会（PP-22/26）文档智能助手与 AI 协作平台**
