@@ -1,4 +1,4 @@
-# Project Context — ITU AI Platform (PP26V2.0)
+# Project Context — YiYiCat AI (PP26V2.0)
 
 This document is the project-level domain glossary and architecture map. It is read automatically by the `/project-memory` skill at the start of every session — **keep it in sync with the code**. The live progress tracker is `HANDOFF_当前进度_2026-10-15.md`; this file describes stable architecture, not session state.
 
@@ -101,7 +101,7 @@ To maintain layout integrity across devices and browser scales:
 
 ### D. Conversation History Panel & Toast Notifications
 - `ConversationHistoryPanelComponent` is shared on chat conversations (`/ai-agent/chat/:id`, `/pp-documents-agent/chat/:id`) and both landings (`/ai-agent`, `/pp-documents-agent`). It is driven by `RightSidebarService`: mobile `isOpen` (off-canvas drawer default closed, `hasSidebar=true` shows shell mobile header toggle) and desktop `desktopOpen` (default expanded `16–20rem`, collapsed via `.history-toggle-btn`).
-- Parent grids use `grid-template-columns: minmax(0,1fr) auto` (mobile `minmax(0,1fr)`). Never add `col-start-2` / fixed pixel grid columns to history panel wrappers — panel `:host` owns responsive layout, preventing implicit-column mobile squeeze.
+- Parent grids use `grid-template-columns: minmax(0,1fr) auto` (mobile `minmax(0,1fr)`); for landings wrap col 1 `<section>` and `<app-conversation-history-panel>` in a dedicated unpadded outer grid (`.landing-layout` / `.pp-docs-layout`) so the panel is NOT inset by section padding and fills top/bottom/right flush. Never add `col-start-2` to page templates — panel `:host` owns responsive layout. Desktop toggle button is `HistoryToggleComponent` (`app-history-toggle`) and right-sidebar `RightSidebarService` lifecycle (`setHasSidebar`/`setOpen` reset) is owned solely by `ConversationHistoryPanelComponent`, NOT duplicated in page classes.
 - Panel only requests `/sessions` when `auth.isLoggedIn()` (guests see Sign In prompt without calling backend). `authInterceptor` only clears session/redirects on 401 when a token existed and URL is not login/register. Navigation inside history resolves base path from current module (`/ai-agent` vs `/pp-documents-agent`) and closes mobile drawer after selection.
 - Global notifications use custom `.app-toast` cards rendered by `AppShellComponent` outside `<main>` (`position: fixed`, top-center, `z-index: 10000`, opaque 4-type theme). Do **not** use `<ibm-toast>` — Carbon global CSS is intentionally not imported.
 

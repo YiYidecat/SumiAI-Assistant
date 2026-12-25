@@ -1,4 +1,4 @@
-# ITU AI Platform — Frontend ↔ Backend Interface Contract
+# YiYiCat AI — Frontend ↔ Backend Interface Contract
 
 > 本文档描述**当前实际生效**的前后端接口契约。
 > 生效的数据适配器是 `ChatRealApiService`（`src/app/services/chat-real-api.service.ts`），
@@ -10,12 +10,14 @@
 ## 1. 架构概要
 
 - **视图层**：Angular 18 Standalone Components + Signals。
-- **服务层**：`ChatApiService` 抽象（`src/app/services/chat-api.service.ts`）声明五个方法：`createSession` / `sendMessage` / `getSession` / `getAllSessions` / `deleteSession`。
+- **服务层**：`ChatApiService` 抽象接口（`src/app/services/chat-api.service.ts`）统一声明同步与异步方法：`createSession` / `createSessionAsync` / `sendMessage` / `getSession` / `getSessionFromBackend` / `getAllSessions` / `loadAllSessionsFromBackend` / `deleteSession` / `uploadFile`。
 - **生效适配器**：`ChatRealApiService` —— REST 走 Angular `HttpClient`（自动经过 `authInterceptor`），SSE 流走原生 `fetch` + `ReadableStream`（因为 `EventSource` 不支持 POST 请求体）。
-- **认证**：`authInterceptor` 从 `localStorage`（key: `itu_access_token`）读取 JWT 附加到所有 HttpClient 请求。**注意**：SSE 的 `fetch()` 绕过 interceptor，需直接读 `localStorage` 手动附加 `Authorization` 头（现有代码已如此处理，新增流式端点时务必复制此模式）。
+- **认证**：`authInterceptor` 从 `AuthService.token()`（持久化于 `localStorage` key `yiyicat_access_token`，用户信息存 `yiyicat_user_info`）给 `/api` HttpClient 请求附加 Bearer Token；仅当原本持有 Token 且请求非登录/注册接口返回 401 时才清空登录态并跳转 `/login`。**注意**：SSE 的 `fetch()` 绕过 interceptor，需直接读 `localStorage.getItem('yiyicat_access_token')` 手动附加 `Authorization` 头。
 - **开发代理**：`proxy.conf.json` 将 `/api` 代理到 `http://localhost:8001`（后端 uvicorn 端口）。
 
-## 2. 端点契约（Base: `/api/v1/pp-docs`）
+## 2. 端点契约
+
+会话接口 Base 为 `/api/v1/pp-docs`，**全部 `/sessions*` 端点要求已登录 JWT Bearer 鉴权**（未登录历史组件不请求接口，展示 Sign In 引导）；认证接口 Base 为 `/api/v1/auth`（`/register`、`/login` 无需 Token，`/me` 需 Token）。
 
 | 方法 | 端点 | 说明 |
 |---|---|---|
@@ -46,7 +48,7 @@ interface StreamResponse {
   content: string;   // 增量文本（追加到气泡）
   done: boolean;     // 流结束哨兵
   error?: string;    // 错误信息
-  sources?: any[];   // RAG 模式：最终 chunk 携带引用文献（SourceDocument）
+  sources?: SourceDocument[]; // RAG 模式：最终 chunk 携带引用文献（doc_title, category, source_file, section_path, page, score 等）
 }
 ```
 
