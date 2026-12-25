@@ -18,7 +18,7 @@
     "@angular/platform-browser": "^18.0.0",
     "@angular/platform-browser-dynamic": "^18.0.0",
     "@angular/router": "^18.0.0",
-    "@carbon/icons": "^11.80.0",
+    "@carbon/icons": "^11.94.0",
     "@types/dompurify": "^3.0.5",
     "carbon-components-angular": "^5.72.0",
     "dompurify": "^3.4.8",
