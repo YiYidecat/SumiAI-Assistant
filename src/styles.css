@@ -172,7 +172,8 @@
 }
 
 @media (max-width: 768px) {
-  .history-toggle-btn {
+  .history-toggle-btn,
+  app-history-toggle.page-history-toggle {
     display: none;
   }
 }

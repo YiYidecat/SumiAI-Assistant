@@ -1,44 +1,32 @@
-import { Component, computed, inject, signal, OnInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LandingContentService } from '../../../services/landing-content.service';
-import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
 import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
 import { FileBadgeComponent } from '../../ui/file-badge/file-badge.component';
 import { AutoResizeDirective } from '../../../directives/auto-resize.directive';
 import { IconModule, IconService } from 'carbon-components-angular';
 import { ChatApiService } from '../../../services/chat-api.service';
-import { RightSidebarService } from '../../../services/right-sidebar.service';
 import { ConversationHistoryPanelComponent } from '../../ui/conversation-history-panel/conversation-history-panel.component';
+import { HistoryToggleComponent } from '../../ui/history-toggle/history-toggle.component';
 import Add16 from '@carbon/icons/es/add/16';
 import Microphone16 from '@carbon/icons/es/microphone/16';
 
 @Component({
   selector: 'app-pp-documents-agent',
   standalone: true,
-  imports: [CommonModule, FormsModule, CarbonIconComponent, IconModule, FileDropzoneComponent, FileBadgeComponent, AutoResizeDirective, ConversationHistoryPanelComponent],
+  imports: [FormsModule, IconModule, FileDropzoneComponent, FileBadgeComponent, AutoResizeDirective, ConversationHistoryPanelComponent, HistoryToggleComponent],
   templateUrl: './pp-documents-agent.component.html',
   styleUrl: './pp-documents-agent.component.css',
 })
-export class PpDocumentsAgentComponent implements OnInit, OnDestroy {
+export class PpDocumentsAgentComponent {
   private readonly landingContent = inject(LandingContentService);
   private readonly iconService    = inject(IconService);
   private readonly router         = inject(Router);
   private readonly chatApi        = inject(ChatApiService);
-  readonly rightSidebar           = inject(RightSidebarService);
 
   constructor() {
     this.iconService.registerAll([Add16, Microphone16]);
-  }
-
-  ngOnInit(): void {
-    this.rightSidebar.setHasSidebar(true);
-  }
-
-  ngOnDestroy(): void {
-    this.rightSidebar.setHasSidebar(false);
-    this.rightSidebar.setOpen(false);
   }
 
   /** Page content injected via Content Service */

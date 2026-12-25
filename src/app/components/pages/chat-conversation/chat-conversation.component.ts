@@ -12,20 +12,17 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { ChatApiService } from '../../../services/chat-api.service';
 import { AuthService } from '../../../services/auth.service';
-import { LandingContentService } from '../../../services/landing-content.service';
 import { NotificationService } from '../../../services/notification.service';
-import { RightSidebarService } from '../../../services/right-sidebar.service';
-import { ChatMessage, ChatSession, ExampleQuery, SourceDocument } from '../../../models';
-import { CarbonIconComponent } from '../../ui/carbon-icon/carbon-icon.component';
+import { ChatSession, SourceDocument } from '../../../models';
 import { FileDropzoneComponent } from '../../ui/file-dropzone/file-dropzone.component';
 import { FileBadgeComponent } from '../../ui/file-badge/file-badge.component';
 import { AutoResizeDirective } from '../../../directives/auto-resize.directive';
 import { MarkdownPipe } from '../../../pipes/markdown.pipe';
 import { IconModule, IconService } from 'carbon-components-angular';
 import { ConversationHistoryPanelComponent } from '../../ui/conversation-history-panel/conversation-history-panel.component';
+import { HistoryToggleComponent } from '../../ui/history-toggle/history-toggle.component';
 import Add16 from '@carbon/icons/es/add/16';
 import Microphone16 from '@carbon/icons/es/microphone/16';
-import ChevronSortDown16 from '@carbon/icons/es/chevron--sort--down/16';
 import Copy16 from '@carbon/icons/es/copy/16';
 import ThumbsDown16 from '@carbon/icons/es/thumbs-down/16';
 import ThumbsUp16 from '@carbon/icons/es/thumbs-up/16';
@@ -44,13 +41,13 @@ interface DisplayMessage {
   standalone: true,
   imports: [
     FormsModule,
-    CarbonIconComponent,
     FileDropzoneComponent,
     FileBadgeComponent,
     AutoResizeDirective,
     IconModule,
     MarkdownPipe,
     ConversationHistoryPanelComponent,
+    HistoryToggleComponent,
   ],
   templateUrl: './chat-conversation.component.html',
   styleUrl: './chat-conversation.component.css',
@@ -60,10 +57,8 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly chatApi = inject(ChatApiService);
   private readonly auth = inject(AuthService);
-  private readonly landingContent = inject(LandingContentService);
   private readonly notificationService = inject(NotificationService);
   private readonly iconService = inject(IconService);
-  readonly rightSidebar = inject(RightSidebarService);
 
   @ViewChild('messagesEnd') messagesEndRef!: ElementRef<HTMLDivElement>;
   @ViewChild('chatInput') chatInputRef!: ElementRef<HTMLTextAreaElement>;
@@ -80,8 +75,6 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
    */
   private category = '';
 
-  exampleQueries: ExampleQuery[] = [];
-
   // File drag-and-drop state
   droppedFiles = signal<File[]>([]);
 
@@ -89,11 +82,10 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   private routeSub?: Subscription;
 
   constructor() {
-    this.iconService.registerAll([Add16, Microphone16, ChevronSortDown16, Copy16, ThumbsDown16, ThumbsUp16]);
+    this.iconService.registerAll([Add16, Microphone16, Copy16, ThumbsDown16, ThumbsUp16]);
   }
 
   ngOnInit(): void {
-    this.rightSidebar.setHasSidebar(true);
     this.routeSub = this.route.paramMap.subscribe(params => {
       const sessionId = params.get('sessionId') ?? '';
       if (!sessionId) return;
@@ -129,9 +121,6 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   private _initFromSession(session: ChatSession): void {
     this.session = session;
 
-    // Load example queries for the right panel
-    this.exampleQueries = this.landingContent.getChatLandingContent().exampleQueries;
-
     // Restore existing messages from session (e.g. after navigating back)
     const existing: DisplayMessage[] = session.messages.map(m => ({
       id: m.id,
@@ -152,8 +141,6 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.streamSub?.unsubscribe();
     this.routeSub?.unsubscribe();
-    this.rightSidebar.setHasSidebar(false);
-    this.rightSidebar.setOpen(false);
   }
 
   onSend(): void {
@@ -161,21 +148,13 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
     if (!query || this.isStreaming()) return;
     this.inputQuery.set('');
     this.sendMessage(query);
-    
+
     // Reset textarea height to initial state
     setTimeout(() => {
       if (this.chatInputRef?.nativeElement) {
         this.chatInputRef.nativeElement.dispatchEvent(new Event('input'));
       }
     }, 0);
-  }
-
-  selectExample(query: ExampleQuery): void {
-    this.inputQuery.set(query.text);
-    setTimeout(() => {
-      this.chatInputRef?.nativeElement?.focus();
-      this.chatInputRef?.nativeElement?.dispatchEvent(new Event('input'));
-    });
   }
 
   onFileDrop(files: File[]) {
@@ -209,10 +188,6 @@ export class ChatConversationComponent implements OnInit, OnDestroy {
 
   removeFile(index: number) {
     this.droppedFiles.update(current => current.filter((_, i) => i !== index));
-  }
-
-  startNewChat(): void {
-    void this.router.navigate(['/ai-agent']);
   }
 
   // ── Feedback state ────────────────────────────────────────────────────────

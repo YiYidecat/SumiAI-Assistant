@@ -18,9 +18,6 @@ export interface ChatMessage {
   sources?: SourceDocument[];
 }
 
-// Alias for streaming context
-export type StreamMessage = ChatMessage;
-
 export interface ChatSession {
   id: string;
   title: string;

@@ -301,24 +301,6 @@
 }
 
 /* ============================================================
- * Right examples panel — clamp gap/padding
- * ============================================================ */
-.conversation__examples-panel {
-  grid-column: 2;
-  gap: clamp(0.75rem, 1.2vh, 1rem);
-  padding: clamp(1.5rem, 3vh, 2.5rem) clamp(0.5rem, 0.8vw, 1rem);
-}
-
-.conversation__examples-panel-title {
-  font-size: clamp(0.75rem, 0.9vw, 0.875rem);
-}
-
-/* ── Example pill panel: clamp font-size ── */
-.example-pill-panel {
-  font-size: clamp(0.75rem, 0.8vw, 0.875rem);
-}
-
-/* ============================================================
  * Bottom bar: clamp padding
  * ============================================================ */
 .conversation__bottom-bar {
@@ -356,7 +338,6 @@
   .conversation__tool-button,
   .conversation__mic-button,
   .conversation__send,
-  .example-pill-panel,
   .conversation__feedback-btn {
     transition: none;
     animation: none;
@@ -386,10 +367,6 @@
     display: none;
   }
 
-  .conversation__examples-panel {
-    display: none;
-  }
-
   .conversation__message-bubble {
     max-width: 92%;
   }
@@ -404,7 +381,3 @@
   }
 }
 
-.example-pill {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}

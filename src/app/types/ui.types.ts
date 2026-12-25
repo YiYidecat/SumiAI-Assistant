@@ -20,5 +20,3 @@ export type CarbonIconName =
   | 'document-add'
   | 'close';
 
-export type UiButtonVariant = 'primary' | 'secondary' | 'ghost';
-export type UiButtonSize = 'sm' | 'md' | 'lg' | 'icon';

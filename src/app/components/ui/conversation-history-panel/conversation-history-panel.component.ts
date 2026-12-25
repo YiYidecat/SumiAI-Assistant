@@ -56,6 +56,7 @@ export class ConversationHistoryPanelComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.rightSidebar.setHasSidebar(true);
     this.navSub = this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe(() => {
@@ -68,6 +69,8 @@ export class ConversationHistoryPanelComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.navSub?.unsubscribe();
     this.loadSeq++;
+    this.rightSidebar.setHasSidebar(false);
+    this.rightSidebar.setOpen(false);
   }
 
   loadSessions(): Promise<void> {
