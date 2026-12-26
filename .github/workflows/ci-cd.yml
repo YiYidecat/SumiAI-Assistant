@@ -85,6 +85,8 @@ jobs:
       HF_HUB_OFFLINE: "1"
     steps:
       - uses: actions/checkout@v7
+      - name: Check bash syntax of ops scripts
+        run: bash -n ../../scripts/*.sh
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -201,8 +203,6 @@ jobs:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
           VPS_PORT: ${{ vars.VPS_PORT }}
-          GHCR_TOKEN: ${{ secrets.GHCR_PULL_TOKEN }}
-          GHCR_USER: ${{ vars.GHCR_OWNER }}
           GHCR_OWNER: ${{ vars.GHCR_OWNER }}
           DEPLOY_TAG: ${{ needs.build-and-scan.outputs.deploy_tag }}
           DOMAIN_URL: ${{ vars.PROD_URL }}
@@ -213,9 +213,9 @@ jobs:
           PORT="${VPS_PORT:-22}"
           ssh-keyscan -p "$PORT" -H "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           scp -i ~/.ssh/deploy_key -P "$PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes \
-            docker-compose.prod.yml "$VPS_USER@$VPS_HOST:/opt/pp26/docker-compose.prod.yml"
+            docker-compose.prod.yml scripts/backup-prod.sh scripts/monitor-prod.sh scripts/verify-backup-restore.sh \
+            "$VPS_USER@$VPS_HOST:/opt/pp26/"
           ssh -i ~/.ssh/deploy_key -p "$PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes \
             "$VPS_USER@$VPS_HOST" \
             "export GHCR_OWNER='$GHCR_OWNER' DEPLOY_TAG='$DEPLOY_TAG' \
-                     GHCR_TOKEN='$GHCR_TOKEN' GHCR_USER='$GHCR_USER' \
                      DOMAIN_URL='$DOMAIN_URL' && bash -s" < scripts/deploy-prod.sh

@@ -104,8 +104,10 @@ python -m venv venv
 .\.venv\Scripts\activate
 # (Linux/macOS: source venv/bin/activate)
 
-# 安装依赖
+# 本地完整开发（含本地 BGE-M3 / sentence-transformers）
 pip install -r requirements.txt
+# 生产精简环境 / 无 torch 快速测试环境（精确锁定版本，不含 torch）
+# pip install -r requirements-prod.lock
 ```
 
 ### 3. 配置环境变量 `.env`
@@ -123,10 +125,16 @@ python -m scripts.init_db
 ```
 
 ### 5. 执行 TDD 测试用例 (回归测试)
-运行自动化测试套件确保所有节点正常运行：
+运行自动化测试套件确保所有节点正常运行（未安装 `sentence_transformers`/torch 时 `tests/conftest.py` 自动提供轻量 stub）：
 ```bash
-python -m pytest tests/ -v
+python -m pytest tests/ -q
 ```
+
+### 5.1 用户反馈与查询向量缓存
+- `POST /api/v1/feedback`：侧边栏反馈入库（`feedback` 表，`init_db` 自动创建），支持可选 JWT（游客也可提交），Redis 固定窗口限流（默认每 IP 每 10 分钟 5 次，429）。站长查看反馈：
+  `docker exec pp26-postgres psql -U $POSTGRES_USER -d $POSTGRES_DB -c "SELECT created_at, user_id, tags, text, page FROM feedback ORDER BY created_at DESC LIMIT 20;"`
+- 查询向量缓存：`EMBEDDING_CACHE_TTL_SECONDS`（默认 1800s）、`ENABLE_EMBEDDING_CACHE`（默认 true），仅缓存 `embed_query` 且异常自动降级。
+- 生产备份、恢复演练、监控与 UptimeRobot 一键开通见根目录 `README.md` 第 7 节「数据备份、恢复演练与宕机监控」。
 
 ### 6. 启动后端服务
 ```bash
