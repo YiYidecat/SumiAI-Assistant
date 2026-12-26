@@ -7,7 +7,7 @@ from sqlalchemy import select, delete
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.db.models import User, ChatSession, Message
+from app.db.models import Feedback, User, ChatSession, Message
 
 
 # ===== 用户操作 =====
@@ -148,3 +148,27 @@ async def create_message(
     await db.flush()
     await db.refresh(message)
     return message
+
+
+# ===== 用户反馈操作 =====
+
+async def create_feedback(
+    db: AsyncSession,
+    user_id: uuid.UUID | None,
+    tags: list[str],
+    text: str,
+    page: str,
+    user_agent: str | None = None,
+) -> Feedback:
+    """创建一条用户反馈记录"""
+    feedback = Feedback(
+        user_id=user_id,
+        tags=tags,
+        text=text,
+        page=page,
+        user_agent=user_agent,
+    )
+    db.add(feedback)
+    await db.flush()
+    await db.refresh(feedback)
+    return feedback

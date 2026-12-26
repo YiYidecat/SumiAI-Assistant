@@ -15,6 +15,9 @@ from app.db.models import User
 
 # OAuth2 scheme - 从请求头 Authorization: Bearer <token> 提取 token
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
+oauth2_scheme_optional = OAuth2PasswordBearer(
+    tokenUrl="/api/v1/auth/login", auto_error=False
+)
 
 # 应用级 Redis 单例（Async Redis，连接池内置复用）
 _redis_client: Redis | None = None
@@ -81,4 +84,23 @@ async def get_current_user(
             detail="用户已被禁用",
         )
     
+    return user
+
+
+async def get_current_user_optional(
+    token: str | None = Depends(oauth2_scheme_optional),
+    db: AsyncSession = Depends(get_db),
+) -> User | None:
+    """可选 JWT 鉴权：无 Token 或 Token 无效时按游客返回 None，不强制 401"""
+    if not token:
+        return None
+    payload = verify_token(token)
+    if not payload or not payload.get("sub"):
+        return None
+    try:
+        user = await crud.get_user_by_id(db, payload["sub"])
+    except (ValueError, TypeError):
+        return None
+    if user is None or not user.is_active:
+        return None
     return user

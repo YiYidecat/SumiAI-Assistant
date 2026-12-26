@@ -10,13 +10,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python dependencies into /app/venv
-# 方案三默认构建远程推理精简镜像（不装 torch/sentence-transformers）；需本地模型时传 INSTALL_LOCAL_MODELS=true
+# 方案三默认构建远程推理精简镜像（按 requirements-prod.lock 精确锁定安装，不装 torch/sentence-transformers）；
+# 需本地模型时传 INSTALL_LOCAL_MODELS=true（走 requirements.txt）
 ARG INSTALL_LOCAL_MODELS=false
-COPY requirements.txt requirements-prod.txt ./
+COPY requirements.txt requirements-prod.lock ./
 RUN python -m venv /app/venv && \
     /app/venv/bin/pip install --no-cache-dir --upgrade pip && \
-    if [ "$INSTALL_LOCAL_MODELS" = "true" ]; then REQ=requirements.txt; else REQ=requirements-prod.txt; fi && \
-    /app/venv/bin/pip install --no-cache-dir -r "$REQ"
+    if [ "$INSTALL_LOCAL_MODELS" = "true" ]; then \
+      /app/venv/bin/pip install --no-cache-dir -r requirements.txt; \
+    else \
+      /app/venv/bin/pip install --no-cache-dir -r requirements-prod.lock; \
+    fi
 
 # ── Stage 2: Runtime image ─────────────────────────────────────────────────
 FROM python:3.12-slim AS runtime
