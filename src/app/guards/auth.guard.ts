@@ -7,7 +7,7 @@ import { AuthService } from '../services/auth.service';
  * Usage in routes:
  *   canActivate: [authGuard]
  */
-export const authGuard: CanActivateFn = (_route, _state) => {
+export const authGuard: CanActivateFn = (_route, state) => {
   const auth   = inject(AuthService);
   const router = inject(Router);
 
@@ -15,5 +15,6 @@ export const authGuard: CanActivateFn = (_route, _state) => {
     return true;
   }
 
-  return router.createUrlTree(['/login']);
+  const queryParams = state.url && state.url !== '/' ? { redirect: state.url } : {};
+  return router.createUrlTree(['/login'], { queryParams });
 };

@@ -33,7 +33,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 // Default base URL matching production deployment
-const DEFAULT_BASE_URL = 'https://www.itu.int/assistant/pp-26';
+const DEFAULT_BASE_URL = process.env.BASE_URL || 'http://localhost:4200';
 
 /**
  * Builds a normalized, fully-qualified URL for a given relative path.
@@ -576,7 +576,7 @@ test.describe('6. Static Asset Integrity', () => {
 
       // Only check first-party static asset requests (.js, .css, .woff, .woff2)
       const isStaticAsset = /\.(js|css|woff2?|svg|png|jpg|ico)(\?.*)?$/i.test(url);
-      const isFirstParty = url.includes('/assistant/pp-26') || url.includes('itu.int');
+      const isFirstParty = url.includes(new URL(page.url()).origin);
 
       if (isStaticAsset && isFirstParty) {
         if (status >= 400) {

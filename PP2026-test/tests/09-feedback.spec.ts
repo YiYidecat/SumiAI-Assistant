@@ -42,7 +42,7 @@ const EXPECTED_FEEDBACK_TAGS = [
  * Resilient to subpath baseURLs ('https://www.itu.int/assistant/pp-26') and local dev.
  */
 async function navigateToAiAgent(page: Page) {
-  const baseURL = page.context().baseURL || 'https://www.itu.int/assistant/pp-26';
+  const baseURL = page.context().baseURL || process.env.BASE_URL || 'http://localhost:4200';
   const targetUrl = baseURL.endsWith('/') ? `${baseURL}ai-agent` : `${baseURL}/ai-agent`;
 
   await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 30_000 });

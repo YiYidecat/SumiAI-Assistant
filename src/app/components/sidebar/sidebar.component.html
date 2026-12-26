@@ -46,7 +46,7 @@
         <button
           type="button"
           class="feedback-submit font-sans font-medium bg-neutral-900 border border-neutral-900 rounded-full text-white cursor-pointer whitespace-nowrap transition-all duration-200 hover:bg-neutral-700 hover:shadow-[0_2px_8px_rgba(0,0,0,0.16)] active:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed"
-          [disabled]="!canSubmit()"
+          [disabled]="!canSubmit() || isSubmitting()"
           [attr.aria-disabled]="!canSubmit()"
           (click)="submitFeedback()"
         >

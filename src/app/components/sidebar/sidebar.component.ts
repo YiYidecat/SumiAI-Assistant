@@ -4,6 +4,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AppNavigationService } from '../../services/app-navigation.service';
 import { NotificationService } from '../../services/notification.service';
 import { AuthService } from '../../services/auth.service';
+import { FeedbackService } from '../../services/feedback.service';
 import { IconModule, IconService } from 'carbon-components-angular';
 import ChatBot16 from '@carbon/icons/es/chat-bot/16';
 import RequestQuote16 from '@carbon/icons/es/request-quote/16';
@@ -42,6 +43,7 @@ export class SidebarComponent {
   private readonly navigation = inject(AppNavigationService);
   private readonly iconService = inject(IconService);
   private readonly notificationService = inject(NotificationService);
+  private readonly feedbackService = inject(FeedbackService);
   readonly auth = inject(AuthService);
 
   /** Display name: prefer userInfo.username, fallback to decoding token sub */
@@ -134,26 +136,28 @@ export class SidebarComponent {
   readonly highContrast = signal(false);
   readonly largeText = signal(false);
 
+  readonly isSubmitting = signal(false);
+
   submitFeedback(): void {
-    if (!this.canSubmit()) return;
-    try {
-      const key = 'yiyicat_feedback_inbox';
-      const raw = localStorage.getItem(key);
-      const list: unknown[] = raw ? JSON.parse(raw) : [];
-      list.push({
-        tags: Array.from(this.selectedTagIds()),
-        text: this.feedbackText().trim(),
-        submittedAt: new Date().toISOString(),
-        page: window.location.pathname,
-      });
-      localStorage.setItem(key, JSON.stringify(list));
-      this.notificationService.show('success', 'Thank you for your feedback!');
-      this.isFeedbackOpen.set(false);
-      this.closeDrawer();
-      this.resetFeedback();
-    } catch {
-      this.notificationService.show('error', 'Could not submit your feedback. Please try again.');
-    }
+    if (!this.canSubmit() || this.isSubmitting()) return;
+    this.isSubmitting.set(true);
+    this.feedbackService.submit({
+      tags: Array.from(this.selectedTagIds()),
+      text: this.feedbackText().trim(),
+      page: window.location.pathname,
+    }).subscribe({
+      next: () => {
+        this.isSubmitting.set(false);
+        this.notificationService.show('success', 'Thank you for your feedback!');
+        this.isFeedbackOpen.set(false);
+        this.closeDrawer();
+        this.resetFeedback();
+      },
+      error: () => {
+        this.isSubmitting.set(false);
+        this.notificationService.show('error', 'Could not submit your feedback. Please try again.');
+      },
+    });
   }
 
   toggleAccessibilityAction(id: string): void {

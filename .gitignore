@@ -5,6 +5,8 @@ yarn-debug.log*
 yarn-error.log*
 
 # Build
+playwright-report/
+test-results/
 /dist/
 /build/
 /out-tsc/
