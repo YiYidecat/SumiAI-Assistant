@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 生产发布与自动回滚脚本（由 GitHub Actions 通过 SSH stdin 执行，也可在服务器手动执行）
 # 必填环境变量：GHCR_OWNER, DEPLOY_TAG
-# 可选环境变量：GHCR_TOKEN（为空则复用服务器 docker login 或匿名拉公开包）, GHCR_USER, DOMAIN_URL, DEPLOY_DIR
+# 可选环境变量：GHCR_TOKEN（默认留空走公开包匿名拉取）、GHCR_USER、DOMAIN_URL、DEPLOY_DIR
 set -euo pipefail
 
 : "${GHCR_OWNER:?需要设置 GHCR_OWNER}"
@@ -27,6 +27,9 @@ persist_tag() {
 if [ -n "${GHCR_TOKEN:-}" ]; then
   echo "使用提供的 Token 登录 ghcr.io ..."
   printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "${GHCR_USER:-$GHCR_OWNER}" --password-stdin
+else
+  # 镜像包为 Public：清除服务器本地缓存的过期 PAT，避免匿名拉取被旧凭证干扰
+  docker logout ghcr.io >/dev/null 2>&1 || true
 fi
 
 PREV_TAG="$(cat .deployed_tag 2>/dev/null || true)"
@@ -53,6 +56,29 @@ check_release() {
   return 1
 }
 
+install_backup_and_monitor_cron() {
+  for s in backup-prod.sh monitor-prod.sh verify-backup-restore.sh; do
+    if [ -f "$DEPLOY_DIR/$s" ]; then
+      chmod 755 "$DEPLOY_DIR/$s"
+      sed -i 's/\r$//' "$DEPLOY_DIR/$s"
+    fi
+  done
+  if [ -f "$DEPLOY_DIR/backup-prod.sh" ] && [ -f "$DEPLOY_DIR/monitor-prod.sh" ] && command -v crontab >/dev/null 2>&1; then
+    mkdir -p "$DEPLOY_DIR/backups"
+    chmod 700 "$DEPLOY_DIR/backups" 2>/dev/null || true
+    local existing
+    existing="$(crontab -l 2>/dev/null | grep -v -E 'backup-prod\.sh|monitor-prod\.sh' | sed '/^[[:space:]]*$/d' || true)"
+    {
+      [ -n "$existing" ] && printf '%s\n' "$existing"
+      printf '17 3 * * * /usr/bin/env bash %s/backup-prod.sh >> %s/backups/backup.log 2>&1\n' "$DEPLOY_DIR" "$DEPLOY_DIR"
+      printf '*/5 * * * * /usr/bin/env bash %s/monitor-prod.sh\n' "$DEPLOY_DIR"
+    } | crontab -
+    echo "已安装每日备份与每 5 分钟公网监控 cron（crontab -l 可查看）"
+  else
+    echo "提示：未找到完整备份/监控脚本，跳过 crontab 自动安装（手动回滚旧分支属预期情况）"
+  fi
+}
+
 echo "准备部署镜像标签: $DEPLOY_TAG（当前回滚基线: ${PREV_TAG:-none}）"
 export GHCR_OWNER IMAGE_TAG="$DEPLOY_TAG"
 "${COMPOSE[@]}" pull web pp-docs-agent
@@ -61,6 +87,7 @@ export GHCR_OWNER IMAGE_TAG="$DEPLOY_TAG"
 echo "等待新版本健康检查与冒烟测试（最长 5 分钟）..."
 if check_release; then
   persist_tag "$DEPLOY_TAG"
+  install_backup_and_monitor_cron
   docker image prune -f >/dev/null 2>&1 || true
   echo "部署成功，线上版本: $DEPLOY_TAG"
   exit 0
