@@ -147,6 +147,7 @@ jobs:
           exit-code: '1'
           format: 'table'
       - name: Scan Web image with Trivy
+        if: ${{ !cancelled() }}
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ghcr.io/${{ vars.GHCR_OWNER }}/pp26-web:sha-${{ github.sha }}

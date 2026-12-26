@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ARG INSTALL_LOCAL_MODELS=false
 COPY requirements.txt requirements-prod.lock ./
 RUN python -m venv /app/venv && \
-    /app/venv/bin/pip install --no-cache-dir --upgrade pip && \
+    /app/venv/bin/pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" && \
     if [ "$INSTALL_LOCAL_MODELS" = "true" ]; then \
       /app/venv/bin/pip install --no-cache-dir -r requirements.txt; \
     else \
