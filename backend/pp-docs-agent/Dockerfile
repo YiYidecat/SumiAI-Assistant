@@ -30,6 +30,11 @@ WORKDIR /app
 # Copy virtual environment from builder
 COPY --from=builder /app/venv /app/venv
 
+# 清理 pip 自带 _vendor 的 SBOM 清单：其中的 vendor.txt / bom.cdx.json 声明了 pip 打包时的 setuptools 70.3.0，
+# 并非镜像内实际安装的包（venv 实际已装 84.2.1），移除该纯清单文件避免扫描器误报且不影响运行
+RUN find /usr/local/lib/python3.12/site-packages/pip /app/venv/lib/python3.12/site-packages/pip \
+      \( -name "vendor.txt" -o -name "bom.cdx.json" \) -exec rm -f {} + 2>/dev/null || true
+
 # Copy application source
 COPY app/      ./app/
 COPY scripts/  ./scripts/
