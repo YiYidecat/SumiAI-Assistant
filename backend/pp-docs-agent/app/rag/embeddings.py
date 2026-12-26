@@ -16,6 +16,7 @@ import httpx
 from langchain_core.embeddings import Embeddings
 
 from app.config import get_settings
+from app.rag.query_cache import get_cached_query_embedding, set_cached_query_embedding
 from app.rag.remote_inference import (
     PUBLIC_INFERENCE_ERROR_MESSAGE,
     RemoteInferenceError,
@@ -49,8 +50,13 @@ class LocalBGEEmbeddings(Embeddings):
         return vectors.tolist()
 
     def embed_query(self, text: str) -> list[float]:
+        cached = get_cached_query_embedding(text)
+        if cached is not None:
+            return cached
         vector = self._model.encode([text], normalize_embeddings=True)
-        return vector[0].tolist()
+        result = vector[0].tolist()
+        set_cached_query_embedding(text, result)
+        return result
 
     async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
         return await asyncio.to_thread(self.embed_documents, texts)
@@ -109,7 +115,12 @@ class RemoteInferenceEmbeddings(Embeddings):
             raise RemoteInferenceError(PUBLIC_INFERENCE_ERROR_MESSAGE) from e
 
     def embed_query(self, text: str) -> list[float]:
-        return self.embed_documents([text])[0]
+        cached = get_cached_query_embedding(text)
+        if cached is not None:
+            return cached
+        vector = self.embed_documents([text])[0]
+        set_cached_query_embedding(text, vector)
+        return vector
 
     async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
         return await asyncio.to_thread(self.embed_documents, texts)

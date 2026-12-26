@@ -4,6 +4,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import (
+    JSON,
     Boolean,
     Column,
     DateTime,
@@ -69,3 +70,19 @@ class Message(Base):
 
     def __repr__(self) -> str:
         return f"<Message(id={self.id}, type={self.type})>"
+
+
+class Feedback(Base):
+    """用户侧边栏反馈（支持游客提交，登录用户关联 user_id）"""
+    __tablename__ = "feedback"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+    tags = Column(JSON, nullable=False, default=list)
+    text = Column(String(2000), nullable=False, default="")
+    page = Column(String(255), nullable=False, default="")
+    user_agent = Column(String(500), nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    def __repr__(self) -> str:
+        return f"<Feedback(id={self.id}, user_id={self.user_id})>"

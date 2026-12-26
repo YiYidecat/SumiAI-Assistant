@@ -27,6 +27,7 @@ async def main():
         print("   - users")
         print("   - chat_sessions")
         print("   - messages")
+        print("   - feedback")
     except Exception as e:
         print(f"[ERROR] Database init failed: {e}")
         raise

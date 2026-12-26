@@ -66,6 +66,15 @@ class Settings(BaseSettings):
     enable_query_rewrite: bool = True
     query_rewrite_timeout: float = 3.0  # 改写超时（秒），超时降级原始 query
 
+    # 查询向量 Redis 缓存（仅缓存 embed_query，不缓存灌库 embed_documents）
+    enable_embedding_cache: bool = True
+    embedding_cache_ttl_seconds: int = 1800
+    embedding_cache_max_query_chars: int = 256
+
+    # 用户反馈接口限流（固定窗口，按客户端 IP）
+    feedback_rate_limit_max: int = 5
+    feedback_rate_limit_window_seconds: int = 600
+
     # 检索质量自检回路（ADR 0003）：确定性评分（精排分数阈值），零 LLM 调用
     # bge-reranker-v2-m3 logit 分布实测：相关文档 0.9+，黄金集最低 0.27，
     # 噪声 query 0.000x~0.004——0.1 两侧各有数量级级余量

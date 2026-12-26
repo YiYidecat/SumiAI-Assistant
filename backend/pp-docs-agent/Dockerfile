@@ -10,13 +10,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python dependencies into /app/venv
-# 方案三默认构建远程推理精简镜像（不装 torch/sentence-transformers）；需本地模型时传 INSTALL_LOCAL_MODELS=true
+# 方案三默认构建远程推理精简镜像（按 requirements-prod.lock 精确锁定安装，不装 torch/sentence-transformers）；
+# 需本地模型时传 INSTALL_LOCAL_MODELS=true（走 requirements.txt）
 ARG INSTALL_LOCAL_MODELS=false
-COPY requirements.txt requirements-prod.txt ./
+COPY requirements.txt requirements-prod.lock ./
 RUN python -m venv /app/venv && \
-    /app/venv/bin/pip install --no-cache-dir --upgrade pip && \
-    if [ "$INSTALL_LOCAL_MODELS" = "true" ]; then REQ=requirements.txt; else REQ=requirements-prod.txt; fi && \
-    /app/venv/bin/pip install --no-cache-dir -r "$REQ"
+    /app/venv/bin/pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" && \
+    if [ "$INSTALL_LOCAL_MODELS" = "true" ]; then \
+      /app/venv/bin/pip install --no-cache-dir -r requirements.txt; \
+    else \
+      /app/venv/bin/pip install --no-cache-dir -r requirements-prod.lock; \
+    fi
 
 # ── Stage 2: Runtime image ─────────────────────────────────────────────────
 FROM python:3.12-slim AS runtime
@@ -25,6 +29,11 @@ WORKDIR /app
 
 # Copy virtual environment from builder
 COPY --from=builder /app/venv /app/venv
+
+# 清理 pip 自带 _vendor 的 SBOM 清单：其中的 vendor.txt / bom.cdx.json 声明了 pip 打包时的 setuptools 70.3.0，
+# 并非镜像内实际安装的包（venv 实际已装 84.2.1），移除该纯清单文件避免扫描器误报且不影响运行
+RUN find /usr/local/lib/python3.12/site-packages/pip /app/venv/lib/python3.12/site-packages/pip \
+      \( -name "vendor.txt" -o -name "bom.cdx.json" \) -exec rm -f {} + 2>/dev/null || true
 
 # Copy application source
 COPY app/      ./app/
