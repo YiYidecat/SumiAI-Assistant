@@ -30,11 +30,12 @@ def _get_sync_redis() -> sync_redis.Redis:
     return _sync_redis
 
 
-def _cache_key(model: str, text: str, max_chars: int) -> str | None:
+def _cache_key(s, text: str) -> str | None:
     normalized = " ".join(text.split())
-    if not normalized or len(normalized) > max_chars:
+    if not normalized or len(normalized) > s.embedding_cache_max_query_chars:
         return None
-    digest = hashlib.sha256(f"{model}\0{normalized}".encode("utf-8")).hexdigest()
+    namespace = f"{s.embedding_backend}|{s.inference_base_url}|{s.embedding_model}"
+    digest = hashlib.sha256(f"{namespace}\0{normalized}".encode("utf-8")).hexdigest()
     return f"emb:q:{digest}"
 
 
@@ -42,7 +43,7 @@ def get_cached_query_embedding(text: str) -> list[float] | None:
     s = get_settings()
     if not s.enable_embedding_cache:
         return None
-    key = _cache_key(s.embedding_model, text, s.embedding_cache_max_query_chars)
+    key = _cache_key(s, text)
     if not key:
         return None
     try:
@@ -61,7 +62,7 @@ def set_cached_query_embedding(text: str, vector: list[float]) -> None:
     s = get_settings()
     if not s.enable_embedding_cache or not vector:
         return
-    key = _cache_key(s.embedding_model, text, s.embedding_cache_max_query_chars)
+    key = _cache_key(s, text)
     if not key:
         return
     try:

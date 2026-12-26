@@ -8,6 +8,8 @@ SentenceTransformer 的单测均通过 monkeypatch 替换其类，因此这里�
 import sys
 from types import ModuleType
 
+import pytest
+
 try:
     import sentence_transformers  # noqa: F401
 except ImportError:
@@ -24,3 +26,9 @@ except ImportError:
     stub.SentenceTransformer = SentenceTransformer
     stub.CrossEncoder = CrossEncoder
     sys.modules["sentence_transformers"] = stub
+
+
+@pytest.fixture(autouse=True)
+def _disable_query_cache_by_default(monkeypatch):
+    """单测默认关闭查询向量缓存，避免共享 Redis 造成跨用例污染；缓存测试显式开启"""
+    monkeypatch.setenv("ENABLE_EMBEDDING_CACHE", "false")
