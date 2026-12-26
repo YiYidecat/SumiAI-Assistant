@@ -7,7 +7,8 @@
     "start": "ng serve",
     "build": "ng build",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@angular/animations": "^18.0.0",
@@ -32,6 +33,7 @@
     "@angular-devkit/build-angular": "^18.0.0",
     "@angular/cli": "^18.0.0",
     "@angular/compiler-cli": "^18.0.0",
+    "@playwright/test": "1.66.1",
     "@types/node": "^20.0.0",
     "autoprefixer": "^10.4.0",
     "postcss": "^8.4.0",

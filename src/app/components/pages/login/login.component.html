@@ -39,7 +39,7 @@
     <!-- Footer -->
     <p class="auth-footer">
       Don&rsquo;t have an account?
-      <a routerLink="/register" class="auth-link">Create one</a>
+      <a routerLink="/register" [queryParams]="loginQueryParams" class="auth-link">Create one</a>
     </p>
 
   </div>

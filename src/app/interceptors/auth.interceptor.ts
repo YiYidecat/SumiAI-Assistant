@@ -35,8 +35,12 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         auth.userInfo.set(null);
         localStorage.removeItem('yiyicat_access_token');
         localStorage.removeItem('yiyicat_user_info');
+        const currentUrl = router.url && router.url !== '/' ? router.url : undefined;
         void router.navigate(['/login'], {
-          queryParams: { reason: 'session_expired' },
+          queryParams: {
+            reason: 'session_expired',
+            ...(currentUrl ? { redirect: currentUrl } : {}),
+          },
         });
       }
       return throwError(() => err);

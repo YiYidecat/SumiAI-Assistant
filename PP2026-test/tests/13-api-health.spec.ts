@@ -1,6 +1,6 @@
 import { test, expect, request } from '@playwright/test';
 
-const BASE_URL = 'https://www.itu.int/assistant/pp-26';
+const BASE_URL = process.env.BASE_URL || 'http://localhost:4200';
 
 /**
  * TC-13: API Health Check & Static Asset Verification

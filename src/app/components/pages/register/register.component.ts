@@ -1,8 +1,9 @@
 import { Component, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
+import { redirectQueryParams } from '../../../utils/safe-redirect';
 
 @Component({
   selector: 'app-register',
@@ -14,6 +15,9 @@ import { AuthService } from '../../../services/auth.service';
 export class RegisterComponent {
   private readonly auth   = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route  = inject(ActivatedRoute);
+
+  readonly registerQueryParams = redirectQueryParams(this.route.snapshot.queryParamMap.get('redirect'));
 
   readonly username   = signal('');
   readonly email      = signal('');
@@ -36,7 +40,9 @@ export class RegisterComponent {
     this.auth.register({ username: u, email: e, password: p }).subscribe({
       next: () => {
         this.successMsg.set('Account created! Redirecting to login\u2026');
-        setTimeout(() => this.router.navigate(['/login']), 1200);
+        setTimeout(() => {
+          void this.router.navigate(['/login'], { queryParams: this.registerQueryParams });
+        }, 1200);
       },
       error: (err) => {
         this.errorMsg.set(err?.error?.detail ?? 'Registration failed. Please try again.');

@@ -13,7 +13,7 @@ import path from 'path';
 import fs from 'fs';
 import os from 'os';
 
-const SITE_URL = 'https://www.itu.int/assistant/pp-26/ai-agent';
+const SITE_URL = (process.env.BASE_URL || 'http://localhost:4200').replace(/\/+$/, '') + '/ai-agent';
 const OUTPUT_PATH = path.join(__dirname, '..', 'auth-state.json');
 
 // Edge profile path on Windows
@@ -73,8 +73,8 @@ async function exportAuthState() {
   // Extract localStorage auth data
   const authData = await page.evaluate(() => {
     return {
-      accessToken: localStorage.getItem('itu_access_token'),
-      userInfo: localStorage.getItem('itu_user_info'),
+      accessToken: localStorage.getItem('yiyicat_access_token'),
+      userInfo: localStorage.getItem('yiyicat_user_info'),
     };
   });
 
@@ -94,7 +94,7 @@ async function exportAuthState() {
   }
 
   // Build storageState-compatible JSON
-  const origin = 'https://www.itu.int';
+  const origin = new URL(SITE_URL).origin;
   const storageState = {
     cookies: await context.cookies(),
     origins: [
@@ -102,10 +102,10 @@ async function exportAuthState() {
         origin,
         localStorage: [
           ...(authData.accessToken
-            ? [{ name: 'itu_access_token', value: authData.accessToken }]
+            ? [{ name: 'yiyicat_access_token', value: authData.accessToken }]
             : []),
           ...(authData.userInfo
-            ? [{ name: 'itu_user_info', value: authData.userInfo }]
+            ? [{ name: 'yiyicat_user_info', value: authData.userInfo }]
             : []),
         ],
       },

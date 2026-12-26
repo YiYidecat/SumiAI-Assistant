@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
+import { redirectQueryParams, resolveSafeRedirect } from '../../../utils/safe-redirect';
 
 @Component({
   selector: 'app-login',
@@ -15,6 +16,8 @@ export class LoginComponent implements OnInit {
   private readonly auth   = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route  = inject(ActivatedRoute);
+
+  readonly loginQueryParams = redirectQueryParams(this.route.snapshot.queryParamMap.get('redirect'));
 
   readonly username  = signal('');
   readonly password  = signal('');
@@ -37,7 +40,13 @@ export class LoginComponent implements OnInit {
     this.errorMsg.set('');
 
     this.auth.login({ username: u, password: p }).subscribe({
-      next:  () => this.router.navigate(['/pp-documents-agent']),
+      next:  () => {
+        const target = resolveSafeRedirect(
+          this.route.snapshot.queryParamMap.get('redirect'),
+          '/pp-documents-agent',
+        );
+        void this.router.navigateByUrl(target);
+      },
       error: (err) => {
         this.errorMsg.set(err?.error?.detail ?? 'Login failed. Please check your credentials.');
         this.isLoading.set(false);

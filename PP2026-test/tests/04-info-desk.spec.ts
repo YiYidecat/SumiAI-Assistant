@@ -28,7 +28,7 @@ test.describe('PP Info Desk Agent - Landing Page (/ai-agent)', () => {
 
   test.beforeEach(async ({ page }) => {
     // Navigate to the Info Desk Agent landing route using full absolute URL
-    await page.goto('https://www.itu.int/assistant/pp-26/info-desk');
+    await page.goto('/ai-agent');
 
     // Wait for the DOM and Angular root application to be ready
     await page.waitForLoadState('domcontentloaded');

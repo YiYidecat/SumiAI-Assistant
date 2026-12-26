@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import path from 'path';
 
-const BASE_URL = 'https://www.itu.int/assistant/pp-26';
+const BASE_URL = process.env.BASE_URL || 'http://localhost:4200';
 const AUTH_STATE_PATH = path.join(__dirname, 'auth-state.json');
 
 export default defineConfig({
@@ -21,7 +21,7 @@ export default defineConfig({
 
   use: {
     baseURL: BASE_URL,
-    channel: 'msedge',           // Use installed Edge browser
+    channel: process.env.PW_CHANNEL || undefined,
     headless: true,
     screenshot: 'only-on-failure',
     video: 'off',
@@ -48,7 +48,7 @@ export default defineConfig({
         '12-error-handling.spec.ts',
         '13-api-health.spec.ts',
       ],
-      use: { ...devices['Desktop Edge'] },
+      use: { ...devices['Desktop Chrome'] },
     },
     // --- Authenticated pages ---
     {
@@ -59,7 +59,7 @@ export default defineConfig({
         '06-pp-documents.spec.ts',
       ],
       use: {
-        ...devices['Desktop Edge'],
+        ...devices['Desktop Chrome'],
         storageState: AUTH_STATE_PATH,
       },
     },
